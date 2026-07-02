@@ -1,0 +1,2637 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>
+      FAROL — Logística last-mile com rastreamento · Conceito funcional ANDRADE
+    </title>
+    <meta
+      name="description"
+      content="FAROL: torre de controle de entregas last-mile. Romaneio do dia, mapa de rota, POD, regra das 3 tentativas e fechamento do motorista. Demonstração funcional com dados fictícios."
+    />
+    <meta
+      property="og:title"
+      content="FAROL — Logística last-mile com rastreamento"
+    />
+    <meta
+      property="og:description"
+      content="Torre de controle de entregas last-mile: romaneio, mapa de rota, POD e fechamento do motorista. Conceito funcional ANDRADE."
+    />
+    <meta
+      property="og:image"
+      content="https://www.andradestudio.dev.br/opengraph-image"
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1420'/%3E%3Cpath d='M16 5 L21 24 H11 Z' fill='%2322D3EE'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%23FBBF24'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #101826;
+        --bg2: #0d1420;
+        --malha: #1d2940;
+        --texto: #e5eaf5;
+        --mudo: #8a94ad;
+        --cian: #22d3ee;
+        --verde: #34d399;
+        --verm: #f87171;
+        --amarelo: #fbbf24;
+        --cinza: #64748b;
+        --card: #151f33;
+        --card2: #182338;
+        --borda: #243352;
+        --borda2: #2e3f63;
+        --ui: "Space Grotesk", system-ui, sans-serif;
+        --corpo: "Inter", system-ui, sans-serif;
+        --r: 12px;
+        --sombra: 0 10px 30px rgba(4, 8, 18, 0.5);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        overflow-x: clip;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        background: var(--bg);
+        color: var(--texto);
+        font-family: var(--corpo);
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sem-motion *,
+      .sem-motion *::before,
+      .sem-motion *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+      :focus-visible {
+        outline: 2px solid var(--cian);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: var(--texto);
+      }
+      a {
+        color: var(--cian);
+      }
+      h1,
+      h2,
+      h3,
+      .fonte-ui {
+        font-family: var(--ui);
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---------- LOGIN ---------- */
+      .login {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+          1200px 700px at 70% -10%,
+          #16233d 0%,
+          var(--bg2) 55%
+        );
+        padding: 24px;
+      }
+      .login-card {
+        width: min(400px, 100%);
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        padding: 34px 32px;
+        box-shadow: var(--sombra);
+        animation: subir 0.45s ease both;
+      }
+      @keyframes subir {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .login-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+      .login-logo svg {
+        flex: none;
+      }
+      .login-logo strong {
+        font-family: var(--ui);
+        font-size: 26px;
+        letter-spacing: 0.14em;
+      }
+      .login-tag {
+        color: var(--mudo);
+        font-size: 13px;
+        margin-bottom: 26px;
+      }
+      .campo {
+        margin-bottom: 16px;
+      }
+      .campo label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--mudo);
+        margin-bottom: 6px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .campo input,
+      .campo select {
+        width: 100%;
+        background: var(--bg2);
+        border: 1px solid var(--borda);
+        border-radius: 9px;
+        padding: 10px 12px;
+        transition: border-color 0.18s;
+      }
+      .campo input:focus,
+      .campo select:focus {
+        border-color: var(--cian);
+        outline: none;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 9px;
+        padding: 10px 16px;
+        font-weight: 600;
+        font-family: var(--ui);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s,
+          background 0.15s;
+        white-space: nowrap;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-cian {
+        background: var(--cian);
+        color: #06222b;
+      }
+      .btn-cian:hover {
+        box-shadow: 0 4px 18px rgba(34, 211, 238, 0.35);
+      }
+      .btn-fant {
+        border: 1px solid var(--borda2);
+        color: var(--texto);
+        background: var(--card2);
+      }
+      .btn-fant:hover {
+        border-color: var(--cian);
+      }
+      .btn-mini {
+        padding: 5px 10px;
+        font-size: 12px;
+        border-radius: 7px;
+      }
+      .btn-verde {
+        background: rgba(52, 211, 153, 0.14);
+        color: var(--verde);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+      }
+      .btn-verde:hover {
+        background: rgba(52, 211, 153, 0.25);
+      }
+      .btn-amar {
+        background: rgba(251, 191, 36, 0.12);
+        color: var(--amarelo);
+        border: 1px solid rgba(251, 191, 36, 0.35);
+      }
+      .btn-amar:hover {
+        background: rgba(251, 191, 36, 0.22);
+      }
+      .btn-bloco {
+        width: 100%;
+        padding: 12px;
+      }
+      .login-nota {
+        margin-top: 18px;
+        font-size: 12px;
+        color: var(--mudo);
+        text-align: center;
+      }
+
+      /* ---------- APP SHELL ---------- */
+      .app {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        padding-bottom: 52px;
+      }
+      .topo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 20px;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--borda);
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+      .topo-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .topo-logo strong {
+        font-family: var(--ui);
+        font-size: 19px;
+        letter-spacing: 0.14em;
+      }
+      .rom-badge {
+        font-family: var(--ui);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--cian);
+        border: 1px solid rgba(34, 211, 238, 0.4);
+        background: rgba(34, 211, 238, 0.08);
+        border-radius: 99px;
+        padding: 4px 12px;
+        white-space: nowrap;
+      }
+      .abas {
+        display: flex;
+        gap: 4px;
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 10px;
+        padding: 3px;
+      }
+      .aba {
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-family: var(--ui);
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--mudo);
+        transition:
+          color 0.15s,
+          background 0.15s;
+        white-space: nowrap;
+      }
+      .aba:hover {
+        color: var(--texto);
+      }
+      .aba.ativa {
+        background: var(--borda);
+        color: var(--texto);
+      }
+      .topo-acoes {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .busca-wrap {
+        position: relative;
+      }
+      .busca-wrap svg {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+      .busca-wrap input {
+        width: 230px;
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 9px;
+        padding: 9px 12px 9px 34px;
+        transition:
+          border-color 0.18s,
+          width 0.2s;
+      }
+      .busca-wrap input:focus {
+        border-color: var(--cian);
+        outline: none;
+      }
+      .busca-wrap input::placeholder {
+        color: var(--mudo);
+      }
+
+      /* ---------- KPIs ---------- */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        padding: 16px 20px 0;
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--r);
+        padding: 14px 16px;
+        position: relative;
+        overflow: hidden;
+        animation: subir 0.4s ease both;
+      }
+      .kpi:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .kpi:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .kpi:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .kpi::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--cian);
+        opacity: 0.9;
+      }
+      .kpi.k-verde::before {
+        background: var(--verde);
+      }
+      .kpi.k-amar::before {
+        background: var(--amarelo);
+      }
+      .kpi.k-roxo::before {
+        background: #818cf8;
+      }
+      .kpi-rotulo {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--mudo);
+      }
+      .kpi-valor {
+        font-family: var(--ui);
+        font-size: 26px;
+        font-weight: 700;
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi-sub {
+        font-size: 11.5px;
+        color: var(--mudo);
+        margin-top: 2px;
+      }
+
+      /* ---------- OPERAÇÃO: mapa + lista ---------- */
+      .operacao {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr);
+        gap: 14px;
+        padding: 14px 20px 20px;
+        flex: 1;
+        min-height: 0;
+      }
+      .mapa-card {
+        background: var(--bg2);
+        border: 1px solid var(--borda);
+        border-radius: var(--r);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--sombra);
+      }
+      .mapa-cab {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--malha);
+      }
+      .mapa-cab h2 {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+      }
+      .legenda {
+        margin-left: auto;
+        display: flex;
+        gap: 12px;
+        font-size: 11.5px;
+        color: var(--mudo);
+        flex-wrap: wrap;
+      }
+      .legenda span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .ponto {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .mapa-corpo {
+        flex: 1;
+        min-height: 380px;
+        position: relative;
+      }
+      .mapa-corpo svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .parada-no {
+        cursor: pointer;
+      }
+      .parada-no circle {
+        transition:
+          r 0.18s,
+          fill 0.25s;
+        stroke: #0d1420;
+        stroke-width: 2.5;
+      }
+      .parada-no:hover circle,
+      .parada-no:focus circle {
+        r: 14;
+      }
+      .parada-no text {
+        font-family: var(--ui);
+        font-size: 11px;
+        font-weight: 700;
+        fill: #06222b;
+        pointer-events: none;
+      }
+      .pulso {
+        animation: pulsar 2.2s ease-in-out infinite;
+      }
+      @keyframes pulsar {
+        0%,
+        100% {
+          opacity: 0.25;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+
+      .painel {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+      }
+      .painel-cab {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .painel-cab h2 {
+        font-size: 15px;
+      }
+      .painel-cab .cont {
+        font-size: 12px;
+        color: var(--mudo);
+      }
+      .lista {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 0;
+        max-height: calc(100vh - 300px);
+        padding-right: 2px;
+      }
+      .item {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--r);
+        padding: 12px 14px;
+        transition:
+          border-color 0.18s,
+          transform 0.18s;
+        animation: subir 0.35s ease both;
+      }
+      .item:hover {
+        border-color: var(--borda2);
+      }
+      .item.destacada {
+        border-color: var(--cian);
+        box-shadow: 0 0 0 1px var(--cian);
+      }
+      .item-linha1 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .seq-bola {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--ui);
+        font-weight: 700;
+        font-size: 12px;
+        color: #06222b;
+      }
+      .item-rastreio {
+        font-family: var(--ui);
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+      .item-janela {
+        font-size: 11.5px;
+        color: var(--mudo);
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      .item-dest {
+        font-weight: 600;
+        margin-top: 6px;
+      }
+      .item-end {
+        font-size: 12.5px;
+        color: var(--mudo);
+      }
+      .item-rodape {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        border-radius: 99px;
+        padding: 3px 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .st-entregue {
+        color: var(--verde);
+        background: rgba(52, 211, 153, 0.1);
+      }
+      .st-insucesso {
+        color: var(--verm);
+        background: rgba(248, 113, 113, 0.1);
+      }
+      .st-devolvido {
+        color: var(--cinza);
+        background: rgba(100, 116, 139, 0.14);
+      }
+      .st-rota {
+        color: var(--cian);
+        background: rgba(34, 211, 238, 0.1);
+      }
+      .st-pendente {
+        color: var(--amarelo);
+        background: rgba(251, 191, 36, 0.1);
+      }
+      .tent {
+        font-size: 11px;
+        color: var(--mudo);
+        font-variant-numeric: tabular-nums;
+      }
+      .tent b {
+        color: var(--amarelo);
+      }
+      .item-acoes {
+        margin-left: auto;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .btn-icone {
+        padding: 5px 8px;
+        border-radius: 7px;
+        border: 1px solid var(--borda);
+        color: var(--mudo);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        transition:
+          color 0.15s,
+          border-color 0.15s;
+      }
+      .btn-icone:hover {
+        color: var(--texto);
+        border-color: var(--borda2);
+      }
+      .btn-icone.perigo:hover {
+        color: var(--verm);
+        border-color: rgba(248, 113, 113, 0.5);
+      }
+
+      /* estado vazio */
+      .vazio {
+        border: 1px dashed var(--borda2);
+        border-radius: var(--r);
+        padding: 34px 20px;
+        text-align: center;
+        color: var(--mudo);
+      }
+      .vazio svg {
+        margin-bottom: 10px;
+        opacity: 0.85;
+      }
+      .vazio strong {
+        display: block;
+        color: var(--texto);
+        font-family: var(--ui);
+        margin-bottom: 3px;
+      }
+
+      /* ---------- FECHAMENTO ---------- */
+      .fechamento {
+        padding: 14px 20px 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+      .fech-card {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--r);
+        padding: 20px;
+      }
+      .fech-card h2 {
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+      .fech-card .sub {
+        color: var(--mudo);
+        font-size: 12.5px;
+        margin-bottom: 16px;
+      }
+      .fech-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .acerto-linha {
+        display: flex;
+        justify-content: space-between;
+        padding: 9px 0;
+        border-bottom: 1px dashed var(--borda);
+        font-size: 13px;
+      }
+      .acerto-linha:last-child {
+        border-bottom: 0;
+      }
+      .acerto-total {
+        margin-top: 12px;
+        background: rgba(34, 211, 238, 0.07);
+        border: 1px solid rgba(34, 211, 238, 0.3);
+        border-radius: 10px;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .acerto-total .val {
+        font-family: var(--ui);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--cian);
+        font-variant-numeric: tabular-nums;
+      }
+      .selo-fechado {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--verde);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        border-radius: 99px;
+        padding: 3px 10px;
+        text-transform: uppercase;
+      }
+
+      /* ---------- MODAIS ---------- */
+      .veu {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(5, 9, 18, 0.72);
+        backdrop-filter: blur(3px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: aparecer 0.18s ease both;
+      }
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal-caixa {
+        width: min(480px, 100%);
+        max-height: 88vh;
+        overflow-y: auto;
+        background: var(--card);
+        border: 1px solid var(--borda2);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: var(--sombra);
+        animation: subir 0.22s ease both;
+      }
+      .modal-cab {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .modal-cab h2 {
+        font-size: 17px;
+      }
+      .modal-cab p {
+        font-size: 12.5px;
+        color: var(--mudo);
+      }
+      .fechar-x {
+        margin-left: auto;
+        color: var(--mudo);
+        padding: 4px 8px;
+        border-radius: 7px;
+        font-size: 18px;
+        line-height: 1;
+      }
+      .fechar-x:hover {
+        color: var(--texto);
+        background: var(--borda);
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 14px;
+      }
+      .campo.largo {
+        grid-column: 1/-1;
+      }
+      .form-erro {
+        color: var(--verm);
+        background: rgba(248, 113, 113, 0.08);
+        border: 1px solid rgba(248, 113, 113, 0.35);
+        border-radius: 9px;
+        padding: 9px 12px;
+        font-size: 12.5px;
+        margin-bottom: 14px;
+      }
+      .modal-acoes {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 8px;
+      }
+
+      /* timeline */
+      .timeline {
+        list-style: none;
+        position: relative;
+        padding-left: 22px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: var(--borda2);
+      }
+      .timeline li {
+        position: relative;
+        padding: 0 0 16px;
+      }
+      .timeline li::before {
+        content: "";
+        position: absolute;
+        left: -21px;
+        top: 4px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--bg2);
+        border: 2.5px solid var(--cian);
+      }
+      .timeline li.ev-verde::before {
+        border-color: var(--verde);
+      }
+      .timeline li.ev-verm::before {
+        border-color: var(--verm);
+      }
+      .timeline li.ev-cinza::before {
+        border-color: var(--cinza);
+      }
+      .timeline .ev-hora {
+        font-family: var(--ui);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--cian);
+        font-variant-numeric: tabular-nums;
+      }
+      .timeline .ev-texto {
+        font-size: 13px;
+      }
+
+      /* toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 66px;
+        transform: translateX(-50%);
+        z-index: 70;
+        background: var(--card2);
+        border: 1px solid var(--borda2);
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 13px;
+        box-shadow: var(--sombra);
+        animation: subir 0.25s ease both;
+      }
+      .toast b {
+        color: var(--verde);
+      }
+
+      /* banner */
+      .banner {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        background: rgba(13, 20, 32, 0.94);
+        border-top: 1px solid var(--borda);
+        font-size: 12px;
+        color: var(--mudo);
+        text-align: center;
+        padding: 8px 14px;
+        backdrop-filter: blur(4px);
+      }
+      .banner a {
+        color: var(--cian);
+        text-decoration: none;
+      }
+      .banner a:hover {
+        text-decoration: underline;
+      }
+
+      /* ---------- RESPONSIVO ---------- */
+      @media (max-width: 1060px) {
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .fechamento {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 900px) {
+        .topo {
+          flex-wrap: wrap;
+          gap: 10px;
+          padding: 10px 14px;
+        }
+        .abas {
+          flex: 1;
+          min-width: 0;
+          overflow-x: auto;
+        }
+        .topo-acoes {
+          margin-left: 0;
+          flex: 1 1 100%;
+          flex-wrap: wrap;
+        }
+        .busca-wrap {
+          flex: 1;
+          min-width: 0;
+        }
+        .busca-wrap input {
+          width: 100%;
+        }
+        .operacao {
+          grid-template-columns: 1fr;
+          padding: 12px 14px 16px;
+        }
+        .mapa-corpo {
+          flex: none;
+          min-height: 0;
+          height: 40vh;
+        }
+        .lista {
+          max-height: none;
+          overflow: visible;
+        }
+        .kpis {
+          padding: 12px 14px 0;
+        }
+        .fechamento {
+          padding: 12px 14px 16px;
+        }
+        .item-acoes {
+          margin-left: 0;
+          width: 100%;
+          justify-content: flex-start;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOGIN -->
+    <div class="login" id="telaLogin">
+      <div class="login-card">
+        <div class="login-logo">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="9" fill="#0D1420" />
+            <path d="M20 7 L26 30 H14 Z" fill="#22D3EE" />
+            <circle cx="20" cy="10.5" r="3.4" fill="#FBBF24" />
+            <path
+              d="M8 34 H32"
+              stroke="#1D2940"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <strong>FAROL</strong>
+        </div>
+        <p class="login-tag">
+          Torre de controle last-mile · romaneio, rastreio e acerto do motorista
+        </p>
+        <form id="formLogin">
+          <div class="campo">
+            <label for="loginEmail">E-mail operacional</label>
+            <input
+              id="loginEmail"
+              type="email"
+              value="demo@farol-logistica.com.br"
+              autocomplete="username"
+            />
+          </div>
+          <div class="campo">
+            <label for="loginSenha">Senha</label>
+            <input
+              id="loginSenha"
+              type="password"
+              value="demonstracao"
+              autocomplete="current-password"
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-cian btn-bloco"
+            data-testid="login-entrar"
+          >
+            Entrar na demonstração
+          </button>
+        </form>
+        <p class="login-nota">
+          Ambiente demonstrativo — nenhum dado real é enviado.
+        </p>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div class="app" id="app" hidden>
+      <header class="topo">
+        <div class="topo-logo">
+          <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="9" fill="#0D1420" />
+            <path d="M20 7 L26 30 H14 Z" fill="#22D3EE" />
+            <circle cx="20" cy="10.5" r="3.4" fill="#FBBF24" />
+          </svg>
+          <strong>FAROL</strong>
+        </div>
+        <span class="rom-badge num" id="romBadge">ROM-2026-0847 · hoje</span>
+        <nav class="abas" aria-label="Seções">
+          <button class="aba ativa" id="abaOperacao" aria-current="page">
+            Operação
+          </button>
+          <button class="aba" id="abaFechamento">Fechamento</button>
+        </nav>
+        <div class="topo-acoes">
+          <div class="busca-wrap">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#8A94AD"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="campoBusca"
+              data-testid="busca"
+              placeholder="Buscar rastreio ou destinatário…"
+              aria-label="Buscar por rastreio ou destinatário"
+            />
+          </div>
+          <button class="btn btn-cian" data-testid="novo-registro" id="btnNovo">
+            + Nova parada
+          </button>
+          <button
+            class="btn btn-fant"
+            data-testid="restaurar-demo"
+            id="btnRestaurar"
+            title="Voltar aos dados originais da demonstração"
+          >
+            Restaurar demo
+          </button>
+        </div>
+      </header>
+
+      <section class="kpis" aria-label="Indicadores">
+        <div class="kpi">
+          <div class="kpi-rotulo">OTD no mês</div>
+          <div class="kpi-valor num" data-testid="kpi-total" id="kpiOtd">—</div>
+          <div class="kpi-sub" id="kpiOtdSub">entregas dentro da janela</div>
+        </div>
+        <div class="kpi k-verde">
+          <div class="kpi-rotulo">Entregues hoje</div>
+          <div class="kpi-valor num" id="kpiEntregues">—</div>
+          <div class="kpi-sub" id="kpiEntreguesSub">
+            de — paradas do romaneio
+          </div>
+        </div>
+        <div class="kpi k-amar">
+          <div class="kpi-rotulo">Em rota agora</div>
+          <div class="kpi-valor num" id="kpiRota">—</div>
+          <div class="kpi-sub">saiu para entrega</div>
+        </div>
+        <div class="kpi k-roxo">
+          <div class="kpi-rotulo">Custo por entrega</div>
+          <div class="kpi-valor num" id="kpiCusto">—</div>
+          <div class="kpi-sub" id="kpiCustoSub">
+            km rodado × R$/km ÷ entregas
+          </div>
+        </div>
+      </section>
+
+      <section class="operacao" id="vistaOperacao">
+        <div class="mapa-card">
+          <div class="mapa-cab">
+            <h2 class="fonte-ui">
+              Rota do dia · <span id="motoristaNome">Jonas Ferreira</span> ·
+              Moto CG 160
+            </h2>
+            <div class="legenda">
+              <span
+                ><span class="ponto" style="background: #34d399"></span
+                >Entregue</span
+              >
+              <span
+                ><span class="ponto" style="background: #fbbf24"></span
+                >Pendente</span
+              >
+              <span
+                ><span class="ponto" style="background: #f87171"></span
+                >Insucesso</span
+              >
+              <span
+                ><span class="ponto" style="background: #64748b"></span
+                >Devolvido</span
+              >
+            </div>
+          </div>
+          <div class="mapa-corpo">
+            <svg
+              id="mapaSvg"
+              viewBox="0 0 800 560"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label="Mapa estilizado com a rota do dia e as paradas numeradas"
+            >
+              <rect width="800" height="560" fill="#0D1420" />
+              <g stroke="#1D2940" fill="none">
+                <path
+                  stroke-width="3"
+                  d="M80 0V560M160 0V560M240 0V560M320 0V560M400 0V560M480 0V560M560 0V560M640 0V560M720 0V560"
+                />
+                <path
+                  stroke-width="3"
+                  d="M0 70H800M0 140H800M0 210H800M0 280H800M0 350H800M0 420H800M0 490H800"
+                />
+                <path
+                  stroke-width="1.5"
+                  opacity=".55"
+                  d="M40 0V560M120 0V560M200 0V560M280 0V560M360 0V560M440 0V560M520 0V560M600 0V560M680 0V560M760 0V560"
+                />
+                <path
+                  stroke-width="1.5"
+                  opacity=".55"
+                  d="M0 35H800M0 105H800M0 175H800M0 245H800M0 315H800M0 385H800M0 455H800M0 525H800"
+                />
+                <path
+                  stroke-width="7"
+                  opacity=".8"
+                  d="M0 508 L300 508 Q340 508 360 480 L520 260 Q535 240 560 240 L800 240"
+                />
+                <path
+                  stroke-width="5"
+                  opacity=".6"
+                  d="M120 0 L260 180 Q280 205 310 205 L800 205"
+                />
+              </g>
+              <g id="gRota"></g>
+              <g id="gParadas"></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="painel">
+          <div class="painel-cab">
+            <h2 class="fonte-ui">Paradas do romaneio</h2>
+            <span class="cont num" id="contParadas"></span>
+          </div>
+          <div
+            class="lista"
+            data-testid="lista-principal"
+            id="lista"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <section class="fechamento" id="vistaFechamento" hidden>
+        <div class="fech-card">
+          <h2 class="fonte-ui">
+            Fechamento de hoje · <span class="num">ROM-2026-0847</span>
+            <span class="selo-fechado" id="seloHoje" hidden>Fechado</span>
+          </h2>
+          <p class="sub">
+            km rodado × R$/km = acerto do motorista. Confira antes de fechar o
+            romaneio.
+          </p>
+          <div class="fech-grid">
+            <div class="campo">
+              <label for="fechKm">Km rodado</label>
+              <input
+                id="fechKm"
+                type="number"
+                min="0"
+                step="0.1"
+                value="92.6"
+                inputmode="decimal"
+              />
+            </div>
+            <div class="campo">
+              <label for="fechPreco">Tarifa (R$ por km)</label>
+              <input
+                id="fechPreco"
+                type="number"
+                min="0"
+                step="0.01"
+                value="1.90"
+                inputmode="decimal"
+              />
+            </div>
+          </div>
+          <div id="resumoHoje"></div>
+          <div class="acerto-total">
+            <div>
+              <div class="kpi-rotulo">Acerto do motorista</div>
+              <div style="font-size: 11.5px; color: var(--mudo)">
+                Jonas Ferreira · Pix ao fechar
+              </div>
+            </div>
+            <span class="val num" id="acertoHoje">—</span>
+          </div>
+          <div class="modal-acoes" style="margin-top: 16px">
+            <button class="btn btn-cian" id="btnFechar">
+              Fechar romaneio do dia
+            </button>
+          </div>
+        </div>
+
+        <div class="fech-card" id="cardOntem">
+          <h2 class="fonte-ui">
+            Ontem · <span class="num">ROM-2026-0846</span>
+            <span class="selo-fechado">Fechado</span>
+          </h2>
+          <p class="sub" id="ontemData">
+            Romaneio encerrado e acertado com o motorista.
+          </p>
+          <div id="resumoOntem"></div>
+          <div class="acerto-total">
+            <div>
+              <div class="kpi-rotulo">Acerto pago</div>
+              <div style="font-size: 11.5px; color: var(--mudo)">
+                Jonas Ferreira · Pix confirmado
+              </div>
+            </div>
+            <span class="val num" id="acertoOntem">—</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODAL CRUD -->
+    <div
+      class="veu"
+      id="modalRegistro"
+      data-testid="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloRegistro"
+      hidden
+    >
+      <div class="modal-caixa">
+        <div class="modal-cab">
+          <div>
+            <h2 id="tituloRegistro">Nova parada</h2>
+            <p>Entrega adicionada ao romaneio de hoje</p>
+          </div>
+          <button
+            class="fechar-x"
+            type="button"
+            data-fechar
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+        <div class="form-erro" id="formErro" role="alert" hidden></div>
+        <form data-testid="form-registro" id="formRegistro" novalidate>
+          <div class="form-grid">
+            <div class="campo largo">
+              <label for="f-rastreio">Código de rastreio *</label>
+              <input
+                id="f-rastreio"
+                name="rastreio"
+                type="text"
+                placeholder="BR2384756102"
+              />
+            </div>
+            <div class="campo largo">
+              <label for="f-dest">Destinatário *</label>
+              <input
+                id="f-dest"
+                name="destinatario"
+                type="text"
+                placeholder="Nome completo"
+              />
+            </div>
+            <div class="campo largo">
+              <label for="f-end">Endereço *</label>
+              <input
+                id="f-end"
+                name="endereco"
+                type="text"
+                placeholder="Rua, número, bairro"
+              />
+            </div>
+            <div class="campo">
+              <label for="f-cep">CEP</label>
+              <input
+                id="f-cep"
+                name="cep"
+                type="text"
+                placeholder="13010-000"
+              />
+            </div>
+            <div class="campo">
+              <label for="f-cidade">Cidade *</label>
+              <select id="f-cidade" name="cidade">
+                <option value="">Selecione…</option>
+                <option>Campinas</option>
+                <option>Valinhos</option>
+                <option>Vinhedo</option>
+                <option>Paulínia</option>
+                <option>Hortolândia</option>
+                <option>Sumaré</option>
+                <option>Indaiatuba</option>
+                <option>Jaguariúna</option>
+                <option>Americana</option>
+                <option>Nova Odessa</option>
+                <option>Monte Mor</option>
+                <option>Itatiba</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="f-seq">Sequência da parada</label>
+              <input id="f-seq" name="seq" type="number" min="1" step="1" />
+            </div>
+            <div class="campo">
+              <label for="f-janela">Janela de entrega</label>
+              <select id="f-janela" name="janela">
+                <option>08h–12h</option>
+                <option>12h–15h</option>
+                <option>15h–18h</option>
+                <option>18h–21h</option>
+              </select>
+            </div>
+            <div class="campo largo">
+              <label for="f-status">Status</label>
+              <select id="f-status" name="status">
+                <option>Aguardando coleta</option>
+                <option>Coletado</option>
+                <option>Saiu para entrega</option>
+                <option>Entregue</option>
+                <option>Insucesso</option>
+                <option>Devolvido</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-acoes">
+            <button type="button" class="btn btn-fant" data-fechar>
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn btn-cian"
+              data-testid="salvar-registro"
+            >
+              Salvar parada
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL POD -->
+    <div
+      class="veu"
+      id="modalPod"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloPod"
+      hidden
+    >
+      <div class="modal-caixa">
+        <div class="modal-cab">
+          <div>
+            <h2 id="tituloPod">Confirmar entrega (POD)</h2>
+            <p id="podSub">Comprovante de entrega do pacote</p>
+          </div>
+          <button
+            class="fechar-x"
+            type="button"
+            data-fechar
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+        <div class="form-erro" id="podErro" role="alert" hidden></div>
+        <form id="formPod" novalidate>
+          <div class="campo">
+            <label for="pod-nome">Nome de quem recebeu *</label>
+            <input
+              id="pod-nome"
+              type="text"
+              placeholder="Ex.: Maria Aparecida"
+            />
+          </div>
+          <div class="campo">
+            <label for="pod-doc">Documento do recebedor *</label>
+            <input id="pod-doc" type="text" placeholder="CPF ou RG" />
+          </div>
+          <div class="modal-acoes">
+            <button type="button" class="btn btn-fant" data-fechar>
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-verde" id="btnConfirmarPod">
+              Confirmar entrega
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL OCORRÊNCIA -->
+    <div
+      class="veu"
+      id="modalOco"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloOco"
+      hidden
+    >
+      <div class="modal-caixa">
+        <div class="modal-cab">
+          <div>
+            <h2 id="tituloOco">Registrar ocorrência</h2>
+            <p id="ocoSub">Insucesso na tentativa — regra das 3 tentativas</p>
+          </div>
+          <button
+            class="fechar-x"
+            type="button"
+            data-fechar
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+        <form id="formOco" novalidate>
+          <div class="campo">
+            <label for="oco-cod">Código da ocorrência</label>
+            <select id="oco-cod">
+              <option value="02">02 — Destinatário ausente</option>
+              <option value="03">03 — Endereço não localizado</option>
+              <option value="04">04 — Recusado pelo destinatário</option>
+              <option value="05">05 — Avaria no transporte</option>
+            </select>
+          </div>
+          <p
+            class="sub"
+            id="ocoAviso"
+            style="color: var(--mudo); font-size: 12.5px; margin-bottom: 14px"
+          ></p>
+          <div class="modal-acoes">
+            <button type="button" class="btn btn-fant" data-fechar>
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-amar" id="btnConfirmarOco">
+              Registrar insucesso
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL TIMELINE -->
+    <div
+      class="veu"
+      id="modalTimeline"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloTimeline"
+      hidden
+    >
+      <div class="modal-caixa">
+        <div class="modal-cab">
+          <div>
+            <h2 id="tituloTimeline">Rastreio</h2>
+            <p id="timelineSub">Linha do tempo pública da encomenda</p>
+          </div>
+          <button
+            class="fechar-x"
+            type="button"
+            data-fechar
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+        <ul class="timeline" id="timelineLista"></ul>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <footer class="banner" role="note">
+      Demonstração funcional · dados fictícios · tudo roda no seu navegador ·
+      <a href="/conceitos">ANDRADE, Estúdio digital</a>
+    </footer>
+    <script>
+      "use strict";
+      /* ===== determinismo p/ verificação ===== */
+      const E2E =
+        new URLSearchParams(location.search).has("e2e") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (E2E) document.documentElement.classList.add("sem-motion");
+
+      /* ===== segurança de interpolação ===== */
+      function esc(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      /* ===== armazenamento resiliente ===== */
+      const STORE_KEY = "andrade:farol-logistica:v1";
+      let _mem = null; // fallback p/ modo privado
+      function carregarDados() {
+        try {
+          const bruto = localStorage.getItem(STORE_KEY);
+          if (bruto) {
+            const o = JSON.parse(bruto);
+            if (dadosValidos(o)) return o;
+          }
+        } catch {}
+        return _mem ?? criarSeed();
+      }
+      function salvarDados(d) {
+        _mem = d;
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(d));
+        } catch {}
+      }
+      function restaurarDemo() {
+        // limpa SÓ o próprio namespace
+        try {
+          localStorage.removeItem(STORE_KEY);
+        } catch {}
+        _mem = null;
+        estado = criarSeed();
+        salvarDados(estado);
+        renderTudo();
+        mostrarToast("Demonstração restaurada para os dados originais.");
+      }
+      function dadosValidos(o) {
+        return !!(
+          o &&
+          Array.isArray(o.entregas) &&
+          o.entregas.length &&
+          o.historicoMes &&
+          typeof o.historicoMes.total === "number" &&
+          o.cfg &&
+          o.fechOntem
+        );
+      }
+
+      /* ===== utilitários ===== */
+      const brl = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+      const pc1 = new Intl.NumberFormat("pt-BR", {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      });
+      const $ = (id) => document.getElementById(id);
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+      function horaAgora() {
+        const d = new Date();
+        return pad2(d.getHours()) + "h" + pad2(d.getMinutes());
+      }
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* ===== seed determinístico ===== */
+      function criarSeed() {
+        const rng = mulberry32(20260847);
+        const sorteio = (arr) => arr[Math.floor(rng() * arr.length)];
+        const NOMES = [
+          "Ana Beatriz Souza",
+          "Carlos Eduardo Lima",
+          "Fernanda Oliveira",
+          "João Pedro Martins",
+          "Mariana Castro",
+          "Rafael Gonçalves",
+          "Juliana Ribeiro",
+          "Bruno Ferreira",
+          "Camila Duarte",
+          "Diego Almeida",
+          "Larissa Mendes",
+          "Thiago Barbosa",
+          "Patrícia Nunes",
+          "Gustavo Rocha",
+          "Aline Cardoso",
+          "Vinícius Teixeira",
+          "Renata Farias",
+          "Marcelo Pinto",
+          "Beatriz Moraes",
+          "Eduardo Campos",
+          "Sofia Andrade",
+          "Henrique Dias",
+          "Isabela Freitas",
+          "Otávio Ramos",
+          "Letícia Vasconcelos",
+          "Pedro Sampaio",
+          "Vitória Leal",
+          "André Cunha",
+          "Natália Prado",
+          "Felipe Siqueira",
+          "Bárbara Fontes",
+          "Rodrigo Assis",
+          "Tainá Lopes",
+          "Caio Vasquez",
+        ];
+        const RUAS = [
+          "Rua Barão de Jaguara",
+          "Av. Francisco Glicério",
+          "Rua Conceição",
+          "Av. Norte-Sul",
+          "Rua Coronel Quirino",
+          "Av. das Amoreiras",
+          "Rua Luzitana",
+          "Av. John Boyd Dunlop",
+          "Rua Antônio Cesarino",
+          "Av. Barão de Itapura",
+          "Rua Onze de Agosto",
+          "Av. Andrade Neves",
+          "Rua Sacramento",
+          "Av. Orosimbo Maia",
+        ];
+        const BAIRROS = [
+          "Centro",
+          "Cambuí",
+          "Taquaral",
+          "Guanabara",
+          "Barão Geraldo",
+          "Jd. Chapadão",
+          "Vila Industrial",
+          "Nova Campinas",
+          "Swiss Park",
+          "Jd. Proença",
+        ];
+        const CIDADES = [
+          "Campinas",
+          "Campinas",
+          "Campinas",
+          "Campinas",
+          "Valinhos",
+          "Vinhedo",
+          "Paulínia",
+          "Hortolândia",
+          "Sumaré",
+          "Indaiatuba",
+          "Jaguariúna",
+          "Americana",
+          "Nova Odessa",
+          "Monte Mor",
+          "Itatiba",
+        ];
+        const JANELAS = ["08h–12h", "08h–12h", "12h–15h", "15h–18h", "18h–21h"];
+        const cepDe = () =>
+          "13" +
+          pad2(Math.floor(rng() * 90) + 10).slice(0, 2) +
+          Math.floor(rng() * 10) +
+          "-" +
+          String(Math.floor(rng() * 900) + 100);
+        const rastreioDe = () => "BR" + String(Math.floor(rng() * 9e9) + 1e9);
+        const nomesUsados = NOMES.slice();
+        const pegaNome = () =>
+          nomesUsados.length
+            ? nomesUsados.splice(Math.floor(rng() * nomesUsados.length), 1)[0]
+            : sorteio(NOMES);
+
+        function fazEntrega(dia, i, plano) {
+          const nome = pegaNome();
+          const e = {
+            id: dia + "-" + (i + 1) + "-" + Math.floor(rng() * 1e6),
+            dia,
+            seq: i + 1,
+            rastreio: rastreioDe(),
+            destinatario: nome,
+            endereco:
+              sorteio(RUAS) +
+              ", " +
+              (Math.floor(rng() * 1800) + 40) +
+              " — " +
+              sorteio(BAIRROS),
+            cep: cepDe(),
+            cidade: sorteio(CIDADES),
+            janela: sorteio(JANELAS),
+            status: plano.status,
+            tentativa: plano.tentativa || 1,
+            noPrazo: !!plano.noPrazo,
+            pod: null,
+            eventos: [
+              {
+                h: "07h" + pad2(10 + Math.floor(rng() * 35)),
+                t: "Objeto coletado no CD Campinas",
+                tipo: "cian",
+              },
+              {
+                h: "08h32",
+                t: "Saiu para entrega com o motorista Jonas Ferreira",
+                tipo: "cian",
+              },
+            ],
+          };
+          if (plano.status === "Aguardando coleta") {
+            e.eventos = [
+              {
+                h: "06h" + pad2(30 + Math.floor(rng() * 25)),
+                t: "Pedido recebido — aguardando coleta no remetente",
+                tipo: "cian",
+              },
+            ];
+          }
+          if (plano.status === "Coletado") {
+            e.eventos = e.eventos.slice(0, 1);
+          }
+          if (plano.status === "Entregue") {
+            const hh =
+              plano.hora ||
+              "0" +
+                (9 + Math.floor(rng() * 3)) +
+                "h" +
+                pad2(Math.floor(rng() * 59));
+            const receb = pegaNome();
+            e.pod = {
+              nome: receb,
+              doc:
+                "CPF ***." +
+                String(Math.floor(rng() * 900) + 100) +
+                ".***-" +
+                pad2(Math.floor(rng() * 99)),
+              hora: hh,
+            };
+            e.eventos.push({
+              h: hh,
+              t: "Entregue — recebido por " + receb,
+              tipo: "verde",
+            });
+          }
+          if (plano.status === "Insucesso") {
+            e.eventos.push({
+              h: "10h18",
+              t: "Insucesso — 02 · Destinatário ausente (tentativa 1/3)",
+              tipo: "verm",
+            });
+            e.eventos.push({
+              h: "10h19",
+              t: "Reentrega agendada — tentativa 2/3",
+              tipo: "cian",
+            });
+            e.tentativa = 2;
+          }
+          if (plano.status === "Devolvido") {
+            e.tentativa = 3;
+            e.eventos.push({
+              h: "09h44",
+              t: "Insucesso — 03 · Endereço não localizado (tentativa 1/3)",
+              tipo: "verm",
+            });
+            e.eventos.push({
+              h: "13h05",
+              t: "Insucesso — 02 · Destinatário ausente (tentativa 2/3)",
+              tipo: "verm",
+            });
+            e.eventos.push({
+              h: "17h21",
+              t: "Insucesso — 02 · Destinatário ausente (tentativa 3/3)",
+              tipo: "verm",
+            });
+            e.eventos.push({
+              h: "17h22",
+              t: "Objeto devolvido ao remetente — 3 tentativas sem sucesso",
+              tipo: "cinza",
+            });
+          }
+          return e;
+        }
+
+        const hoje = [];
+        const planoHoje = [];
+        for (let i = 0; i < 7; i++)
+          planoHoje.push({
+            status: "Entregue",
+            noPrazo: i !== 5,
+            hora: "0" + (8 + Math.floor(i / 2)) + "h" + pad2(12 + i * 6),
+          });
+        planoHoje.push({ status: "Insucesso" });
+        for (let i = 0; i < 5; i++)
+          planoHoje.push({ status: "Saiu para entrega" });
+        for (let i = 0; i < 3; i++) planoHoje.push({ status: "Coletado" });
+        for (let i = 0; i < 2; i++)
+          planoHoje.push({ status: "Aguardando coleta" });
+        planoHoje.forEach((p, i) => hoje.push(fazEntrega("hoje", i, p)));
+
+        const ontem = [];
+        for (let i = 0; i < 16; i++) {
+          ontem.push(
+            fazEntrega(
+              "ontem",
+              i,
+              i === 11
+                ? { status: "Devolvido" }
+                : { status: "Entregue", noPrazo: i !== 3 && i !== 9 },
+            ),
+          );
+        }
+
+        return {
+          entregas: hoje.concat(ontem),
+          historicoMes: { noPrazo: 512, total: 548 },
+          cfg: { km: 92.6, preco: 1.9 },
+          fechHoje: null,
+          fechOntem: {
+            km: 87.4,
+            preco: 1.9,
+            acerto: 87.4 * 1.9,
+            entregues: 15,
+          },
+        };
+      }
+
+      let estado = carregarDados();
+      salvarDados(estado);
+
+      /* ===== helpers de domínio ===== */
+      const deHoje = () =>
+        estado.entregas
+          .filter((e) => e.dia === "hoje")
+          .sort((a, b) => a.seq - b.seq);
+      function corMapa(st) {
+        if (st === "Entregue") return "#34D399";
+        if (st === "Insucesso") return "#F87171";
+        if (st === "Devolvido") return "#64748B";
+        return "#FBBF24";
+      }
+      function classeBadge(st) {
+        return (
+          {
+            Entregue: "st-entregue",
+            Insucesso: "st-insucesso",
+            Devolvido: "st-devolvido",
+            "Saiu para entrega": "st-rota",
+          }[st] || "st-pendente"
+        );
+      }
+      function achar(id) {
+        return estado.entregas.find((e) => e.id === id);
+      }
+      function addEvento(e, texto, tipo) {
+        e.eventos.push({ h: horaAgora(), t: texto, tipo: tipo || "cian" });
+        e.eventos = e.eventos.slice(-200);
+      }
+
+      /* ===== KPIs ===== */
+      function renderKpis() {
+        const todas = estado.entregas;
+        const noPrazo =
+          estado.historicoMes.noPrazo + todas.filter((e) => e.noPrazo).length;
+        const total = estado.historicoMes.total + todas.length;
+        $("kpiOtd").textContent = pc1.format((noPrazo / total) * 100) + "%";
+        $("kpiOtdSub").textContent =
+          noPrazo + " no prazo de " + total + " paradas no mês";
+        const hoje = deHoje();
+        const entregues = hoje.filter((e) => e.status === "Entregue").length;
+        $("kpiEntregues").textContent = entregues;
+        $("kpiEntreguesSub").textContent =
+          "de " + hoje.length + " paradas do romaneio";
+        $("kpiRota").textContent = hoje.filter(
+          (e) => e.status === "Saiu para entrega",
+        ).length;
+        const custoTotal = estado.cfg.km * estado.cfg.preco;
+        $("kpiCusto").textContent = brl.format(
+          entregues ? custoTotal / entregues : custoTotal,
+        );
+      }
+
+      /* ===== mapa SVG ===== */
+      const ANCORAS = [
+        [52, 472],
+        [150, 472],
+        [150, 382],
+        [248, 382],
+        [248, 296],
+        [338, 296],
+        [338, 420],
+        [430, 420],
+        [430, 330],
+        [520, 330],
+        [520, 238],
+        [430, 238],
+        [430, 148],
+        [560, 148],
+        [620, 148],
+        [620, 252],
+        [700, 252],
+        [700, 360],
+        [620, 360],
+        [620, 470],
+        [712, 470],
+        [748, 412],
+      ];
+      function pontoEm(t) {
+        const L = [];
+        let T = 0;
+        for (let i = 1; i < ANCORAS.length; i++) {
+          const d = Math.hypot(
+            ANCORAS[i][0] - ANCORAS[i - 1][0],
+            ANCORAS[i][1] - ANCORAS[i - 1][1],
+          );
+          L.push(d);
+          T += d;
+        }
+        let alvo = t * T;
+        for (let i = 0; i < L.length; i++) {
+          if (alvo <= L[i]) {
+            const f = L[i] ? alvo / L[i] : 0;
+            return [
+              ANCORAS[i][0] + (ANCORAS[i + 1][0] - ANCORAS[i][0]) * f,
+              ANCORAS[i][1] + (ANCORAS[i + 1][1] - ANCORAS[i][1]) * f,
+            ];
+          }
+          alvo -= L[i];
+        }
+        return ANCORAS[ANCORAS.length - 1];
+      }
+      const SVGNS = "http://www.w3.org/2000/svg";
+      function el(nome, attrs) {
+        const n = document.createElementNS(SVGNS, nome);
+        for (const k in attrs) n.setAttribute(k, attrs[k]);
+        return n;
+      }
+      function renderMapa() {
+        const gR = $("gRota"),
+          gP = $("gParadas");
+        gR.textContent = "";
+        gP.textContent = "";
+        const pts = ANCORAS.map((p) => p.join(",")).join(" ");
+        gR.appendChild(
+          el("polyline", {
+            points: pts,
+            fill: "none",
+            stroke: "#22D3EE",
+            "stroke-width": 9,
+            opacity: 0.1,
+            "stroke-linejoin": "round",
+          }),
+        );
+        gR.appendChild(
+          el("polyline", {
+            points: pts,
+            fill: "none",
+            stroke: "#22D3EE",
+            "stroke-width": 2.6,
+            opacity: 0.85,
+            "stroke-linejoin": "round",
+            "stroke-dasharray": "1 0",
+          }),
+        );
+        const cd = el("g", {});
+        cd.appendChild(
+          el("rect", {
+            x: ANCORAS[0][0] - 13,
+            y: ANCORAS[0][1] - 13,
+            width: 26,
+            height: 26,
+            rx: 6,
+            fill: "#22D3EE",
+          }),
+        );
+        const tcd = el("text", {
+          x: ANCORAS[0][0],
+          y: ANCORAS[0][1] + 4,
+          "text-anchor": "middle",
+          fill: "#06222b",
+          "font-size": "11",
+          "font-weight": "700",
+          "font-family": "Space Grotesk,sans-serif",
+        });
+        tcd.textContent = "CD";
+        cd.appendChild(tcd);
+        gR.appendChild(cd);
+
+        const hoje = deHoje();
+        hoje.forEach((e2, i) => {
+          const t =
+            hoje.length === 1 ? 0.5 : 0.06 + 0.9 * (i / (hoje.length - 1));
+          const [x, y] = pontoEm(t);
+          const g = el("g", {
+            class: "parada-no",
+            tabindex: "0",
+            role: "button",
+            "data-id": e2.id,
+          });
+          g.setAttribute(
+            "aria-label",
+            "Parada " + e2.seq + ": " + e2.destinatario + ", " + e2.status,
+          );
+          if (e2.status === "Saiu para entrega")
+            g.appendChild(
+              el("circle", {
+                cx: x,
+                cy: y,
+                r: 17,
+                fill: corMapa(e2.status),
+                class: "pulso",
+              }),
+            );
+          g.appendChild(
+            el("circle", { cx: x, cy: y, r: 11, fill: corMapa(e2.status) }),
+          );
+          const tx = el("text", { x, y: y + 3.8, "text-anchor": "middle" });
+          tx.textContent = e2.seq;
+          g.appendChild(tx);
+          const titulo = document.createElementNS(SVGNS, "title");
+          titulo.textContent =
+            e2.seq + " · " + e2.destinatario + " · " + e2.status;
+          g.appendChild(titulo);
+          gP.appendChild(g);
+        });
+      }
+
+      /* ===== lista de paradas ===== */
+      function renderLista() {
+        const termo = $("campoBusca").value.trim().toLowerCase();
+        const hoje = deHoje().filter(
+          (e) =>
+            !termo ||
+            e.rastreio.toLowerCase().includes(termo) ||
+            e.destinatario.toLowerCase().includes(termo),
+        );
+        const entregues = deHoje().filter(
+          (e) => e.status === "Entregue",
+        ).length;
+        $("contParadas").textContent =
+          deHoje().length + " paradas · " + entregues + " entregues";
+        const lista = $("lista");
+        if (!hoje.length) {
+          lista.innerHTML =
+            '<div class="vazio">' +
+            '<svg width="72" height="52" viewBox="0 0 72 52" fill="none" aria-hidden="true">' +
+            '<rect x="6" y="14" width="40" height="26" rx="4" stroke="#2E3F63" stroke-width="2"/>' +
+            '<path d="M46 22h12l8 8v10H46V22Z" stroke="#2E3F63" stroke-width="2"/>' +
+            '<circle cx="18" cy="44" r="5" stroke="#22D3EE" stroke-width="2"/>' +
+            '<circle cx="56" cy="44" r="5" stroke="#22D3EE" stroke-width="2"/>' +
+            '<path d="M20 4l6 6-6 6" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/></svg>' +
+            "<strong>Nenhuma parada encontrada</strong>" +
+            (termo
+              ? "Nenhum rastreio ou destinatário bate com “" + esc(termo) + "”."
+              : "Adicione a primeira parada ao romaneio do dia.") +
+            "</div>";
+          return;
+        }
+        lista.innerHTML = hoje
+          .map((e) => {
+            const emAberto =
+              e.status !== "Entregue" && e.status !== "Devolvido";
+            const tent =
+              e.tentativa > 1 || e.status === "Devolvido"
+                ? '<span class="tent">Tentativa <b>' +
+                  (e.status === "Devolvido" ? 3 : e.tentativa) +
+                  "/3</b></span>"
+                : "";
+            const pod = e.pod
+              ? '<span class="tent">POD: ' +
+                esc(e.pod.nome) +
+                " · " +
+                e.pod.hora +
+                "</span>"
+              : "";
+            return (
+              '<div class="item" data-item data-id="' +
+              esc(e.id) +
+              '">' +
+              '<div class="item-linha1">' +
+              '<span class="seq-bola num" style="background:' +
+              corMapa(e.status) +
+              '">' +
+              esc(e.seq) +
+              "</span>" +
+              '<span class="item-rastreio num">' +
+              esc(e.rastreio) +
+              "</span>" +
+              '<span class="item-janela num">Janela ' +
+              esc(e.janela) +
+              "</span>" +
+              "</div>" +
+              '<div class="item-dest">' +
+              esc(e.destinatario) +
+              "</div>" +
+              '<div class="item-end">' +
+              esc(e.endereco) +
+              " · " +
+              esc(e.cidade) +
+              " · CEP " +
+              esc(e.cep) +
+              "</div>" +
+              '<div class="item-rodape">' +
+              '<span class="badge ' +
+              classeBadge(e.status) +
+              '">' +
+              esc(e.status) +
+              "</span>" +
+              tent +
+              pod +
+              '<span class="item-acoes">' +
+              '<button class="btn-icone" data-acao="timeline" data-id="' +
+              esc(e.id) +
+              '" title="Timeline pública de rastreio">Rastreio</button>' +
+              (emAberto
+                ? '<button class="btn-icone btn-verde" data-acao="pod" data-id="' +
+                  esc(e.id) +
+                  '">Entregar</button>' +
+                  '<button class="btn-icone btn-amar" data-acao="oco" data-id="' +
+                  esc(e.id) +
+                  '">Ocorrência</button>'
+                : "") +
+              '<button class="btn-icone" data-testid="editar-item" data-acao="editar" data-id="' +
+              esc(e.id) +
+              '" aria-label="Editar parada ' +
+              esc(e.seq) +
+              '">Editar</button>' +
+              '<button class="btn-icone perigo" data-testid="excluir-item" data-acao="excluir" data-id="' +
+              esc(e.id) +
+              '" aria-label="Excluir parada ' +
+              esc(e.seq) +
+              '">Excluir</button>' +
+              "</span></div></div>"
+            );
+          })
+          .join("");
+      }
+
+      /* ===== fechamento ===== */
+      function linhasResumo(pares) {
+        return pares
+          .map(
+            (p) =>
+              '<div class="acerto-linha"><span>' +
+              p[0] +
+              '</span><span class="num">' +
+              p[1] +
+              "</span></div>",
+          )
+          .join("");
+      }
+      function renderFechamento() {
+        const hoje = deHoje();
+        const entregues = hoje.filter((e) => e.status === "Entregue").length;
+        const problemas = hoje.filter(
+          (e) => e.status === "Insucesso" || e.status === "Devolvido",
+        ).length;
+        const fechado = !!estado.fechHoje;
+        const km = fechado
+          ? estado.fechHoje.km
+          : parseFloat($("fechKm").value) || 0;
+        const preco = fechado
+          ? estado.fechHoje.preco
+          : parseFloat($("fechPreco").value) || 0;
+        $("resumoHoje").innerHTML = linhasResumo([
+          ["Paradas no romaneio", hoje.length],
+          ["Entregues", entregues],
+          ["Insucessos / devoluções", problemas],
+          ["Km rodado", pc1.format(km) + " km"],
+          ["Tarifa por km", brl.format(preco)],
+        ]);
+        $("acertoHoje").textContent = brl.format(km * preco);
+        $("seloHoje").hidden = !fechado;
+        $("fechKm").disabled = fechado;
+        $("fechPreco").disabled = fechado;
+        const b = $("btnFechar");
+        b.disabled = fechado;
+        b.textContent = fechado
+          ? "Romaneio fechado às " + estado.fechHoje.quando
+          : "Fechar romaneio do dia";
+        b.classList.toggle("btn-fant", fechado);
+        b.classList.toggle("btn-cian", !fechado);
+
+        const fo = estado.fechOntem;
+        const ontemEntregas = estado.entregas.filter((e) => e.dia === "ontem");
+        $("resumoOntem").innerHTML = linhasResumo([
+          ["Paradas no romaneio", ontemEntregas.length],
+          [
+            "Entregues",
+            ontemEntregas.filter((e) => e.status === "Entregue").length,
+          ],
+          [
+            "Devolvidos (3 tentativas)",
+            ontemEntregas.filter((e) => e.status === "Devolvido").length,
+          ],
+          ["Km rodado", pc1.format(fo.km) + " km"],
+          ["Tarifa por km", brl.format(fo.preco)],
+        ]);
+        $("acertoOntem").textContent = brl.format(fo.acerto);
+        const dOntem = new Date(Date.now() - 864e5);
+        $("ontemData").textContent =
+          "Encerrado em " +
+          dOntem.toLocaleDateString("pt-BR", {
+            day: "2-digit",
+            month: "long",
+          }) +
+          " · acerto pago ao motorista.";
+      }
+
+      function renderTudo() {
+        renderKpis();
+        renderLista();
+        renderMapa();
+        renderFechamento();
+      }
+
+      /* ===== modais genéricos ===== */
+      let modalAberto = null,
+        focoAnterior = null;
+      function abrirModal(m) {
+        focoAnterior = document.activeElement;
+        m.hidden = false;
+        modalAberto = m;
+        const alvo = m.querySelector("input:not([type=hidden]),select,button");
+        if (alvo) alvo.focus();
+      }
+      function fecharModal() {
+        if (!modalAberto) return;
+        modalAberto.hidden = true;
+        modalAberto = null;
+        if (focoAnterior && document.contains(focoAnterior))
+          focoAnterior.focus();
+      }
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && modalAberto) {
+          ev.preventDefault();
+          fecharModal();
+        }
+      });
+      document.querySelectorAll(".veu").forEach((v) => {
+        v.addEventListener("click", (ev) => {
+          if (ev.target === v || ev.target.closest("[data-fechar]"))
+            fecharModal();
+        });
+      });
+
+      let toastTimer = null;
+      function mostrarToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.hidden = true;
+        }, 2600);
+      }
+
+      /* ===== CRUD ===== */
+      let editandoId = null;
+      function abrirRegistro(id) {
+        editandoId = id || null;
+        const e = id ? achar(id) : null;
+        $("tituloRegistro").textContent = e ? "Editar parada" : "Nova parada";
+        $("formErro").hidden = true;
+        $("f-rastreio").value = e
+          ? e.rastreio
+          : "BR" + String(Math.floor(1e9 + Math.random() * 8.9e9));
+        $("f-dest").value = e ? e.destinatario : "";
+        $("f-end").value = e ? e.endereco : "";
+        $("f-cep").value = e ? e.cep : "";
+        $("f-cidade").value = e ? e.cidade : "";
+        $("f-seq").value = e
+          ? e.seq
+          : deHoje().reduce((m, x) => Math.max(m, x.seq), 0) + 1;
+        $("f-janela").value = e ? e.janela : "08h–12h";
+        $("f-status").value = e ? e.status : "Aguardando coleta";
+        abrirModal($("modalRegistro"));
+      }
+      $("formRegistro").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const faltas = [];
+        const rastreio = $("f-rastreio").value.trim();
+        const dest = $("f-dest").value.trim();
+        const end = $("f-end").value.trim();
+        const cidade = $("f-cidade").value;
+        if (!rastreio) faltas.push("código de rastreio");
+        if (!dest) faltas.push("destinatário");
+        if (!end) faltas.push("endereço");
+        if (!cidade) faltas.push("cidade");
+        if (faltas.length) {
+          const erro = $("formErro");
+          erro.textContent =
+            "Preencha os campos obrigatórios: " + faltas.join(", ") + ".";
+          erro.hidden = false;
+          return;
+        }
+        const dados = {
+          rastreio,
+          destinatario: dest,
+          endereco: end,
+          cep: $("f-cep").value.trim() || "13000-000",
+          cidade,
+          seq: Math.max(
+            1,
+            parseInt($("f-seq").value, 10) || deHoje().length + 1,
+          ),
+          janela: $("f-janela").value,
+          status: $("f-status").value,
+        };
+        if (editandoId) {
+          const e = achar(editandoId);
+          Object.assign(e, dados);
+          addEvento(e, "Dados da parada atualizados pela central");
+          mostrarToast("Parada " + e.seq + " atualizada.");
+        } else {
+          const e = Object.assign(
+            {
+              id: "u-" + Date.now() + "-" + Math.floor(Math.random() * 1e5),
+              dia: "hoje",
+              tentativa: 1,
+              noPrazo: dados.status === "Entregue",
+              pod: null,
+              eventos: [
+                {
+                  h: horaAgora(),
+                  t: "Parada adicionada ao romaneio ROM-2026-0847",
+                  tipo: "cian",
+                },
+              ],
+            },
+            dados,
+          );
+          estado.entregas.push(e);
+          mostrarToast("Parada " + e.seq + " adicionada ao romaneio.");
+        }
+        salvarDados(estado);
+        renderTudo();
+        fecharModal();
+      });
+
+      /* ===== POD ===== */
+      let podId = null;
+      function abrirPod(id) {
+        podId = id;
+        const e = achar(id);
+        $("podSub").textContent = e.rastreio + " · " + e.destinatario;
+        $("podErro").hidden = true;
+        $("pod-nome").value = "";
+        $("pod-doc").value = "";
+        abrirModal($("modalPod"));
+      }
+      $("formPod").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const nome = $("pod-nome").value.trim();
+        const doc = $("pod-doc").value.trim();
+        if (!nome || !doc) {
+          const er = $("podErro");
+          er.textContent = "Informe o nome e o documento de quem recebeu.";
+          er.hidden = false;
+          return;
+        }
+        const e = achar(podId);
+        if (e) {
+          e.status = "Entregue";
+          e.noPrazo = true;
+          e.pod = { nome, doc, hora: horaAgora() };
+          addEvento(
+            e,
+            "Entregue — recebido por " + nome + " (" + doc + ")",
+            "verde",
+          );
+          salvarDados(estado);
+          renderTudo();
+          mostrarToast("Entrega " + e.rastreio + " confirmada com POD.");
+        }
+        fecharModal();
+      });
+
+      /* ===== ocorrência + regra das 3 tentativas ===== */
+      let ocoId = null;
+      function abrirOco(id) {
+        ocoId = id;
+        const e = achar(id);
+        $("ocoSub").textContent = e.rastreio + " · " + e.destinatario;
+        $("ocoAviso").textContent =
+          e.tentativa >= 3
+            ? "Esta é a tentativa 3/3. Ao registrar o insucesso, o objeto será DEVOLVIDO ao remetente automaticamente."
+            : "Tentativa " +
+              e.tentativa +
+              "/3. O insucesso agenda a reentrega para o próximo romaneio.";
+        abrirModal($("modalOco"));
+      }
+      $("formOco").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const e = achar(ocoId);
+        if (e) {
+          const sel = $("oco-cod");
+          const rotulo = sel.options[sel.selectedIndex].textContent.replace(
+            "—",
+            "·",
+          );
+          addEvento(
+            e,
+            "Insucesso — " + rotulo + " (tentativa " + e.tentativa + "/3)",
+            "verm",
+          );
+          if (e.tentativa >= 3) {
+            e.status = "Devolvido";
+            addEvento(
+              e,
+              "Objeto devolvido ao remetente — 3 tentativas sem sucesso",
+              "cinza",
+            );
+            mostrarToast(
+              "3ª falha: " + e.rastreio + " marcado como Devolvido.",
+            );
+          } else {
+            e.status = "Insucesso";
+            e.tentativa += 1;
+            addEvento(
+              e,
+              "Reentrega agendada — tentativa " + e.tentativa + "/3",
+            );
+            mostrarToast(
+              "Ocorrência registrada. Reentrega agendada (" +
+                e.tentativa +
+                "/3).",
+            );
+          }
+          salvarDados(estado);
+          renderTudo();
+        }
+        fecharModal();
+      });
+
+      /* ===== timeline ===== */
+      function abrirTimeline(id) {
+        const e = achar(id);
+        $("tituloTimeline").textContent = "Rastreio " + e.rastreio;
+        $("timelineSub").textContent =
+          e.destinatario + " · " + e.cidade + " · Janela " + e.janela;
+        $("timelineLista").innerHTML = e.eventos
+          .slice()
+          .reverse()
+          .map(
+            (ev2) =>
+              '<li class="ev-' +
+              esc(ev2.tipo || "cian") +
+              '"><span class="ev-hora">' +
+              esc(ev2.h) +
+              '</span><div class="ev-texto">' +
+              esc(ev2.t) +
+              "</div></li>",
+          )
+          .join("");
+        abrirModal($("modalTimeline"));
+      }
+
+      /* ===== interações ===== */
+      $("lista").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-acao]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-id");
+        const acao = btn.getAttribute("data-acao");
+        if (acao === "editar") abrirRegistro(id);
+        else if (acao === "excluir") {
+          const e = achar(id);
+          estado.entregas = estado.entregas.filter((x) => x.id !== id);
+          salvarDados(estado);
+          renderTudo();
+          mostrarToast("Parada " + (e ? e.seq : "") + " removida do romaneio.");
+        } else if (acao === "pod") abrirPod(id);
+        else if (acao === "oco") abrirOco(id);
+        else if (acao === "timeline") abrirTimeline(id);
+      });
+      $("gParadas").addEventListener("click", (ev) => {
+        const g = ev.target.closest(".parada-no");
+        if (g) destacarItem(g.getAttribute("data-id"));
+      });
+      $("gParadas").addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          const g = ev.target.closest(".parada-no");
+          if (g) {
+            ev.preventDefault();
+            destacarItem(g.getAttribute("data-id"));
+          }
+        }
+      });
+      function destacarItem(id) {
+        document
+          .querySelectorAll(".item.destacada")
+          .forEach((i) => i.classList.remove("destacada"));
+        const alvo = document.querySelector(
+          '.item[data-id="' + CSS.escape(id) + '"]',
+        );
+        if (alvo) {
+          alvo.classList.add("destacada");
+          alvo.scrollIntoView({
+            block: "nearest",
+            behavior: E2E ? "auto" : "smooth",
+          });
+        }
+      }
+      $("btnNovo").addEventListener("click", () => abrirRegistro(null));
+      $("btnRestaurar").addEventListener("click", restaurarDemo);
+      $("campoBusca").addEventListener("input", renderLista);
+      $("fechKm").addEventListener("input", () => {
+        estado.cfg.km = parseFloat($("fechKm").value) || 0;
+        salvarDados(estado);
+        renderKpis();
+        renderFechamento();
+      });
+      $("fechPreco").addEventListener("input", () => {
+        estado.cfg.preco = parseFloat($("fechPreco").value) || 0;
+        salvarDados(estado);
+        renderKpis();
+        renderFechamento();
+      });
+      $("btnFechar").addEventListener("click", () => {
+        if (estado.fechHoje) return;
+        const km = parseFloat($("fechKm").value) || 0;
+        const preco = parseFloat($("fechPreco").value) || 0;
+        estado.fechHoje = {
+          km,
+          preco,
+          acerto: km * preco,
+          quando: horaAgora(),
+        };
+        salvarDados(estado);
+        renderFechamento();
+        mostrarToast(
+          "Romaneio fechado. Acerto do motorista: " +
+            brl.format(km * preco) +
+            ".",
+        );
+      });
+
+      /* abas */
+      function trocarAba(qual) {
+        const op = qual === "op";
+        $("vistaOperacao").hidden = !op;
+        $("vistaFechamento").hidden = op;
+        $("abaOperacao").classList.toggle("ativa", op);
+        $("abaFechamento").classList.toggle("ativa", !op);
+        $("abaOperacao").setAttribute("aria-current", op ? "page" : "false");
+        $("abaFechamento").setAttribute("aria-current", op ? "false" : "page");
+      }
+      $("abaOperacao").addEventListener("click", () => trocarAba("op"));
+      $("abaFechamento").addEventListener("click", () => trocarAba("fech"));
+
+      /* login fake */
+      $("formLogin").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        $("telaLogin").hidden = true;
+        $("app").hidden = false;
+        $("btnNovo").focus();
+      });
+
+      /* boot */
+      renderTudo();
+    </script>
+  </body>
+</html>

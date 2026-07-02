@@ -1,0 +1,3128 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>
+      CHAVE — Ordens de serviço em campo · Conceito funcional ANDRADE
+    </title>
+    <meta
+      name="description"
+      content="CHAVE: sistema demonstrativo de ordens de serviço e field service — checklist do técnico, check-in/check-out, assinatura do cliente e faturamento. Conceito funcional do ANDRADE, Estúdio digital."
+    />
+    <meta property="og:title" content="CHAVE — Ordens de serviço em campo" />
+    <meta
+      property="og:description"
+      content="Workbench de OS com checklist que trava a conclusão, assinatura do cliente no canvas e agenda por técnico. Demonstração funcional."
+    />
+    <meta
+      property="og:image"
+      content="https://www.andradestudio.dev.br/opengraph-image"
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F1C19'/%3E%3Cpath d='M9 21.5 17.2 13.3a4.6 4.6 0 0 1 5.9-5.9l-2.8 2.8 1.5 1.5 2.8-2.8a4.6 4.6 0 0 1-5.9 5.9L10.5 23z' fill='%23EA580C'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Roboto+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --fundo: #f7f6f4;
+        --ink: #1f1c19;
+        --ink-2: #57534e;
+        --ink-3: #8a857e;
+        --laranja: #ea580c;
+        --laranja-esc: #c2410c;
+        --laranja-cl: #fff1e7;
+        --aco: #0e7490;
+        --aco-cl: #e6f3f7;
+        --ok: #15803d;
+        --ok-cl: #e9f5ec;
+        --ruim: #b91c1c;
+        --ruim-cl: #fbeaea;
+        --card: #ffffff;
+        --borda: #e5e1db;
+        --borda-2: #d6d1c9;
+        --sombra:
+          0 1px 2px rgba(31, 28, 25, 0.05), 0 4px 14px rgba(31, 28, 25, 0.06);
+        --sombra-2: 0 8px 30px rgba(31, 28, 25, 0.16);
+        --raio: 10px;
+        --mono: "Roboto Mono", ui-monospace, monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        overflow-x: clip;
+      }
+      body {
+        font-family: "Barlow", system-ui, sans-serif;
+        font-weight: 500;
+        background: var(--fundo);
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.45;
+        min-height: 100vh;
+      }
+      .sem-motion *,
+      .sem-motion *::before,
+      .sem-motion *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: inherit;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: var(--ink);
+      }
+      :focus-visible {
+        outline: 2px solid var(--laranja);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      a {
+        color: var(--aco);
+      }
+      .mono {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---------- LOGIN ---------- */
+      .login {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: var(--ink);
+        background-image:
+          radial-gradient(
+            1100px 500px at 85% -10%,
+            rgba(234, 88, 12, 0.22),
+            transparent 60%
+          ),
+          radial-gradient(
+            800px 420px at 0% 110%,
+            rgba(14, 116, 144, 0.25),
+            transparent 55%
+          ),
+          repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.018) 0 2px,
+            transparent 2px 14px
+          );
+      }
+      .login-card {
+        width: 100%;
+        max-width: 400px;
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: var(--sombra-2);
+        padding: 36px 34px 28px;
+        animation: subir 0.45s ease both;
+      }
+      @keyframes subir {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .marca {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .marca-ico {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: var(--ink);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .marca-nome {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+      .marca-nome em {
+        font-style: normal;
+        color: var(--laranja);
+      }
+      .login-tag {
+        color: var(--ink-2);
+        margin: 10px 0 24px;
+        font-size: 14.5px;
+      }
+      .campo {
+        display: block;
+        margin-bottom: 14px;
+      }
+      .campo > span {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        margin-bottom: 5px;
+      }
+      .campo input,
+      .campo select,
+      .campo textarea {
+        width: 100%;
+        border: 1px solid var(--borda-2);
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: #fdfcfb;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .campo input:focus,
+      .campo select:focus,
+      .campo textarea:focus {
+        border-color: var(--laranja);
+        box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+        outline: none;
+      }
+      .campo textarea {
+        resize: vertical;
+        min-height: 64px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 10px 18px;
+        transition:
+          background 0.15s,
+          transform 0.15s,
+          box-shadow 0.15s;
+        white-space: nowrap;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-laranja {
+        background: var(--laranja);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+      }
+      .btn-laranja:hover {
+        background: var(--laranja-esc);
+      }
+      .btn-fantasma {
+        border: 1px solid var(--borda-2);
+        background: var(--card);
+        color: var(--ink-2);
+      }
+      .btn-fantasma:hover {
+        border-color: var(--ink-3);
+        color: var(--ink);
+      }
+      .btn-aco {
+        background: var(--aco);
+        color: #fff;
+      }
+      .btn-aco:hover {
+        background: #0b5d74;
+      }
+      .btn-ok {
+        background: var(--ok);
+        color: #fff;
+      }
+      .btn-ok:hover {
+        background: #116632;
+      }
+      .btn-larga {
+        width: 100%;
+        padding: 12px;
+      }
+      .login-nota {
+        margin-top: 16px;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--ink-3);
+      }
+
+      /* ---------- TOPBAR ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--ink);
+        color: #f5f1ec;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 20px;
+        box-shadow: 0 2px 12px rgba(31, 28, 25, 0.25);
+      }
+      .topbar .marca-nome {
+        font-size: 19px;
+      }
+      .topbar .marca-ico {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .busca-wrap {
+        flex: 1;
+        min-width: 0;
+        max-width: 420px;
+        position: relative;
+      }
+      .busca-wrap svg {
+        position: absolute;
+        left: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.55;
+      }
+      .busca-wrap input {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.07);
+        color: #f5f1ec;
+        border-radius: 8px;
+        padding: 8px 12px 8px 34px;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .busca-wrap input::placeholder {
+        color: rgba(245, 241, 236, 0.45);
+      }
+      .busca-wrap input:focus {
+        border-color: var(--laranja);
+        background: rgba(255, 255, 255, 0.11);
+        outline: none;
+      }
+      .top-acoes {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+      }
+      .nav-vis {
+        display: flex;
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 8px;
+        padding: 3px;
+        gap: 2px;
+      }
+      .nav-vis button {
+        padding: 6px 13px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 13.5px;
+        color: rgba(245, 241, 236, 0.65);
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .nav-vis button[aria-current="true"] {
+        background: var(--laranja);
+        color: #fff;
+      }
+      .btn-restaurar {
+        color: rgba(245, 241, 236, 0.6);
+        font-size: 13px;
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        padding: 7px 10px;
+        border-radius: 7px;
+        transition:
+          color 0.15s,
+          background 0.15s;
+      }
+      .btn-restaurar:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      /* ---------- LAYOUT ---------- */
+      .principal {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 22px 20px 90px;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr) 1.35fr;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        padding: 14px 16px;
+        box-shadow: var(--sombra);
+        animation: subir 0.4s ease both;
+      }
+      .kpi:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .kpi:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .kpi:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .kpi:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+      .kpi-rotulo {
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+      .kpi-valor {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 25px;
+        font-weight: 600;
+        margin-top: 4px;
+        line-height: 1.1;
+      }
+      .kpi-valor small {
+        font-size: 13px;
+        color: var(--ink-3);
+        font-weight: 500;
+      }
+      .kpi-extra {
+        font-size: 12px;
+        color: var(--ink-2);
+        margin-top: 3px;
+      }
+      .kpi-grafico svg {
+        display: block;
+        width: 100%;
+        height: 56px;
+        margin-top: 6px;
+      }
+
+      /* ---------- ABAS ---------- */
+      .barra-abas {
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+        border-bottom: 2px solid var(--borda-2);
+        margin-bottom: 0;
+        flex-wrap: wrap;
+      }
+      .abas {
+        display: flex;
+        gap: 2px;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .abas::-webkit-scrollbar {
+        display: none;
+      }
+      .aba {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 14px 9px;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--ink-2);
+        border-bottom: 3px solid transparent;
+        margin-bottom: -2px;
+        transition:
+          color 0.15s,
+          border-color 0.15s;
+        white-space: nowrap;
+      }
+      .aba:hover {
+        color: var(--ink);
+      }
+      .aba[aria-selected="true"] {
+        color: var(--laranja-esc);
+        border-color: var(--laranja);
+      }
+      .aba .cont {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        background: var(--borda);
+        color: var(--ink-2);
+        border-radius: 20px;
+        padding: 1px 7px;
+        font-weight: 600;
+      }
+      .aba[aria-selected="true"] .cont {
+        background: var(--laranja-cl);
+        color: var(--laranja-esc);
+      }
+      .filtros {
+        display: flex;
+        gap: 8px;
+        padding-bottom: 8px;
+      }
+      .filtros select {
+        border: 1px solid var(--borda-2);
+        border-radius: 7px;
+        padding: 6px 9px;
+        background: var(--card);
+        font-size: 13.5px;
+        color: var(--ink-2);
+        max-width: 170px;
+      }
+
+      /* ---------- CARDS DE OS ---------- */
+      .lista {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 14px;
+      }
+      .os-card {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-left: 4px solid var(--borda-2);
+        border-radius: var(--raio);
+        box-shadow: var(--sombra);
+        overflow: hidden;
+        animation: subir 0.3s ease both;
+        transition:
+          box-shadow 0.2s,
+          border-color 0.2s;
+      }
+      .os-card.aberto {
+        box-shadow: var(--sombra-2);
+        border-color: var(--borda-2);
+      }
+      .os-card[data-pri="Baixa"] {
+        border-left-color: #a8a29e;
+      }
+      .os-card[data-pri="Média"] {
+        border-left-color: var(--aco);
+      }
+      .os-card[data-pri="Alta"] {
+        border-left-color: var(--laranja);
+      }
+      .os-card[data-pri="Urgente"] {
+        border-left-color: var(--ruim);
+      }
+      .os-topo {
+        display: grid;
+        grid-template-columns: auto 1fr auto auto;
+        gap: 6px 16px;
+        align-items: center;
+        padding: 12px 14px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .os-topo:hover {
+        background: #fcfbf9;
+      }
+      .os-num {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .os-resumo {
+        min-width: 0;
+      }
+      .os-cli {
+        font-weight: 600;
+        font-size: 15px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .os-eq {
+        font-size: 13px;
+        color: var(--ink-2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .os-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .selo {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        border-radius: 20px;
+        padding: 3px 10px;
+        white-space: nowrap;
+      }
+      .selo-pri {
+        border: 1px solid currentColor;
+        background: transparent;
+      }
+      .selo[data-st="Aberta"] {
+        background: #f1efeb;
+        color: var(--ink-2);
+      }
+      .selo[data-st="Agendada"] {
+        background: var(--aco-cl);
+        color: var(--aco);
+      }
+      .selo[data-st="Em execução"] {
+        background: var(--laranja-cl);
+        color: var(--laranja-esc);
+      }
+      .selo[data-st="Concluída"] {
+        background: var(--ok-cl);
+        color: var(--ok);
+      }
+      .selo[data-st="Faturada"] {
+        background: var(--ink);
+        color: #fff;
+      }
+      .pri-Baixa {
+        color: #78716c;
+      }
+      .pri-Média {
+        color: var(--aco);
+      }
+      .pri-Alta {
+        color: var(--laranja-esc);
+      }
+      .pri-Urgente {
+        color: var(--ruim);
+      }
+      .os-data {
+        font-size: 12.5px;
+        color: var(--ink-3);
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+      .os-acoes {
+        display: flex;
+        gap: 2px;
+      }
+      .btn-ico {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border-radius: 7px;
+        color: var(--ink-3);
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .btn-ico:hover {
+        background: var(--fundo);
+        color: var(--ink);
+      }
+      .btn-ico.perigo:hover {
+        background: var(--ruim-cl);
+        color: var(--ruim);
+      }
+      .chevron {
+        transition: transform 0.2s;
+      }
+      .aberto .chevron {
+        transform: rotate(180deg);
+      }
+
+      /* corpo expandido */
+      .os-corpo {
+        border-top: 1px solid var(--borda);
+        background: #fcfbf9;
+        padding: 16px 16px 18px;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 18px;
+      }
+      .bloco {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 9px;
+        padding: 13px 14px;
+      }
+      .bloco h4 {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        margin-bottom: 9px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .bloco h4 .fio {
+        flex: 1;
+        height: 1px;
+        background: var(--borda);
+      }
+      .par {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 3px 12px;
+        font-size: 13.5px;
+      }
+      .par dt {
+        color: var(--ink-3);
+        font-weight: 500;
+      }
+      .par dd {
+        color: var(--ink);
+        font-weight: 500;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .col-esq,
+      .col-dir {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      /* checklist */
+      .chk-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 0;
+        border-bottom: 1px dashed var(--borda);
+      }
+      .chk-item:last-child {
+        border-bottom: none;
+      }
+      .chk-rotulo {
+        flex: 1;
+        font-size: 13.5px;
+        min-width: 0;
+      }
+      .chk-rotulo .ob {
+        color: var(--laranja-esc);
+        font-weight: 700;
+      }
+      .chk-grupo {
+        display: flex;
+        gap: 4px;
+        flex: none;
+      }
+      .chk-btn {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        border: 1px solid var(--borda-2);
+        border-radius: 6px;
+        padding: 4px 8px;
+        color: var(--ink-3);
+        background: var(--card);
+        transition: all 0.15s;
+      }
+      .chk-btn:hover {
+        border-color: var(--ink-3);
+        color: var(--ink);
+      }
+      .chk-btn[aria-pressed="true"][data-v="C"] {
+        background: var(--ok);
+        border-color: var(--ok);
+        color: #fff;
+      }
+      .chk-btn[aria-pressed="true"][data-v="NC"] {
+        background: var(--ruim);
+        border-color: var(--ruim);
+        color: #fff;
+      }
+      .chk-btn[aria-pressed="true"][data-v="NA"] {
+        background: var(--ink-2);
+        border-color: var(--ink-2);
+        color: #fff;
+      }
+      .chk-pendente {
+        background: var(--laranja-cl);
+        border-radius: 6px;
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+      .chk-aviso {
+        margin-top: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ruim);
+        background: var(--ruim-cl);
+        border-radius: 7px;
+        padding: 7px 10px;
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+
+      /* peças e totais */
+      .tab-pecas {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .tab-pecas th {
+        text-align: left;
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        padding: 3px 6px 5px;
+        border-bottom: 1px solid var(--borda);
+      }
+      .tab-pecas td {
+        padding: 6px;
+        border-bottom: 1px dashed var(--borda);
+        font-variant-numeric: tabular-nums;
+      }
+      .tab-pecas .num {
+        text-align: right;
+        font-family: var(--mono);
+        font-size: 12.5px;
+      }
+      .tab-pecas .cod {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-2);
+      }
+      .linha-add {
+        display: flex;
+        gap: 6px;
+        margin-top: 9px;
+        flex-wrap: wrap;
+      }
+      .linha-add select,
+      .linha-add input {
+        border: 1px solid var(--borda-2);
+        border-radius: 6px;
+        padding: 5px 8px;
+        font-size: 13px;
+        background: #fdfcfb;
+      }
+      .linha-add select {
+        flex: 1;
+        min-width: 140px;
+      }
+      .linha-add input {
+        width: 58px;
+      }
+      .mo-linha {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        font-size: 13.5px;
+        flex-wrap: wrap;
+      }
+      .mo-linha input {
+        border: 1px solid var(--borda-2);
+        border-radius: 6px;
+        padding: 5px 8px;
+        width: 70px;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .total-os {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-top: 11px;
+        padding-top: 10px;
+        border-top: 2px solid var(--ink);
+        font-weight: 700;
+      }
+      .total-os .mono {
+        font-size: 19px;
+      }
+
+      /* assinatura */
+      .ass-area {
+        border: 1.5px dashed var(--borda-2);
+        border-radius: 8px;
+        background: #fdfcfb;
+        position: relative;
+      }
+      .ass-area canvas {
+        display: block;
+        width: 100%;
+        height: 120px;
+        touch-action: none;
+        border-radius: 8px;
+        cursor: crosshair;
+      }
+      .ass-dica {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--ink-3);
+        font-size: 13px;
+        pointer-events: none;
+      }
+      .ass-campos {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 8px;
+        margin-top: 9px;
+      }
+      .ass-feita {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .ass-feita svg {
+        flex: none;
+        background: #fdfcfb;
+        border: 1px solid var(--borda);
+        border-radius: 8px;
+      }
+      .selo-garantia {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--ok-cl);
+        color: var(--ok);
+        border: 1px solid #bbdfc5;
+        border-radius: 8px;
+        padding: 6px 11px;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-top: 10px;
+      }
+      .fluxo-acoes {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .fluxo-hora {
+        font-size: 12.5px;
+        color: var(--ink-2);
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---------- AGENDA ---------- */
+      .agenda-cab {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin: 6px 0 16px;
+      }
+      .agenda-cab h2 {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .agenda-cab span {
+        color: var(--ink-3);
+        font-size: 14px;
+      }
+      .agenda-grade {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+        gap: 14px;
+      }
+      .tec-col {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        box-shadow: var(--sombra);
+        overflow: hidden;
+      }
+      .tec-cab {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 2px solid var(--borda);
+      }
+      .tec-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 13px;
+        color: #fff;
+        flex: none;
+      }
+      .tec-cab .nm {
+        font-weight: 600;
+        font-size: 14.5px;
+        line-height: 1.2;
+      }
+      .tec-cab .qt {
+        font-size: 12px;
+        color: var(--ink-3);
+      }
+      .agenda-item {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 10px;
+        padding: 10px 14px;
+        border-bottom: 1px dashed var(--borda);
+        font-size: 13px;
+      }
+      .agenda-item:last-child {
+        border-bottom: none;
+      }
+      .agenda-hora {
+        font-family: var(--mono);
+        font-weight: 600;
+        color: var(--laranja-esc);
+        grid-row: span 2;
+      }
+      .agenda-item .cl {
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .agenda-item .eq {
+        color: var(--ink-2);
+        font-size: 12.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .agenda-vazio {
+        padding: 16px 14px;
+        color: var(--ink-3);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      /* ---------- VAZIO ---------- */
+      .vazio {
+        text-align: center;
+        padding: 52px 20px;
+        color: var(--ink-3);
+      }
+      .vazio svg {
+        margin-bottom: 14px;
+      }
+      .vazio p {
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .vazio small {
+        font-size: 13px;
+      }
+
+      /* ---------- MODAL ---------- */
+      .modal-fundo {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(31, 28, 25, 0.5);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 4vh 16px;
+        overflow-y: auto;
+        animation: fundoIn 0.2s ease both;
+      }
+      @keyframes fundoIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal {
+        background: var(--card);
+        border-radius: 14px;
+        box-shadow: var(--sombra-2);
+        width: 100%;
+        max-width: 640px;
+        animation: subir 0.25s ease both;
+      }
+      .modal-cab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--borda);
+      }
+      .modal-cab h3 {
+        font-size: 17px;
+        font-weight: 700;
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+      }
+      .modal-cab .mono {
+        color: var(--ink-3);
+        font-size: 13px;
+      }
+      .modal-corpo {
+        padding: 18px 22px 22px;
+      }
+      .form-grade {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px 14px;
+      }
+      .form-grade .span2 {
+        grid-column: span 2;
+      }
+      fieldset {
+        border: none;
+        margin-bottom: 6px;
+      }
+      legend {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--laranja-esc);
+        margin-bottom: 8px;
+        padding-top: 6px;
+      }
+      .erro-msg {
+        display: none;
+        color: var(--ruim);
+        font-size: 12px;
+        font-weight: 600;
+        margin: -9px 0 10px;
+      }
+      .invalido input,
+      .invalido select {
+        border-color: var(--ruim) !important;
+        box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
+      }
+      .invalido .erro-msg {
+        display: block;
+      }
+      .modal-pe {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 14px 22px;
+        border-top: 1px solid var(--borda);
+        background: #fcfbf9;
+        border-radius: 0 0 14px 14px;
+      }
+
+      /* ---------- BANNER / TOAST ---------- */
+      .banner {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        background: var(--ink);
+        color: rgba(245, 241, 236, 0.75);
+        font-size: 12.5px;
+        text-align: center;
+        padding: 8px 14px;
+      }
+      .banner a {
+        color: #f6ad7b;
+        font-weight: 600;
+      }
+      .toast {
+        position: fixed;
+        bottom: 52px;
+        left: 50%;
+        transform: translate(-50%, 16px);
+        z-index: 55;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 9px;
+        padding: 11px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: var(--sombra-2);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+        max-width: 92vw;
+      }
+      .toast.ver {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .toast.erro {
+        background: var(--ruim);
+      }
+      .toast.ok {
+        background: var(--ok);
+      }
+
+      /* ---------- RESPONSIVO ---------- */
+      @media (max-width: 900px) {
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .kpi-grafico {
+          grid-column: span 2;
+        }
+        .os-corpo {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 680px) {
+        .topbar {
+          flex-wrap: wrap;
+          padding: 10px 12px;
+          gap: 8px;
+        }
+        .busca-wrap {
+          order: 5;
+          max-width: none;
+          flex-basis: 100%;
+        }
+        .principal {
+          padding: 16px 12px 100px;
+        }
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .kpi-valor {
+          font-size: 20px;
+        }
+        .barra-abas {
+          gap: 8px;
+        }
+        .filtros {
+          width: 100%;
+          padding-bottom: 10px;
+        }
+        .filtros select {
+          flex: 1;
+          min-width: 0;
+          max-width: none;
+        }
+        .os-topo {
+          grid-template-columns: 1fr auto;
+          gap: 4px 10px;
+        }
+        .os-num {
+          order: -1;
+        }
+        .os-meta {
+          justify-content: flex-start;
+          grid-column: span 2;
+        }
+        .os-acoes {
+          grid-row: 1;
+          justify-self: end;
+        }
+        .os-corpo {
+          padding: 12px 10px 14px;
+        }
+        .ass-campos {
+          grid-template-columns: 1fr;
+        }
+        .nav-vis button {
+          padding: 6px 10px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOGIN -->
+    <div class="login" id="telaLogin">
+      <div class="login-card">
+        <div class="marca">
+          <span class="marca-ico" aria-hidden="true"
+            ><svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <path
+                d="M9 21.5 17.2 13.3a4.6 4.6 0 0 1 5.9-5.9l-2.8 2.8 1.5 1.5 2.8-2.8a4.6 4.6 0 0 1-5.9 5.9L10.5 23z"
+                fill="#EA580C"
+              /></svg
+          ></span>
+          <span class="marca-nome">CHA<em>VE</em></span>
+        </div>
+        <p class="login-tag">
+          Ordens de serviço em campo, sem papel. Checklist, assinatura e
+          faturamento no mesmo lugar.
+        </p>
+        <label class="campo"
+          ><span>E-mail</span>
+          <input
+            type="email"
+            id="loginEmail"
+            value="demo@chave-os.com.br"
+            autocomplete="off"
+          />
+        </label>
+        <label class="campo"
+          ><span>Senha</span>
+          <input
+            type="password"
+            id="loginSenha"
+            value="demonstracao"
+            autocomplete="off"
+          />
+        </label>
+        <button
+          class="btn btn-laranja btn-larga"
+          data-testid="login-entrar"
+          id="btnEntrar"
+        >
+          Entrar na demonstração
+        </button>
+        <p class="login-nota">
+          Ambiente de demonstração — qualquer credencial entra.
+        </p>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div id="app" hidden>
+      <header class="topbar">
+        <div class="marca">
+          <span class="marca-ico" aria-hidden="true"
+            ><svg width="19" height="19" viewBox="0 0 32 32" fill="none">
+              <path
+                d="M9 21.5 17.2 13.3a4.6 4.6 0 0 1 5.9-5.9l-2.8 2.8 1.5 1.5 2.8-2.8a4.6 4.6 0 0 1-5.9 5.9L10.5 23z"
+                fill="#EA580C"
+              /></svg
+          ></span>
+          <span class="marca-nome">CHA<em>VE</em></span>
+        </div>
+        <div class="busca-wrap">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.8-3.8" />
+          </svg>
+          <input
+            type="search"
+            id="campoBusca"
+            data-testid="busca"
+            placeholder="Buscar por nº da OS, cliente ou equipamento…"
+            aria-label="Buscar ordens de serviço"
+          />
+        </div>
+        <div class="top-acoes">
+          <nav class="nav-vis" aria-label="Visões">
+            <button id="navOrdens" aria-current="true">Ordens</button>
+            <button id="navAgenda" aria-current="false">Agenda do dia</button>
+          </nav>
+          <button
+            class="btn btn-laranja"
+            data-testid="novo-registro"
+            id="btnNova"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Nova OS
+          </button>
+          <button
+            class="btn-restaurar"
+            data-testid="restaurar-demo"
+            id="btnRestaurar"
+            title="Restaurar dados da demonstração"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 4v5h5" />
+            </svg>
+            Restaurar demo
+          </button>
+        </div>
+      </header>
+
+      <main class="principal">
+        <section class="kpis" aria-label="Indicadores do mês">
+          <div class="kpi">
+            <div class="kpi-rotulo">OS concluídas no mês</div>
+            <div class="kpi-valor" data-testid="kpi-total" id="kpiTotal">—</div>
+            <div class="kpi-extra" id="kpiTotalExtra"></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-rotulo">TMA de atendimento</div>
+            <div class="kpi-valor" id="kpiTma">—</div>
+            <div class="kpi-extra">check-in → check-out</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-rotulo">First-time fix</div>
+            <div class="kpi-valor" id="kpiFtf">—</div>
+            <div class="kpi-extra">resolvidas na 1ª visita</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-rotulo">Faturamento do mês</div>
+            <div class="kpi-valor" id="kpiFat">—</div>
+            <div class="kpi-extra">OS faturadas</div>
+          </div>
+          <div class="kpi kpi-grafico">
+            <div class="kpi-rotulo">Concluídas por dia · últimos 30 dias</div>
+            <svg
+              id="grafico"
+              role="img"
+              aria-label="Gráfico de barras: ordens concluídas por dia nos últimos 30 dias"
+            ></svg>
+          </div>
+        </section>
+
+        <section id="viewOrdens">
+          <div class="barra-abas">
+            <div
+              class="abas"
+              role="tablist"
+              aria-label="Status das ordens de serviço"
+              id="abas"
+            >
+              <button
+                class="aba"
+                role="tab"
+                data-aba="Aberta"
+                aria-selected="true"
+              >
+                Aberta <span class="cont">0</span>
+              </button>
+              <button
+                class="aba"
+                role="tab"
+                data-aba="Agendada"
+                aria-selected="false"
+              >
+                Agendada <span class="cont">0</span>
+              </button>
+              <button
+                class="aba"
+                role="tab"
+                data-aba="Em execução"
+                aria-selected="false"
+              >
+                Em execução <span class="cont">0</span>
+              </button>
+              <button
+                class="aba"
+                role="tab"
+                data-aba="Concluída"
+                aria-selected="false"
+              >
+                Concluída <span class="cont">0</span>
+              </button>
+              <button
+                class="aba"
+                role="tab"
+                data-aba="Faturada"
+                aria-selected="false"
+              >
+                Faturada <span class="cont">0</span>
+              </button>
+            </div>
+            <div class="filtros">
+              <select id="filtroTec" aria-label="Filtrar por técnico">
+                <option value="">Técnico: todos</option>
+              </select>
+              <select id="filtroPri" aria-label="Filtrar por prioridade">
+                <option value="">Prioridade: todas</option>
+                <option>Baixa</option>
+                <option>Média</option>
+                <option>Alta</option>
+                <option>Urgente</option>
+              </select>
+            </div>
+          </div>
+          <div class="lista" data-testid="lista-principal" id="lista"></div>
+        </section>
+
+        <section id="viewAgenda" hidden>
+          <div class="agenda-cab">
+            <h2>Agenda do dia</h2>
+            <span id="agendaData"></span>
+          </div>
+          <div class="agenda-grade" id="agendaGrade"></div>
+        </section>
+      </main>
+
+      <!-- MODAL CRIAR/EDITAR -->
+      <div class="modal-fundo" id="modalFundo" hidden>
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modalTitulo"
+          data-testid="modal"
+        >
+          <div class="modal-cab">
+            <h3>
+              <span id="modalTitulo">Nova ordem de serviço</span>
+              <span class="mono" id="modalNum"></span>
+            </h3>
+            <button
+              class="btn-ico"
+              id="btnFecharModal"
+              aria-label="Fechar janela"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <form id="formRegistro" data-testid="form-registro" novalidate>
+            <div class="modal-corpo">
+              <fieldset>
+                <legend>Cliente</legend>
+                <div class="form-grade">
+                  <label class="campo span2" id="wrapCliente"
+                    ><span>Razão social *</span>
+                    <input
+                      type="text"
+                      id="f-cliente"
+                      name="cliente"
+                      placeholder="Ex.: Padaria Pão da Vila Ltda"
+                    />
+                    <span class="erro-msg"
+                      >Informe a razão social do cliente.</span
+                    >
+                  </label>
+                  <label class="campo"
+                    ><span>CNPJ</span>
+                    <input
+                      type="text"
+                      id="f-cnpj"
+                      name="cnpj"
+                      placeholder="00.000.000/0001-00"
+                    />
+                  </label>
+                  <label class="campo"
+                    ><span>Contato</span>
+                    <input
+                      type="text"
+                      id="f-contato"
+                      name="contato"
+                      placeholder="Nome · telefone"
+                    />
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Equipamento</legend>
+                <div class="form-grade">
+                  <label class="campo" id="wrapEquip"
+                    ><span>Tipo *</span>
+                    <input
+                      type="text"
+                      id="f-equip-tipo"
+                      name="equipTipo"
+                      placeholder="Ex.: Split 18.000 BTUs"
+                    />
+                    <span class="erro-msg">Informe o equipamento.</span>
+                  </label>
+                  <label class="campo"
+                    ><span>Marca</span>
+                    <input
+                      type="text"
+                      id="f-equip-marca"
+                      name="equipMarca"
+                      placeholder="Ex.: Springer"
+                    />
+                  </label>
+                  <label class="campo"
+                    ><span>Nº de série</span>
+                    <input
+                      type="text"
+                      id="f-equip-serie"
+                      name="equipSerie"
+                      placeholder="Ex.: SPR-84213"
+                    />
+                  </label>
+                  <label class="campo"
+                    ><span>Localização</span>
+                    <input
+                      type="text"
+                      id="f-equip-local"
+                      name="equipLocal"
+                      placeholder="Ex.: sala 3"
+                    />
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Serviço</legend>
+                <div class="form-grade">
+                  <label class="campo"
+                    ><span>Tipo de serviço</span>
+                    <select id="f-tipo" name="tipo">
+                      <option>Preventiva</option>
+                      <option>Corretiva</option>
+                      <option>Instalação</option>
+                      <option>Orçamento</option>
+                    </select>
+                  </label>
+                  <label class="campo"
+                    ><span>Prioridade</span>
+                    <select id="f-prioridade" name="prioridade">
+                      <option>Baixa</option>
+                      <option selected>Média</option>
+                      <option>Alta</option>
+                      <option>Urgente</option>
+                    </select>
+                  </label>
+                  <label class="campo"
+                    ><span>Técnico designado</span>
+                    <select id="f-tecnico" name="tecnico">
+                      <option value="">— a designar —</option>
+                    </select>
+                  </label>
+                  <label class="campo"
+                    ><span>Data/hora agendada</span>
+                    <input type="datetime-local" id="f-data" name="data" />
+                  </label>
+                  <label class="campo span2"
+                    ><span>Defeito relatado</span>
+                    <textarea
+                      id="f-defeito"
+                      name="defeito"
+                      placeholder="O que o cliente relatou?"
+                    ></textarea>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="modal-pe">
+              <button type="button" class="btn btn-fantasma" id="btnCancelar">
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                class="btn btn-laranja"
+                data-testid="salvar-registro"
+              >
+                Salvar OS
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <footer class="banner" role="note">
+        Demonstração funcional · dados fictícios · tudo roda no seu navegador ·
+        <a href="/conceitos">ANDRADE, Estúdio digital</a>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      "use strict";
+      /* ===== modo determinístico p/ verificação ===== */
+      const E2E =
+        new URLSearchParams(location.search).has("e2e") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (E2E) document.documentElement.classList.add("sem-motion");
+
+      /* ===== utilidades ===== */
+      function esc(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      const fmtBRL = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+      const fmtDtHr = new Intl.DateTimeFormat("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      const fmtDt = new Intl.DateTimeFormat("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      });
+      const fmtHr = new Intl.DateTimeFormat("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      const fmtLongo = new Intl.DateTimeFormat("pt-BR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      });
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const DIA = 86400000;
+      function mesmoDia(a, b) {
+        return new Date(a).toDateString() === new Date(b).toDateString();
+      }
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      /* ===== catálogos ===== */
+      const TECNICOS = [
+        { id: "t1", nome: "Carlos Menezes", cor: "#0E7490" },
+        { id: "t2", nome: "Ana Paula Duarte", cor: "#EA580C" },
+        { id: "t3", nome: "Roberto Tavares", cor: "#15803D" },
+        { id: "t4", nome: "Juliana Freitas", cor: "#1F1C19" },
+      ];
+      const CLIENTES = [
+        {
+          rs: "Padaria Pão da Vila Ltda",
+          cnpj: "12.457.883/0001-04",
+          ctt: "Sr. Nelson · (19) 99812-4471",
+          cid: "Campinas",
+        },
+        {
+          rs: "Clínica OdontoSorriso Campinas",
+          cnpj: "08.234.551/0001-77",
+          ctt: "Dra. Marta · (19) 98123-0087",
+          cid: "Campinas",
+        },
+        {
+          rs: "Supermercado Bom Preço Sumaré",
+          cnpj: "04.981.226/0001-30",
+          ctt: "Wagner (gerência) · (19) 97701-2214",
+          cid: "Sumaré",
+        },
+        {
+          rs: "Academia Corpus Taquaral",
+          cnpj: "21.664.090/0001-12",
+          ctt: "Renata · (19) 99655-7830",
+          cid: "Campinas",
+        },
+        {
+          rs: "Restaurante Sabor Mineiro",
+          cnpj: "07.118.402/0001-59",
+          ctt: "Seu Geraldo · (19) 98877-1290",
+          cid: "Campinas",
+        },
+        {
+          rs: "Escritório Contábil Lima & Prado",
+          cnpj: "15.309.874/0001-25",
+          ctt: "Fabiana · (19) 99120-4432",
+          cid: "Campinas",
+        },
+        {
+          rs: "Farmácia Droga Norte",
+          cnpj: "02.887.410/0001-83",
+          ctt: "Paulo · (19) 97815-6604",
+          cid: "Sumaré",
+        },
+        {
+          rs: "Hotel Villa Campineira",
+          cnpj: "10.552.906/0001-41",
+          ctt: "Governança · (19) 3251-8890",
+          cid: "Campinas",
+        },
+        {
+          rs: "Escola Pequeno Príncipe",
+          cnpj: "05.774.238/0001-96",
+          ctt: "Secretaria · (19) 3873-2011",
+          cid: "Sumaré",
+        },
+        {
+          rs: "Gráfica RápidaPrint",
+          cnpj: "18.440.615/0001-08",
+          ctt: "Michele · (19) 99340-2278",
+          cid: "Campinas",
+        },
+        {
+          rs: "Auto Center Sumaré Pneus",
+          cnpj: "09.226.371/0001-64",
+          ctt: "Índio · (19) 98104-5511",
+          cid: "Sumaré",
+        },
+        {
+          rs: "Laboratório VidaLab Análises",
+          cnpj: "13.905.782/0001-20",
+          ctt: "Dr. Otávio · (19) 3232-7745",
+          cid: "Campinas",
+        },
+        {
+          rs: "Pet Shop Amigo Fiel",
+          cnpj: "20.117.494/0001-53",
+          ctt: "Carla · (19) 99518-3306",
+          cid: "Campinas",
+        },
+        {
+          rs: "Condomínio Edifício Anhumas",
+          cnpj: "01.663.928/0001-37",
+          ctt: "Zelador Ademir · (19) 98762-0149",
+          cid: "Campinas",
+        },
+      ];
+      const EQUIPS = [
+        { seg: "clima", tp: "Split 9.000 BTUs", mc: "Elgin" },
+        { seg: "clima", tp: "Split 12.000 BTUs", mc: "Springer Midea" },
+        { seg: "clima", tp: "Split 18.000 BTUs", mc: "Fujitsu" },
+        { seg: "clima", tp: "Split 24.000 BTUs", mc: "Daikin" },
+        { seg: "clima", tp: "Piso-teto 36.000 BTUs", mc: "Carrier" },
+        { seg: "clima", tp: "Cassete 48.000 BTUs", mc: "LG" },
+        {
+          seg: "eletrica",
+          tp: "Quadro de distribuição trifásico",
+          mc: "Schneider",
+        },
+        { seg: "eletrica", tp: "Nobreak 3 kVA", mc: "SMS" },
+        { seg: "eletrica", tp: "Gerador 15 kVA", mc: "Toyama" },
+        { seg: "hidraulica", tp: "Pressurizador predial", mc: "Komeco" },
+        {
+          seg: "hidraulica",
+          tp: "Bomba centrífuga 1 CV",
+          mc: "Schneider Motobombas",
+        },
+        { seg: "hidraulica", tp: "Aquecedor de passagem a gás", mc: "Rinnai" },
+      ];
+      const LOCAIS = [
+        "recepção",
+        "sala 1",
+        "sala 2",
+        "sala 3",
+        "cozinha industrial",
+        "área técnica",
+        "subsolo",
+        "cobertura",
+        "salão principal",
+        "escritório 2º andar",
+      ];
+      const PECAS = [
+        { cod: "CAP-35", ds: "Capacitor 35 µF 440 V", vl: 48.9 },
+        { cod: "GAS-410", ds: "Carga de gás R410A (kg)", vl: 185 },
+        { cod: "FIL-SEC", ds: 'Filtro secador 3/8"', vl: 64.5 },
+        { cod: "PLA-UNI", ds: "Placa universal inverter", vl: 289 },
+        { cod: "MOT-VEN", ds: "Motor ventilador da condensadora", vl: 242 },
+        { cod: "CON-25A", ds: "Contatora tripolar 25 A", vl: 96 },
+        { cod: "DIS-BIF", ds: "Disjuntor bifásico 40 A", vl: 62.5 },
+        { cod: "SEL-MEC", ds: 'Selo mecânico 3/4"', vl: 145 },
+        { cod: "VAL-SER", ds: 'Válvula de serviço 1/4"', vl: 88 },
+        { cod: "SEN-DEG", ds: "Sensor de degelo NTC", vl: 45 },
+        { cod: "HEL-40", ds: "Hélice 40 cm da condensadora", vl: 72 },
+        { cod: "BAT-9AH", ds: "Bateria selada 12 V 9 Ah", vl: 139 },
+      ];
+      const DEFEITOS = {
+        clima: [
+          [
+            "Ar-condicionado não gela",
+            "Carga de gás baixa por microvazamento na conexão da linha de sucção",
+            "Correção do vazamento, vácuo e recarga de R410A",
+          ],
+          [
+            "Equipamento desarma o disjuntor",
+            "Compressor com corrente acima do nominal e capacitor degradado",
+            "Substituição do capacitor de partida e reaperto do circuito",
+          ],
+          [
+            "Goteira na evaporadora",
+            "Dreno obstruído por lodo acumulado na bandeja",
+            "Desobstrução do dreno e limpeza química da bandeja",
+          ],
+          [
+            "Barulho excessivo na condensadora",
+            "Hélice desbalanceada e coxins ressecados",
+            "Troca da hélice e dos coxins de fixação",
+          ],
+        ],
+        eletrica: [
+          [
+            "Tomadas sem energia no setor",
+            "Disjuntor bifásico com contato carbonizado",
+            "Substituição do disjuntor e balanceamento das fases",
+          ],
+          [
+            "Nobreak não segura a carga",
+            "Banco de baterias no fim da vida útil",
+            "Troca do banco de baterias e teste de autonomia",
+          ],
+        ],
+        hidraulica: [
+          [
+            "Pressão de água baixa nos andares",
+            "Pressurizador com selo mecânico gasto",
+            "Troca do selo mecânico e regulagem do pressostato",
+          ],
+          [
+            "Bomba liga e desliga sozinha",
+            "Pressostato desregulado e vaso de expansão sem pré-carga",
+            "Regulagem do pressostato e recarga do vaso de expansão",
+          ],
+        ],
+      };
+      const CHK_MODELOS = {
+        Preventiva: [
+          ["Limpeza de filtros e turbina", 1],
+          ["Verificação da pressão de gás", 1],
+          ["Medição de corrente do compressor", 1],
+          ["Teste de dreno e limpeza da bandeja", 1],
+          ["Reaperto das conexões elétricas", 1],
+          ["Inspeção visual de vazamentos", 0],
+        ],
+        Corretiva: [
+          ["Diagnóstico eletroeletrônico", 1],
+          ["Teste de funcionamento após o reparo", 1],
+          ["Medição de temperatura de insuflamento", 1],
+          ["Limpeza e organização da área", 0],
+        ],
+        Instalação: [
+          ["Fixação e nivelamento dos suportes", 1],
+          ["Vácuo na linha frigorígena", 1],
+          ["Teste de estanqueidade", 1],
+          ["Dreno com caimento adequado", 1],
+          ["Partida assistida e orientação de uso", 1],
+        ],
+        Orçamento: [
+          ["Medições e levantamento técnico", 1],
+          ["Descrição técnica do serviço proposto", 1],
+          ["Registro fotográfico", 0],
+        ],
+      };
+      function novaChecklist(tipo) {
+        return (CHK_MODELOS[tipo] || []).map(([t, ob]) => ({
+          t,
+          ob: !!ob,
+          r: null,
+        }));
+      }
+      const PRIORIDADES = ["Baixa", "Média", "Alta", "Urgente"];
+      const ORDEM_PRI = { Urgente: 0, Alta: 1, Média: 2, Baixa: 3 };
+
+      /* ===== seed determinístico ===== */
+      function assinaturaSintetica(rnd) {
+        const tr = [];
+        const base = 60 + rnd() * 20;
+        let pts = [];
+        for (let x = 30; x <= 210; x += 6)
+          pts.push([
+            x,
+            base +
+              Math.sin(x / (9 + rnd() * 6)) * (10 + rnd() * 8) +
+              (rnd() - 0.5) * 4,
+          ]);
+        tr.push(pts);
+        const x0 = 40 + rnd() * 40;
+        pts = [];
+        for (let i = 0; i <= 10; i++)
+          pts.push([x0 + i * 11, base + 22 + (rnd() - 0.5) * 3]);
+        tr.push(pts);
+        return tr;
+      }
+      const NOMES_ASS = [
+        "Nelson Prado",
+        "Marta Coelho",
+        "Wagner Dias",
+        "Renata Sales",
+        "Geraldo Fonseca",
+        "Fabiana Rocha",
+        "Paulo Siqueira",
+        "Michele Vaz",
+        "Otávio Ramos",
+        "Carla Nunes",
+        "Ademir Souza",
+        "Índio Ferreira",
+      ];
+      function criarSeed() {
+        const rnd = mulberry32(20260702);
+        const escolha = (a) => a[Math.floor(rnd() * a.length)];
+        const agora = new Date();
+        const os = [];
+        let seq = 1380;
+        for (let i = 0; i < 70; i++) {
+          let st, dias;
+          if (i < 18) {
+            st = "Faturada";
+            dias = 29 - Math.floor(i * 0.8);
+          } else if (i < 40) {
+            st = "Concluída";
+            dias = 20 - Math.floor((i - 18) * 0.86);
+          } else if (i < 48) {
+            st = "Aberta";
+            dias = Math.floor(rnd() * 4);
+          } else if (i < 62) {
+            st = "Agendada";
+            dias = i < 55 ? 0 : -1 - Math.floor(rnd() * 3);
+          } else {
+            st = "Em execução";
+            dias = 0;
+          }
+          const cli = escolha(CLIENTES);
+          const eq = escolha(EQUIPS);
+          const r = rnd();
+          const tipo =
+            r < 0.4
+              ? "Corretiva"
+              : r < 0.75
+                ? "Preventiva"
+                : r < 0.9
+                  ? "Instalação"
+                  : "Orçamento";
+          const tec =
+            st === "Aberta" && rnd() < 0.6 ? "" : escolha(TECNICOS).nome;
+          const hora = 8 + Math.floor(rnd() * 9);
+          const dtBase = new Date(agora.getTime() - dias * DIA);
+          dtBase.setHours(hora, [0, 15, 30, 45][Math.floor(rnd() * 4)], 0, 0);
+          const dt = st === "Aberta" && !tec ? "" : dtBase.toISOString();
+          const par = escolha(DEFEITOS[eq.seg]);
+          const defR =
+            tipo === "Corretiva"
+              ? par[0]
+              : tipo === "Preventiva"
+                ? "Manutenção preventiva programada (contrato mensal)"
+                : tipo === "Instalação"
+                  ? "Instalação de equipamento novo"
+                  : "Solicitação de orçamento para " + par[0].toLowerCase();
+          const concluida = st === "Concluída" || st === "Faturada";
+          const emExec = st === "Em execução";
+          const chk = novaChecklist(tipo).map((c) => {
+            if (concluida)
+              return { ...c, r: rnd() < 0.9 ? "C" : c.ob ? "NC" : "NA" };
+            if (emExec) return { ...c, r: rnd() < 0.45 ? "C" : null };
+            return c;
+          });
+          const pecas = [];
+          if (concluida && tipo !== "Orçamento") {
+            const n =
+              tipo === "Corretiva"
+                ? 1 + Math.floor(rnd() * 2)
+                : Math.floor(rnd() * 2);
+            for (let p = 0; p < n; p++) {
+              const pc = escolha(PECAS);
+              pecas.push({
+                cod: pc.cod,
+                ds: pc.ds,
+                qt: 1 + Math.floor(rnd() * 2),
+                vl: pc.vl,
+              });
+            }
+          }
+          const moH = concluida ? 1 + Math.floor(rnd() * 3) : 0;
+          const ci =
+            concluida || emExec
+              ? new Date(
+                  dtBase.getTime() + Math.floor(rnd() * 25) * 60000,
+                ).toISOString()
+              : "";
+          const co = concluida
+            ? new Date(
+                new Date(ci).getTime() + (45 + Math.floor(rnd() * 150)) * 60000,
+              ).toISOString()
+            : "";
+          const fat =
+            st === "Faturada"
+              ? new Date(
+                  new Date(co).getTime() + (1 + Math.floor(rnd() * 3)) * DIA,
+                ).toISOString()
+              : "";
+          const ass =
+            concluida && rnd() < 0.85
+              ? {
+                  nome: escolha(NOMES_ASS),
+                  doc:
+                    "CPF " +
+                    (300 + Math.floor(rnd() * 600)) +
+                    ".***.***-" +
+                    (10 + Math.floor(rnd() * 89)),
+                  tr: assinaturaSintetica(rnd),
+                }
+              : null;
+          os.push({
+            id: "OS-2026-" + seq,
+            num: "OS-2026-" + seq,
+            pri: escolha(rnd() < 0.25 ? ["Alta", "Urgente"] : PRIORIDADES),
+            cli: { rs: cli.rs, cnpj: cli.cnpj, ctt: cli.ctt, cid: cli.cid },
+            eq: {
+              tp: eq.tp,
+              mc: eq.mc,
+              sn:
+                eq.mc.slice(0, 3).toUpperCase() +
+                "-" +
+                (10000 + Math.floor(rnd() * 89999)),
+              loc: escolha(LOCAIS),
+            },
+            tipo,
+            tec,
+            dt,
+            st,
+            defR,
+            defC: concluida ? par[1] : emExec && rnd() < 0.5 ? par[1] : "",
+            sol: concluida ? par[2] : "",
+            chk,
+            pecas,
+            moH,
+            moV: 120,
+            ci,
+            co,
+            fat,
+            ass,
+            fix: !chk.some((c) => c.r === "NC") && rnd() < 0.92,
+            criada: new Date(
+              dtBase.getTime() - Math.floor(rnd() * 3) * DIA,
+            ).toISOString(),
+          });
+          seq++;
+        }
+        return { os, seq };
+      }
+
+      /* ===== armazenamento resiliente ===== */
+      const STORE_KEY = "andrade:chave-os:v1";
+      let _mem = null; // fallback p/ modo privado
+      function dadosValidos(o) {
+        return !!o && Array.isArray(o.os) && typeof o.seq === "number";
+      }
+      function carregarDados() {
+        try {
+          const bruto = localStorage.getItem(STORE_KEY);
+          if (bruto) {
+            const o = JSON.parse(bruto);
+            if (dadosValidos(o)) return o;
+          }
+        } catch {}
+        return _mem ?? criarSeed();
+      }
+      function salvarDados(d) {
+        _mem = d;
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(d));
+        } catch {}
+      }
+      function restaurarDemo() {
+        // limpa SÓ o próprio namespace
+        try {
+          localStorage.removeItem(STORE_KEY);
+        } catch {}
+        _mem = null;
+        estado = criarSeed();
+        salvarDados(estado);
+        ui.abertoId = null;
+        renderTudo();
+        mostrarToast("Dados da demonstração restaurados.", "ok");
+      }
+
+      /* ===== estado ===== */
+      let estado = carregarDados();
+      salvarDados(estado);
+      const ui = {
+        aba: "Aberta",
+        abertoId: null,
+        editandoId: null,
+        avisoChk: null,
+        focoRetorno: null,
+      };
+      const padTemp = {}; // traços de assinatura ainda não salvos, por OS
+
+      /* ===== derivados ===== */
+      function totalOS(o) {
+        return (
+          o.pecas.reduce((s, p) => s + p.qt * p.vl, 0) +
+          (o.moH || 0) * (o.moV || 0)
+        );
+      }
+      function buscaOk(o, termo) {
+        if (!termo) return true;
+        const t = termo.toLowerCase();
+        return (
+          o.num.toLowerCase().includes(t) ||
+          o.cli.rs.toLowerCase().includes(t) ||
+          (o.eq.tp + " " + o.eq.mc + " " + o.eq.sn).toLowerCase().includes(t)
+        );
+      }
+      function filtrados(aba) {
+        const termo = el("campoBusca").value.trim();
+        const tec = el("filtroTec").value;
+        const pri = el("filtroPri").value;
+        return estado.os.filter(
+          (o) =>
+            o.st === aba &&
+            buscaOk(o, termo) &&
+            (!tec || o.tec === tec) &&
+            (!pri || o.pri === pri),
+        );
+      }
+
+      /* ===== KPIs + gráfico ===== */
+      function renderKpis() {
+        const agora = Date.now(),
+          lim = agora - 30 * DIA;
+        const noMes = estado.os.filter(
+          (o) => new Date(o.criada || o.dt || agora).getTime() >= lim,
+        );
+        const concl = estado.os.filter(
+          (o) =>
+            (o.st === "Concluída" || o.st === "Faturada") &&
+            o.co &&
+            new Date(o.co).getTime() >= lim,
+        );
+        el("kpiTotal").innerHTML =
+          concl.length + "<small> / " + noMes.length + " OS no mês</small>";
+        el("kpiTotalExtra").textContent = "janela móvel de 30 dias";
+        const dur = concl
+          .filter((o) => o.ci && o.co)
+          .map((o) => new Date(o.co) - new Date(o.ci));
+        if (dur.length) {
+          const m = dur.reduce((a, b) => a + b, 0) / dur.length / 60000;
+          el("kpiTma").textContent =
+            Math.floor(m / 60) +
+            "h" +
+            String(Math.round(m % 60)).padStart(2, "0");
+        } else el("kpiTma").textContent = "—";
+        el("kpiFtf").textContent = concl.length
+          ? Math.round(
+              (concl.filter((o) => o.fix).length / concl.length) * 100,
+            ) + "%"
+          : "—";
+        const fat = estado.os
+          .filter(
+            (o) =>
+              o.st === "Faturada" && o.fat && new Date(o.fat).getTime() >= lim,
+          )
+          .reduce((s, o) => s + totalOS(o), 0);
+        el("kpiFat").textContent = fmtBRL.format(fat);
+        renderGrafico(concl);
+      }
+      function renderGrafico(concl) {
+        const svg = el("grafico");
+        svg.setAttribute("viewBox", "0 0 300 56");
+        svg.setAttribute("preserveAspectRatio", "none");
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        const dias = new Array(30).fill(0);
+        concl.forEach((o) => {
+          const d = Math.floor(
+            (hoje - new Date(new Date(o.co).toDateString())) / DIA,
+          );
+          if (d >= 0 && d < 30) dias[29 - d]++;
+        });
+        const max = Math.max(1, ...dias);
+        const ns = "http://www.w3.org/2000/svg";
+        dias.forEach((v, i) => {
+          const b = document.createElementNS(ns, "rect");
+          const h = v === 0 ? 2 : 4 + (v / max) * 48;
+          b.setAttribute("x", i * 10 + 1);
+          b.setAttribute("y", 56 - h);
+          b.setAttribute("width", 8);
+          b.setAttribute("height", h);
+          b.setAttribute("rx", 1.5);
+          b.setAttribute(
+            "fill",
+            i === 29 ? "#EA580C" : v === 0 ? "#E5E1DB" : "#0E7490",
+          );
+          const t = document.createElementNS(ns, "title");
+          t.textContent = v + " OS concluída(s)";
+          b.appendChild(t);
+          svg.appendChild(b);
+        });
+      }
+
+      /* ===== abas ===== */
+      function renderAbas() {
+        document.querySelectorAll("#abas .aba").forEach((b) => {
+          const aba = b.dataset.aba;
+          b.setAttribute("aria-selected", String(aba === ui.aba));
+          b.querySelector(".cont").textContent = filtrados(aba).length;
+        });
+      }
+
+      /* ===== lista (cards accordion) ===== */
+      const ICO_LAPIS =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></svg>';
+      const ICO_LIXO =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+      const ICO_SETA =
+        '<svg class="chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+      function renderLista() {
+        const cont = el("lista");
+        const itens = filtrados(ui.aba).sort(
+          (a, b) =>
+            ORDEM_PRI[a.pri] - ORDEM_PRI[b.pri] ||
+            String(a.dt).localeCompare(String(b.dt)),
+        );
+        if (!itens.length) {
+          cont.innerHTML =
+            '<div class="vazio">' +
+            '<svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">' +
+            '<rect x="10" y="16" width="52" height="42" rx="6" stroke="#D6D1C9" stroke-width="2.5"/>' +
+            '<path d="M22 30h28M22 38h20M22 46h12" stroke="#D6D1C9" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<path d="M46 50.5 54.2 42.3a4.6 4.6 0 0 1 5.9-5.9l-2.8 2.8 1.5 1.5 2.8-2.8a4.6 4.6 0 0 1-5.9 5.9L47.5 52z" fill="#EA580C"/></svg>' +
+            "<p>Nenhuma OS aqui</p><small>Ajuste a busca ou os filtros — ou crie uma nova ordem de serviço.</small></div>";
+          return;
+        }
+        cont.innerHTML = itens
+          .map((o) => {
+            const aberto = ui.abertoId === o.id;
+            const dtTxt = o.dt ? fmtDtHr.format(new Date(o.dt)) : "sem data";
+            return (
+              '<article class="os-card' +
+              (aberto ? " aberto" : "") +
+              '" data-item data-id="' +
+              esc(o.id) +
+              '" data-pri="' +
+              esc(o.pri) +
+              '">' +
+              '<div class="os-topo" data-acao="alternar" role="button" tabindex="0" aria-expanded="' +
+              aberto +
+              '">' +
+              '<span class="os-num">' +
+              esc(o.num) +
+              "</span>" +
+              '<div class="os-resumo"><div class="os-cli">' +
+              esc(o.cli.rs) +
+              '</div><div class="os-eq">' +
+              esc(o.eq.tp + " · " + o.eq.mc + " · " + o.eq.loc) +
+              "</div></div>" +
+              '<div class="os-meta"><span class="selo selo-pri pri-' +
+              esc(o.pri) +
+              '">' +
+              esc(o.pri) +
+              '</span><span class="selo" data-st="' +
+              esc(o.st) +
+              '">' +
+              esc(o.st) +
+              '</span><span class="os-data">' +
+              esc(dtTxt) +
+              "</span></div>" +
+              '<div class="os-acoes">' +
+              '<button class="btn-ico" data-testid="editar-item" data-acao="editar" aria-label="Editar ' +
+              esc(o.num) +
+              '">' +
+              ICO_LAPIS +
+              "</button>" +
+              '<button class="btn-ico perigo" data-testid="excluir-item" data-acao="excluir" aria-label="Excluir ' +
+              esc(o.num) +
+              '">' +
+              ICO_LIXO +
+              "</button>" +
+              '<button class="btn-ico" data-acao="alternar" aria-label="' +
+              (aberto ? "Recolher" : "Expandir") +
+              " " +
+              esc(o.num) +
+              '">' +
+              ICO_SETA +
+              "</button>" +
+              "</div></div>" +
+              (aberto ? corpoHTML(o) : "") +
+              "</article>"
+            );
+          })
+          .join("");
+        ligarPads();
+      }
+
+      function corpoHTML(o) {
+        const travada = o.st === "Concluída" || o.st === "Faturada";
+        const tecTxt = o.tec || "a designar";
+        /* checklist */
+        const pendentes = o.chk.filter((c) => c.ob && !c.r).length;
+        const chkHTML = o.chk
+          .map((c, i) => {
+            const destaque = ui.avisoChk === o.id && c.ob && !c.r;
+            return (
+              '<div class="chk-item' +
+              (destaque ? " chk-pendente" : "") +
+              '"><span class="chk-rotulo">' +
+              esc(c.t) +
+              (c.ob
+                ? ' <span class="ob" title="Item obrigatório">*</span>'
+                : "") +
+              "</span>" +
+              '<span class="chk-grupo" role="group" aria-label="Resposta: ' +
+              esc(c.t) +
+              '">' +
+              ["C", "NC", "NA"]
+                .map(
+                  (v) =>
+                    '<button class="chk-btn" data-acao="chk" data-i="' +
+                    i +
+                    '" data-v="' +
+                    v +
+                    '" aria-pressed="' +
+                    (c.r === v) +
+                    '"' +
+                    (travada ? " disabled" : "") +
+                    ">" +
+                    (v === "C"
+                      ? "Conforme"
+                      : v === "NC"
+                        ? "Não conf."
+                        : "N/A") +
+                    "</button>",
+                )
+                .join("") +
+              "</span></div>"
+            );
+          })
+          .join("");
+        /* peças */
+        const pecasHTML = o.pecas
+          .map(
+            (p, i) =>
+              "<tr><td class='cod'>" +
+              esc(p.cod) +
+              "</td><td>" +
+              esc(p.ds) +
+              "</td><td class='num'>" +
+              p.qt +
+              "</td><td class='num'>" +
+              fmtBRL.format(p.qt * p.vl) +
+              "</td>" +
+              "<td>" +
+              (travada
+                ? ""
+                : '<button class="btn-ico perigo" data-acao="del-peca" data-i="' +
+                  i +
+                  '" aria-label="Remover peça">' +
+                  ICO_LIXO +
+                  "</button>") +
+              "</td></tr>",
+          )
+          .join("");
+        const addPecas = travada
+          ? ""
+          : '<div class="linha-add"><select data-campo="peca-sel" aria-label="Selecionar peça">' +
+            PECAS.map(
+              (p, i) =>
+                '<option value="' +
+                i +
+                '">' +
+                esc(p.cod + " · " + p.ds + " · " + fmtBRL.format(p.vl)) +
+                "</option>",
+            ).join("") +
+            '</select><input type="number" min="1" value="1" data-campo="peca-qt" aria-label="Quantidade" /><button class="btn btn-fantasma" data-acao="add-peca">Adicionar</button></div>';
+        /* fluxo */
+        let fluxo = "";
+        if (o.st === "Aberta")
+          fluxo =
+            '<button class="btn btn-aco" data-acao="agendar">Agendar visita</button><span class="fluxo-hora">requer técnico + data/hora</span>';
+        else if (o.st === "Agendada")
+          fluxo =
+            '<button class="btn btn-laranja" data-acao="checkin">Fazer check-in</button><span class="fluxo-hora">agendada: ' +
+            esc(o.dt ? fmtDtHr.format(new Date(o.dt)) : "—") +
+            "</span>";
+        else if (o.st === "Em execução")
+          fluxo =
+            '<button class="btn btn-ok" data-acao="concluir">Check-out &amp; concluir</button><span class="fluxo-hora">check-in às ' +
+            esc(o.ci ? fmtHr.format(new Date(o.ci)) : "—") +
+            "</span>";
+        else if (o.st === "Concluída")
+          fluxo =
+            '<button class="btn btn-aco" data-acao="faturar">Faturar ' +
+            fmtBRL.format(totalOS(o)) +
+            '</button><span class="fluxo-hora">check-out às ' +
+            esc(o.co ? fmtHr.format(new Date(o.co)) : "—") +
+            "</span>";
+        else
+          fluxo =
+            '<span class="selo" data-st="Faturada">Faturada em ' +
+            esc(o.fat ? fmtDt.format(new Date(o.fat)) : "—") +
+            "</span>" +
+            (o.ci && o.co
+              ? '<span class="fluxo-hora">' +
+                esc(
+                  fmtHr.format(new Date(o.ci)) +
+                    " → " +
+                    fmtHr.format(new Date(o.co)),
+                ) +
+                "</span>"
+              : "");
+        /* assinatura */
+        let assHTML;
+        if (o.ass) {
+          assHTML =
+            '<div class="ass-feita"><svg width="150" height="64" viewBox="0 0 280 120" aria-label="Assinatura de ' +
+            esc(o.ass.nome) +
+            '">' +
+            o.ass.tr
+              .map(
+                (tr) =>
+                  '<polyline points="' +
+                  tr.map((p) => p[0] + "," + p[1]).join(" ") +
+                  '" fill="none" stroke="#1F1C19" stroke-width="2.4" stroke-linecap="round"/>',
+              )
+              .join("") +
+            "</svg><div><strong>" +
+            esc(o.ass.nome) +
+            "</strong><br /><small>" +
+            esc(o.ass.doc || "documento não informado") +
+            "</small></div></div>" +
+            (o.co
+              ? '<div class="selo-garantia"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Garantia de 90 dias · até ' +
+                esc(
+                  fmtDt.format(new Date(new Date(o.co).getTime() + 90 * DIA)),
+                ) +
+                "</div>"
+              : "");
+        } else if (o.st === "Em execução" || o.st === "Concluída") {
+          assHTML =
+            '<div class="ass-area"><canvas width="280" height="120" data-pad="' +
+            esc(o.id) +
+            '"></canvas>' +
+            ((padTemp[o.id] || []).length
+              ? ""
+              : '<span class="ass-dica">Cliente assina aqui (mouse ou toque)</span>') +
+            "</div>" +
+            '<div class="ass-campos"><label class="campo"><span>Nome do assinante</span><input type="text" data-campo="ass-nome" placeholder="Quem recebeu o serviço" /></label>' +
+            '<label class="campo"><span>Documento</span><input type="text" data-campo="ass-doc" placeholder="CPF ou RG" /></label></div>' +
+            '<div class="fluxo-acoes"><button class="btn btn-fantasma" data-acao="ass-limpar">Limpar</button><button class="btn btn-laranja" data-acao="ass-salvar">Salvar assinatura</button></div>';
+        } else {
+          assHTML =
+            '<span class="fluxo-hora">Disponível após o check-in do técnico.</span>';
+        }
+        const ro = travada ? " readonly" : "";
+        return (
+          '<div class="os-corpo"><div class="col-esq">' +
+          '<div class="bloco"><h4>Cliente &amp; equipamento<span class="fio"></span></h4><dl class="par">' +
+          "<dt>Razão social</dt><dd>" +
+          esc(o.cli.rs) +
+          " · " +
+          esc(o.cli.cid) +
+          "</dd>" +
+          "<dt>CNPJ</dt><dd class='mono'>" +
+          esc(o.cli.cnpj || "—") +
+          "</dd>" +
+          "<dt>Contato</dt><dd>" +
+          esc(o.cli.ctt || "—") +
+          "</dd>" +
+          "<dt>Equipamento</dt><dd>" +
+          esc(o.eq.tp + " · " + o.eq.mc) +
+          "</dd>" +
+          "<dt>Nº de série</dt><dd class='mono'>" +
+          esc(o.eq.sn || "—") +
+          "</dd>" +
+          "<dt>Localização</dt><dd>" +
+          esc(o.eq.loc || "—") +
+          "</dd>" +
+          "<dt>Técnico</dt><dd>" +
+          esc(tecTxt) +
+          "</dd>" +
+          "<dt>Serviço</dt><dd>" +
+          esc(o.tipo) +
+          "</dd></dl></div>" +
+          '<div class="bloco"><h4>Diagnóstico<span class="fio"></span></h4>' +
+          '<label class="campo"><span>Defeito relatado</span><textarea data-campo="defR"' +
+          ro +
+          ">" +
+          esc(o.defR) +
+          "</textarea></label>" +
+          '<label class="campo"><span>Defeito constatado</span><textarea data-campo="defC"' +
+          ro +
+          ' placeholder="O que o técnico encontrou">' +
+          esc(o.defC) +
+          "</textarea></label>" +
+          '<label class="campo"><span>Solução aplicada</span><textarea data-campo="sol"' +
+          ro +
+          ' placeholder="O que foi feito">' +
+          esc(o.sol) +
+          "</textarea></label></div>" +
+          '<div class="bloco"><h4>Peças &amp; mão de obra<span class="fio"></span></h4>' +
+          '<table class="tab-pecas"><thead><tr><th scope="col">Cód.</th><th scope="col">Peça</th><th scope="col">Qtd</th><th scope="col">Subtotal</th><th scope="col"><span class="sr-so" hidden>Ações</span></th></tr></thead><tbody>' +
+          (pecasHTML ||
+            '<tr><td colspan="5" style="color:var(--ink-3)">Nenhuma peça apontada.</td></tr>') +
+          "</tbody></table>" +
+          addPecas +
+          '<div class="mo-linha"><span>Mão de obra:</span><input type="number" min="0" step="0.5" value="' +
+          o.moH +
+          '" data-campo="moH" aria-label="Horas de mão de obra"' +
+          (travada ? " disabled" : "") +
+          "/><span>h ×</span>" +
+          '<input type="number" min="0" step="10" value="' +
+          o.moV +
+          '" data-campo="moV" aria-label="Valor da hora"' +
+          (travada ? " disabled" : "") +
+          "/><span>R$/h</span></div>" +
+          '<div class="total-os"><span>Total da OS</span><span class="mono">' +
+          fmtBRL.format(totalOS(o)) +
+          "</span></div></div></div>" +
+          '<div class="col-dir">' +
+          '<div class="bloco"><h4>Fluxo da OS<span class="fio"></span></h4><div class="fluxo-acoes">' +
+          fluxo +
+          "</div></div>" +
+          '<div class="bloco"><h4>Checklist do técnico ' +
+          (pendentes
+            ? '<span style="color:var(--laranja-esc)">· ' +
+              pendentes +
+              " obrig. pendente(s)</span>"
+            : "") +
+          '<span class="fio"></span></h4>' +
+          chkHTML +
+          (ui.avisoChk === o.id
+            ? '<div class="chk-aviso">⚠ A conclusão está travada: responda os itens obrigatórios (*) antes do check-out.</div>'
+            : "") +
+          "</div>" +
+          '<div class="bloco"><h4>Assinatura do cliente<span class="fio"></span></h4>' +
+          assHTML +
+          "</div>" +
+          "</div></div>"
+        );
+      }
+
+      /* ===== canvas de assinatura ===== */
+      function desenharTracos(cv, tracos) {
+        const ctx = cv.getContext("2d");
+        ctx.clearRect(0, 0, 280, 120);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#1F1C19";
+        (tracos || []).forEach((tr) => {
+          if (tr.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo(tr[0][0], tr[0][1]);
+          for (let i = 1; i < tr.length; i++) ctx.lineTo(tr[i][0], tr[i][1]);
+          ctx.stroke();
+        });
+      }
+      function ligarPads() {
+        document.querySelectorAll("canvas[data-pad]").forEach((cv) => {
+          const oid = cv.dataset.pad;
+          desenharTracos(cv, padTemp[oid]);
+          let atual = null;
+          const pos = (e) => {
+            const r = cv.getBoundingClientRect();
+            return [
+              (e.clientX - r.left) * (280 / r.width),
+              (e.clientY - r.top) * (120 / r.height),
+            ];
+          };
+          cv.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            cv.setPointerCapture(e.pointerId);
+            atual = [pos(e)];
+            (padTemp[oid] = padTemp[oid] || []).push(atual);
+            const dica = cv.parentElement.querySelector(".ass-dica");
+            if (dica) dica.remove();
+          });
+          cv.addEventListener("pointermove", (e) => {
+            if (!atual) return;
+            atual.push(pos(e));
+            desenharTracos(cv, padTemp[oid]);
+          });
+          const soltar = () => {
+            atual = null;
+          };
+          cv.addEventListener("pointerup", soltar);
+          cv.addEventListener("pointercancel", soltar);
+        });
+      }
+
+      /* ===== agenda do dia ===== */
+      function renderAgenda() {
+        el("agendaData").textContent = fmtLongo.format(new Date());
+        const grade = el("agendaGrade");
+        grade.innerHTML = TECNICOS.map((t) => {
+          const doDia = estado.os
+            .filter(
+              (o) =>
+                o.tec === t.nome &&
+                o.dt &&
+                mesmoDia(o.dt, new Date()) &&
+                o.st !== "Faturada",
+            )
+            .sort((a, b) => String(a.dt).localeCompare(String(b.dt)));
+          const ini = t.nome
+            .split(" ")
+            .map((p) => p[0])
+            .slice(0, 2)
+            .join("");
+          return (
+            '<div class="tec-col"><div class="tec-cab"><span class="tec-avatar" style="background:' +
+            t.cor +
+            '">' +
+            esc(ini) +
+            "</span>" +
+            '<div><div class="nm">' +
+            esc(t.nome) +
+            '</div><div class="qt">' +
+            doDia.length +
+            " visita(s) hoje</div></div></div>" +
+            (doDia.length
+              ? doDia
+                  .map(
+                    (o) =>
+                      '<div class="agenda-item"><span class="agenda-hora">' +
+                      esc(fmtHr.format(new Date(o.dt))) +
+                      "</span>" +
+                      '<span class="cl">' +
+                      esc(o.num + " · " + o.cli.rs) +
+                      "</span>" +
+                      '<span class="eq">' +
+                      esc(o.eq.tp + " · " + o.eq.loc) +
+                      " · " +
+                      esc(o.st) +
+                      "</span></div>",
+                  )
+                  .join("")
+              : '<div class="agenda-vazio">Sem visitas hoje.</div>') +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      /* ===== render geral ===== */
+      function renderTudo() {
+        renderKpis();
+        renderAbas();
+        renderLista();
+        renderAgenda();
+      }
+
+      /* ===== toast ===== */
+      let toastTimer = null;
+      function mostrarToast(msg, tipo) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.className = "toast ver" + (tipo ? " " + tipo : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.className = "toast";
+        }, 2800);
+      }
+
+      /* ===== modal criar/editar ===== */
+      function abrirModal(o) {
+        ui.focoRetorno = document.activeElement;
+        ui.editandoId = o ? o.id : null;
+        el("modalTitulo").textContent = o
+          ? "Editar ordem de serviço"
+          : "Nova ordem de serviço";
+        el("modalNum").textContent = o ? o.num : "OS-2026-" + estado.seq;
+        el("f-cliente").value = o ? o.cli.rs : "";
+        el("f-cnpj").value = o ? o.cli.cnpj : "";
+        el("f-contato").value = o ? o.cli.ctt : "";
+        el("f-equip-tipo").value = o ? o.eq.tp : "";
+        el("f-equip-marca").value = o ? o.eq.mc : "";
+        el("f-equip-serie").value = o ? o.eq.sn : "";
+        el("f-equip-local").value = o ? o.eq.loc : "";
+        el("f-tipo").value = o ? o.tipo : "Preventiva";
+        el("f-prioridade").value = o ? o.pri : "Média";
+        el("f-tecnico").value = o ? o.tec : "";
+        el("f-data").value =
+          o && o.dt
+            ? new Date(
+                new Date(o.dt).getTime() -
+                  new Date().getTimezoneOffset() * 60000,
+              )
+                .toISOString()
+                .slice(0, 16)
+            : "";
+        el("f-defeito").value = o ? o.defR : "";
+        el("wrapCliente").classList.remove("invalido");
+        el("wrapEquip").classList.remove("invalido");
+        el("modalFundo").hidden = false;
+        el("f-cliente").focus();
+      }
+      function fecharModal() {
+        el("modalFundo").hidden = true;
+        ui.editandoId = null;
+        if (ui.focoRetorno && document.contains(ui.focoRetorno))
+          ui.focoRetorno.focus();
+      }
+      function salvarFormulario(ev) {
+        ev.preventDefault();
+        const rs = el("f-cliente").value.trim();
+        const eqTp = el("f-equip-tipo").value.trim();
+        el("wrapCliente").classList.toggle("invalido", !rs);
+        el("wrapEquip").classList.toggle("invalido", !eqTp);
+        if (!rs || !eqTp) {
+          mostrarToast("Preencha os campos obrigatórios.", "erro");
+          return;
+        }
+        const tec = el("f-tecnico").value;
+        const dtRaw = el("f-data").value;
+        const dt = dtRaw ? new Date(dtRaw).toISOString() : "";
+        const tipo = el("f-tipo").value;
+        if (ui.editandoId) {
+          const o = estado.os.find((x) => x.id === ui.editandoId);
+          if (o) {
+            o.cli.rs = rs;
+            o.cli.cnpj = el("f-cnpj").value.trim();
+            o.cli.ctt = el("f-contato").value.trim();
+            o.eq.tp = eqTp;
+            o.eq.mc = el("f-equip-marca").value.trim();
+            o.eq.sn = el("f-equip-serie").value.trim();
+            o.eq.loc = el("f-equip-local").value.trim();
+            if (o.tipo !== tipo && o.st !== "Concluída" && o.st !== "Faturada")
+              o.chk = novaChecklist(tipo);
+            o.tipo = tipo;
+            o.pri = el("f-prioridade").value;
+            o.tec = tec;
+            o.dt = dt;
+            o.defR = el("f-defeito").value.trim();
+            if (o.st === "Aberta" && tec && dt) o.st = "Agendada";
+            ui.aba = o.st;
+            ui.abertoId = o.id;
+            mostrarToast(o.num + " atualizada.", "ok");
+          }
+        } else {
+          const num = "OS-2026-" + estado.seq++;
+          const st = tec && dt ? "Agendada" : "Aberta";
+          const nova = {
+            id: num,
+            num,
+            pri: el("f-prioridade").value,
+            cli: {
+              rs,
+              cnpj: el("f-cnpj").value.trim(),
+              ctt: el("f-contato").value.trim(),
+              cid: "Campinas",
+            },
+            eq: {
+              tp: eqTp,
+              mc: el("f-equip-marca").value.trim(),
+              sn: el("f-equip-serie").value.trim(),
+              loc: el("f-equip-local").value.trim(),
+            },
+            tipo,
+            tec,
+            dt,
+            st,
+            defR: el("f-defeito").value.trim(),
+            defC: "",
+            sol: "",
+            chk: novaChecklist(tipo),
+            pecas: [],
+            moH: 0,
+            moV: 120,
+            ci: "",
+            co: "",
+            fat: "",
+            ass: null,
+            fix: true,
+            criada: new Date().toISOString(),
+          };
+          estado.os.unshift(nova);
+          ui.aba = st;
+          ui.abertoId = nova.id;
+          mostrarToast(num + " criada.", "ok");
+        }
+        salvarDados(estado);
+        fecharModal();
+        renderTudo();
+      }
+
+      /* ===== ações nos cards ===== */
+      function acaoCard(o, acao, alvo) {
+        if (acao === "alternar") {
+          ui.abertoId = ui.abertoId === o.id ? null : o.id;
+          ui.avisoChk = null;
+          renderLista();
+        } else if (acao === "editar") {
+          abrirModal(o);
+        } else if (acao === "excluir") {
+          estado.os = estado.os.filter((x) => x.id !== o.id);
+          if (ui.abertoId === o.id) ui.abertoId = null;
+          delete padTemp[o.id];
+          salvarDados(estado);
+          renderTudo();
+          mostrarToast(o.num + " excluída.", "erro");
+        } else if (acao === "chk") {
+          const c = o.chk[+alvo.dataset.i];
+          c.r = c.r === alvo.dataset.v ? null : alvo.dataset.v;
+          if (!o.chk.some((x) => x.ob && !x.r)) ui.avisoChk = null;
+          salvarDados(estado);
+          renderKpis();
+          renderLista();
+        } else if (acao === "agendar") {
+          if (o.tec && o.dt) {
+            o.st = "Agendada";
+            ui.aba = "Agendada";
+            salvarDados(estado);
+            renderTudo();
+            mostrarToast(
+              o.num + " agendada para " + fmtDtHr.format(new Date(o.dt)) + ".",
+              "ok",
+            );
+          } else {
+            mostrarToast(
+              "Defina técnico e data/hora em Editar antes de agendar.",
+              "erro",
+            );
+            abrirModal(o);
+          }
+        } else if (acao === "checkin") {
+          o.ci = new Date().toISOString();
+          o.st = "Em execução";
+          ui.aba = "Em execução";
+          salvarDados(estado);
+          renderTudo();
+          mostrarToast(
+            "Check-in registrado às " + fmtHr.format(new Date(o.ci)) + ".",
+            "ok",
+          );
+        } else if (acao === "concluir") {
+          const pend = o.chk.filter((c) => c.ob && !c.r).length;
+          if (pend) {
+            ui.avisoChk = o.id;
+            renderLista();
+            mostrarToast(
+              "Checklist trava a conclusão: " +
+                pend +
+                " item(ns) obrigatório(s) sem resposta.",
+              "erro",
+            );
+            return;
+          }
+          o.co = new Date().toISOString();
+          o.st = "Concluída";
+          o.fix = !o.chk.some((c) => c.r === "NC");
+          ui.aba = "Concluída";
+          ui.avisoChk = null;
+          salvarDados(estado);
+          renderTudo();
+          mostrarToast(
+            "Check-out às " + fmtHr.format(new Date(o.co)) + " — OS concluída.",
+            "ok",
+          );
+        } else if (acao === "faturar") {
+          o.fat = new Date().toISOString();
+          o.st = "Faturada";
+          ui.aba = "Faturada";
+          salvarDados(estado);
+          renderTudo();
+          mostrarToast(
+            o.num + " faturada: " + fmtBRL.format(totalOS(o)) + ".",
+            "ok",
+          );
+        } else if (acao === "add-peca") {
+          const corpo = alvo.closest(".bloco");
+          const sel = corpo.querySelector('[data-campo="peca-sel"]');
+          const qt = Math.max(
+            1,
+            +corpo.querySelector('[data-campo="peca-qt"]').value || 1,
+          );
+          const pc = PECAS[+sel.value];
+          o.pecas.push({ cod: pc.cod, ds: pc.ds, qt, vl: pc.vl });
+          salvarDados(estado);
+          renderKpis();
+          renderLista();
+        } else if (acao === "del-peca") {
+          o.pecas.splice(+alvo.dataset.i, 1);
+          salvarDados(estado);
+          renderKpis();
+          renderLista();
+        } else if (acao === "ass-limpar") {
+          delete padTemp[o.id];
+          renderLista();
+        } else if (acao === "ass-salvar") {
+          const corpo = alvo.closest(".bloco");
+          const nome = corpo
+            .querySelector('[data-campo="ass-nome"]')
+            .value.trim();
+          const doc = corpo
+            .querySelector('[data-campo="ass-doc"]')
+            .value.trim();
+          const tr = (padTemp[o.id] || []).filter((t) => t.length > 1);
+          if (!tr.length) {
+            mostrarToast("Peça ao cliente para assinar no quadro.", "erro");
+            return;
+          }
+          if (!nome) {
+            mostrarToast("Informe o nome de quem assina.", "erro");
+            return;
+          }
+          o.ass = { nome, doc, tr };
+          delete padTemp[o.id];
+          salvarDados(estado);
+          renderLista();
+          mostrarToast(
+            "Assinatura registrada — garantia de 90 dias ativada.",
+            "ok",
+          );
+        }
+      }
+
+      /* ===== eventos ===== */
+      el("btnEntrar").addEventListener("click", () => {
+        el("telaLogin").hidden = true;
+        el("app").hidden = false;
+        el("btnNova").focus();
+      });
+      el("btnNova").addEventListener("click", () => abrirModal(null));
+      el("btnRestaurar").addEventListener("click", restaurarDemo);
+      el("btnCancelar").addEventListener("click", fecharModal);
+      el("btnFecharModal").addEventListener("click", fecharModal);
+      el("formRegistro").addEventListener("submit", salvarFormulario);
+      el("modalFundo").addEventListener("mousedown", (e) => {
+        if (e.target === el("modalFundo")) fecharModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !el("modalFundo").hidden) fecharModal();
+      });
+      el("campoBusca").addEventListener("input", () => {
+        renderAbas();
+        renderLista();
+      });
+      el("filtroTec").addEventListener("change", () => {
+        renderAbas();
+        renderLista();
+      });
+      el("filtroPri").addEventListener("change", () => {
+        renderAbas();
+        renderLista();
+      });
+      el("abas").addEventListener("click", (e) => {
+        const b = e.target.closest(".aba");
+        if (!b) return;
+        ui.aba = b.dataset.aba;
+        ui.abertoId = null;
+        ui.avisoChk = null;
+        renderAbas();
+        renderLista();
+      });
+      el("navOrdens").addEventListener("click", () => {
+        el("viewOrdens").hidden = false;
+        el("viewAgenda").hidden = true;
+        el("navOrdens").setAttribute("aria-current", "true");
+        el("navAgenda").setAttribute("aria-current", "false");
+      });
+      el("navAgenda").addEventListener("click", () => {
+        el("viewOrdens").hidden = true;
+        el("viewAgenda").hidden = false;
+        el("navAgenda").setAttribute("aria-current", "true");
+        el("navOrdens").setAttribute("aria-current", "false");
+        renderAgenda();
+      });
+      el("lista").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-item]");
+        if (!card) return;
+        const o = estado.os.find((x) => x.id === card.dataset.id);
+        if (!o) return;
+        const alvo = e.target.closest("[data-acao]");
+        if (!alvo) return;
+        if (
+          alvo.dataset.acao === "alternar" &&
+          e.target.closest("input,textarea,select,button:not([data-acao])")
+        )
+          return;
+        acaoCard(o, alvo.dataset.acao, alvo);
+      });
+      el("lista").addEventListener("keydown", (e) => {
+        if (
+          (e.key === "Enter" || e.key === " ") &&
+          e.target.classList.contains("os-topo")
+        ) {
+          e.preventDefault();
+          const card = e.target.closest("[data-item]");
+          const o = estado.os.find((x) => x.id === card.dataset.id);
+          if (o) acaoCard(o, "alternar", e.target);
+        }
+      });
+      el("lista").addEventListener("change", (e) => {
+        const campo = e.target.dataset.campo;
+        if (!campo) return;
+        const card = e.target.closest("[data-item]");
+        if (!card) return;
+        const o = estado.os.find((x) => x.id === card.dataset.id);
+        if (!o) return;
+        if (campo === "defR" || campo === "defC" || campo === "sol") {
+          o[campo] = e.target.value;
+          salvarDados(estado);
+        } else if (campo === "moH" || campo === "moV") {
+          o[campo] = Math.max(0, +e.target.value || 0);
+          salvarDados(estado);
+          renderKpis();
+          renderLista();
+        }
+      });
+
+      /* selects de técnico (formulário + filtro) */
+      TECNICOS.forEach((t) => {
+        el("f-tecnico").insertAdjacentHTML(
+          "beforeend",
+          '<option value="' + esc(t.nome) + '">' + esc(t.nome) + "</option>",
+        );
+        el("filtroTec").insertAdjacentHTML(
+          "beforeend",
+          '<option value="' + esc(t.nome) + '">' + esc(t.nome) + "</option>",
+        );
+      });
+
+      renderTudo();
+    </script>
+  </body>
+</html>

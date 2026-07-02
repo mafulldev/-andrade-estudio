@@ -1,0 +1,3304 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>
+      CUME — Plataforma de cursos e área de membros · Conceito funcional ANDRADE
+    </title>
+    <meta
+      name="description"
+      content="CUME: plataforma de cursos online com área do aluno, liberação programada de conteúdo (drip), certificados verificáveis e painel do produtor. Conceito funcional do ANDRADE, Estúdio digital."
+    />
+    <meta
+      property="og:title"
+      content="CUME — Plataforma de cursos e área de membros"
+    />
+    <meta
+      property="og:description"
+      content="Área do aluno com drip content, prova de conclusão e certificado + painel do produtor com alunos em risco. Demonstração funcional."
+    />
+    <meta
+      property="og:image"
+      content="https://www.andradestudio.dev.br/opengraph-image"
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237C3AED'/%3E%3Cpath d='M16 7 27 25H5Z' fill='%23FAF9FC'/%3E%3Cpath d='M16 7l4.4 7.2-2.2 2.1-2.2-2.4-2.2 2.4-2.2-2.1z' fill='%23EDE7FB'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lexend:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #faf9fc;
+        --ink: #17131f;
+        --roxo: #7c3aed;
+        --roxo-esc: #5b21b6;
+        --roxo-prof: #3b1d6e;
+        --suave: #ede7fb;
+        --verde: #16a34a;
+        --verde-esc: #15803d;
+        --risco: #dc2626;
+        --risco-esc: #b91c1c;
+        --card: #ffffff;
+        --borda: rgba(23, 19, 31, 0.09);
+        --borda2: rgba(23, 19, 31, 0.16);
+        --mut: #5c5670;
+        --sombra:
+          0 1px 2px rgba(23, 19, 31, 0.04),
+          0 10px 28px -14px rgba(91, 33, 182, 0.22);
+        --raio: 14px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      /* Blindagens obrigatórias */
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        overflow-x: clip;
+      }
+      .sem-motion *,
+      .sem-motion *::before,
+      .sem-motion *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          "Lexend",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.55;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      a {
+        color: var(--roxo-esc);
+      }
+      img,
+      svg {
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 2.5px solid var(--roxo);
+        outline-offset: 2px;
+        border-radius: 8px;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      small {
+        color: var(--mut);
+      }
+
+      /* ---------- Login ---------- */
+      .tela-login {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(60rem 40rem at 12% -10%, #ddd1f6 0%, transparent 55%),
+          radial-gradient(
+            50rem 36rem at 105% 110%,
+            #e9defb 0%,
+            transparent 52%
+          ),
+          var(--bg);
+      }
+      .login-card {
+        width: min(410px, 100%);
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 22px;
+        padding: 38px 34px 30px;
+        box-shadow: 0 30px 70px -30px rgba(59, 29, 110, 0.35);
+        animation: sobe 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .login-logo {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 6px;
+      }
+      .login-logo .marca-txt {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 27px;
+        letter-spacing: 0.01em;
+      }
+      .login-sub {
+        color: var(--mut);
+        font-size: 13.5px;
+        margin-bottom: 26px;
+      }
+      .login-nota {
+        margin-top: 18px;
+        font-size: 12px;
+        color: var(--mut);
+        text-align: center;
+      }
+      .btn-larga {
+        width: 100%;
+        justify-content: center;
+        padding: 13px 16px;
+        font-size: 14.5px;
+      }
+
+      /* ---------- Topbar ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 26px;
+        background: rgba(250, 249, 252, 0.86);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--borda);
+      }
+      .marca {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 19px;
+        color: var(--ink);
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .visoes {
+        display: flex;
+        gap: 2px;
+        background: var(--suave);
+        border-radius: 999px;
+        padding: 4px;
+        margin-inline: auto;
+      }
+      .visoes button {
+        padding: 7px 18px;
+        border-radius: 999px;
+        font-weight: 500;
+        font-size: 13.5px;
+        color: var(--roxo-prof);
+        white-space: nowrap;
+        transition:
+          background 0.18s,
+          color 0.18s,
+          box-shadow 0.18s;
+      }
+      .visoes button:hover {
+        color: var(--roxo-esc);
+      }
+      .visoes button[aria-selected="true"] {
+        background: var(--roxo);
+        color: #fff;
+        box-shadow: 0 4px 12px -4px rgba(124, 58, 237, 0.55);
+      }
+      .usuario {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        flex-shrink: 0;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 33px;
+        height: 33px;
+        border-radius: 50%;
+        background: var(--roxo-prof);
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      main {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 30px 26px 96px;
+      }
+
+      /* ---------- Cabeçalhos de seção ---------- */
+      .secao-cab {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .secao-cab h1 {
+        font-size: 30px;
+      }
+      .secao-cab .sub {
+        color: var(--mut);
+        font-size: 13.5px;
+        margin-top: 5px;
+      }
+      .cab-acoes {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* ---------- Botões ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 11px;
+        padding: 10px 17px;
+        font-weight: 600;
+        font-size: 13.5px;
+        line-height: 1;
+        transition:
+          background 0.18s,
+          transform 0.15s,
+          box-shadow 0.18s,
+          border-color 0.18s;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn-roxo {
+        background: var(--roxo);
+        color: #fff;
+        box-shadow: 0 8px 18px -9px rgba(124, 58, 237, 0.7);
+      }
+      .btn-roxo:hover {
+        background: var(--roxo-esc);
+      }
+      .btn-fantasma {
+        border: 1.5px solid var(--borda2);
+        background: var(--card);
+      }
+      .btn-fantasma:hover {
+        border-color: var(--roxo);
+        color: var(--roxo-esc);
+      }
+      .btn-verde {
+        background: var(--verde);
+        color: #fff;
+      }
+      .btn-verde:hover {
+        background: var(--verde-esc);
+      }
+      .btn[aria-disabled="true"] {
+        opacity: 0.55;
+        box-shadow: none;
+      }
+
+      /* ---------- Catálogo de cursos ---------- */
+      .catalogo {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 24px;
+      }
+      .curso-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        overflow: hidden;
+        box-shadow: var(--sombra);
+        transition:
+          transform 0.22s,
+          box-shadow 0.22s;
+        animation: sobe 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .curso-card:nth-child(2) {
+        animation-delay: 0.07s;
+      }
+      .curso-card:nth-child(3) {
+        animation-delay: 0.14s;
+      }
+      .curso-card:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 2px 4px rgba(23, 19, 31, 0.05),
+          0 22px 40px -18px rgba(91, 33, 182, 0.35);
+      }
+      .capa {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+      }
+      .curso-corpo {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        padding: 18px 20px 20px;
+        flex: 1;
+      }
+      .curso-corpo h2 {
+        font-size: 19px;
+      }
+      .curso-meta {
+        display: flex;
+        gap: 14px;
+        font-size: 12px;
+        color: var(--mut);
+      }
+      .curso-prog {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin-top: auto;
+      }
+      .curso-prog .rotulo {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12.5px;
+        color: var(--mut);
+      }
+      .curso-prog .rotulo b {
+        color: var(--ink);
+      }
+      .curso-card .btn {
+        margin-top: 14px;
+        justify-content: center;
+      }
+
+      /* ---------- Barra de progresso ---------- */
+      .barra {
+        height: 8px;
+        border-radius: 99px;
+        background: var(--suave);
+        overflow: hidden;
+      }
+      .barra > i {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--verde), #22c55e);
+        transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .barra.mini {
+        height: 6px;
+        width: 74px;
+        flex-shrink: 0;
+      }
+
+      /* ---------- Curso aberto ---------- */
+      .curso-hero {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 24px;
+        box-shadow: var(--sombra);
+      }
+      .curso-hero .capa {
+        aspect-ratio: auto;
+        position: absolute;
+        inset: 0;
+        height: 100%;
+      }
+      .curso-hero-corpo {
+        position: relative;
+        padding: 34px 34px 28px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(23, 19, 31, 0.12),
+          rgba(23, 19, 31, 0.55)
+        );
+      }
+      .curso-hero h1 {
+        font-size: 29px;
+        text-shadow: 0 2px 12px rgba(23, 19, 31, 0.35);
+      }
+      .curso-hero .trilha {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.85;
+        font-weight: 500;
+      }
+      .hero-meta {
+        display: flex;
+        gap: 18px;
+        font-size: 12.5px;
+        opacity: 0.92;
+        flex-wrap: wrap;
+      }
+      .assinatura-prog {
+        background: rgba(250, 249, 252, 0.94);
+        border-radius: 13px;
+        padding: 14px 18px;
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        backdrop-filter: blur(4px);
+      }
+      .assinatura-prog .frase {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 14px;
+        flex-wrap: wrap;
+      }
+      .assinatura-prog .frase b {
+        font-family: "Fraunces", serif;
+        font-size: 17px;
+      }
+      .voltar {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--roxo-esc);
+        background: none;
+        margin-bottom: 16px;
+      }
+      .voltar:hover {
+        text-decoration: underline;
+      }
+
+      .curso-grade {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 24px;
+        align-items: start;
+      }
+      .modulos {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .modulo {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        overflow: hidden;
+        box-shadow: var(--sombra);
+      }
+      .modulo summary {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 15px 18px;
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+        transition: background 0.15s;
+      }
+      .modulo summary::-webkit-details-marker {
+        display: none;
+      }
+      .modulo summary:hover {
+        background: #fcfaff;
+      }
+      .mod-indice {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--suave);
+        color: var(--roxo-esc);
+        font-weight: 600;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+      .mod-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .mod-info h3 {
+        font-size: 15px;
+        font-family: "Lexend", sans-serif;
+        font-weight: 600;
+      }
+      .mod-info small {
+        font-size: 12px;
+      }
+      .mod-seta {
+        transition: transform 0.2s;
+        color: var(--mut);
+        flex-shrink: 0;
+      }
+      .modulo[open] .mod-seta {
+        transform: rotate(180deg);
+      }
+      .aulas {
+        padding: 4px 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        border-top: 1px solid var(--borda);
+      }
+      .aula {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        text-align: left;
+        padding: 9px 10px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        transition: background 0.15s;
+      }
+      .aula:hover {
+        background: var(--suave);
+      }
+      .aula .checa {
+        display: grid;
+        place-items: center;
+        width: 21px;
+        height: 21px;
+        border-radius: 50%;
+        border: 2px solid var(--borda2);
+        flex-shrink: 0;
+        transition:
+          background 0.18s,
+          border-color 0.18s;
+        color: transparent;
+      }
+      .aula.feita .checa {
+        background: var(--verde);
+        border-color: var(--verde);
+        color: #fff;
+      }
+      .aula.feita .aula-titulo {
+        color: var(--mut);
+      }
+      .aula .dur {
+        margin-left: auto;
+        font-size: 11.5px;
+        color: var(--mut);
+      }
+      .modulo-trancado {
+        border: 1.5px dashed var(--borda2);
+        border-radius: var(--raio);
+        background: repeating-linear-gradient(
+          -45deg,
+          #fcfbfe 0 12px,
+          #f6f2fc 12px 24px
+        );
+        padding: 15px 18px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .cadeado {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .modulo-trancado .drip {
+        margin-left: auto;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--roxo-esc);
+        background: var(--suave);
+        border-radius: 999px;
+        padding: 5px 12px;
+        white-space: nowrap;
+      }
+
+      .lateral {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: sticky;
+        top: 78px;
+      }
+      .painel {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        padding: 20px;
+        box-shadow: var(--sombra);
+      }
+      .painel h2 {
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+      .painel .painel-sub {
+        font-size: 12.5px;
+        color: var(--mut);
+      }
+      .cert-painel {
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .cert-status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--mut);
+      }
+      .selo-mini {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+      }
+
+      /* ---------- Painel do produtor ---------- */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        padding: 16px 18px 14px;
+        box-shadow: var(--sombra);
+        animation: sobe 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .kpi:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .kpi:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .kpi:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .kpi .kpi-rotulo {
+        font-size: 11.5px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--mut);
+        font-weight: 500;
+      }
+      .kpi b {
+        display: block;
+        font-family: "Fraunces", serif;
+        font-size: 28px;
+        margin-top: 4px;
+        line-height: 1.1;
+      }
+      .kpi .kpi-extra {
+        font-size: 12px;
+        color: var(--mut);
+        margin-top: 3px;
+      }
+      .kpi.alerta b {
+        color: var(--risco-esc);
+      }
+      .kpi.ok b {
+        color: var(--verde-esc);
+      }
+
+      .grafico-painel {
+        margin-bottom: 22px;
+      }
+      .painel-cab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .painel-cab select {
+        border: 1.5px solid var(--borda2);
+        border-radius: 9px;
+        padding: 7px 10px;
+        font-size: 12.5px;
+        background: var(--card);
+      }
+      #grafico {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .lista-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .lista-toolbar input[type="search"] {
+        flex: 1;
+        min-width: 200px;
+        border: 1.5px solid var(--borda2);
+        border-radius: 11px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+        background: var(--card);
+        transition: border-color 0.15s;
+      }
+      .lista-toolbar input[type="search"]:focus {
+        border-color: var(--roxo);
+        outline: none;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1.5px solid var(--borda2);
+        font-size: 12.5px;
+        font-weight: 500;
+        background: var(--card);
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .chip:hover {
+        border-color: var(--roxo);
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--roxo);
+        border-color: var(--roxo);
+        color: #fff;
+      }
+      .chip-risco[aria-pressed="true"] {
+        background: var(--risco);
+        border-color: var(--risco);
+      }
+      .contagem {
+        margin-left: auto;
+        font-size: 12.5px;
+        color: var(--mut);
+      }
+
+      .tabela-wrap {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        overflow: hidden;
+        box-shadow: var(--sombra);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+      th {
+        text-align: left;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--mut);
+        font-weight: 600;
+        padding: 12px 14px;
+        background: #fcfbfe;
+        border-bottom: 1px solid var(--borda);
+      }
+      td {
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--borda);
+        vertical-align: middle;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr {
+        transition: background 0.12s;
+      }
+      tbody tr:hover {
+        background: #fcfaff;
+      }
+      .aluno-cel {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+      }
+      .aluno-cel b {
+        display: block;
+        font-weight: 600;
+        font-size: 13.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 190px;
+      }
+      .aluno-cel small {
+        display: block;
+        font-size: 11.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 190px;
+      }
+      .avatar-mini {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #fff;
+        flex-shrink: 0;
+        letter-spacing: 0.03em;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .tag-hotmart {
+        background: #fff1e7;
+        color: #b45309;
+      }
+      .tag-kiwify {
+        background: #e7f6ee;
+        color: #0f766e;
+      }
+      .tag-manual {
+        background: var(--suave);
+        color: var(--roxo-esc);
+      }
+      .st-ativa {
+        background: #e4f6ea;
+        color: var(--verde-esc);
+      }
+      .st-expirada {
+        background: #f0eef4;
+        color: var(--mut);
+      }
+      .st-reembolsada {
+        background: #fde8e8;
+        color: var(--risco-esc);
+      }
+      .flag-risco {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-left: 8px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--risco-esc);
+        background: #fde8e8;
+        border-radius: 999px;
+        padding: 3px 8px;
+        letter-spacing: 0.03em;
+      }
+      .prog-cel {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .prog-cel span {
+        font-size: 12.5px;
+        width: 38px;
+        text-align: right;
+      }
+      td.acoes {
+        white-space: nowrap;
+        text-align: right;
+      }
+      .icone {
+        display: inline-grid;
+        place-items: center;
+        width: 31px;
+        height: 31px;
+        border-radius: 9px;
+        color: var(--mut);
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .icone:hover {
+        background: var(--suave);
+        color: var(--roxo-esc);
+      }
+      .icone.perigo:hover {
+        background: #fde8e8;
+        color: var(--risco-esc);
+      }
+
+      .vazio {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 56px 24px;
+        text-align: center;
+        color: var(--mut);
+      }
+      .vazio b {
+        font-family: "Fraunces", serif;
+        font-size: 17px;
+        color: var(--ink);
+      }
+      .vazio p {
+        font-size: 13px;
+        max-width: 340px;
+      }
+
+      /* ---------- Modais ---------- */
+      .veu {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: rgba(23, 19, 31, 0.5);
+        backdrop-filter: blur(3px);
+        animation: surge 0.18s ease;
+      }
+      .modal {
+        background: var(--card);
+        border-radius: 20px;
+        width: min(560px, 100%);
+        max-height: 88vh;
+        overflow: auto;
+        padding: 26px 28px 24px;
+        box-shadow: 0 40px 90px -30px rgba(23, 19, 31, 0.5);
+        animation: sobe 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .modal-cab {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .modal-cab h2 {
+        font-size: 21px;
+      }
+      .modal-cab p {
+        font-size: 12.5px;
+        color: var(--mut);
+        margin-top: 3px;
+      }
+      .fechar {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        color: var(--mut);
+        font-size: 20px;
+        flex-shrink: 0;
+        transition: background 0.15s;
+      }
+      .fechar:hover {
+        background: var(--suave);
+        color: var(--ink);
+      }
+      .campo {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 15px;
+      }
+      .campo label {
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .campo input,
+      .campo select {
+        border: 1.5px solid var(--borda2);
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #fcfbfe;
+        transition: border-color 0.15s;
+        width: 100%;
+      }
+      .campo input:focus,
+      .campo select:focus {
+        border-color: var(--roxo);
+        outline: none;
+      }
+      .campo .erro-msg {
+        display: none;
+        color: var(--risco-esc);
+        font-size: 12px;
+      }
+      .campo.invalido input,
+      .campo.invalido select {
+        border-color: var(--risco);
+      }
+      .campo.invalido .erro-msg {
+        display: block;
+      }
+      .linha-campos {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+      }
+      .modal-pe {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      /* quiz */
+      .quiz-perg {
+        margin-bottom: 20px;
+      }
+      .quiz-perg .enunciado {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 9px;
+      }
+      .quiz-op {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 13px;
+        border: 1.5px solid var(--borda2);
+        border-radius: 11px;
+        margin-bottom: 7px;
+        cursor: pointer;
+        font-size: 13.5px;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .quiz-op:hover {
+        border-color: var(--roxo);
+      }
+      .quiz-op:has(input:checked) {
+        border-color: var(--roxo);
+        background: var(--suave);
+      }
+      .quiz-op input {
+        accent-color: var(--roxo);
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+      .quiz-nota {
+        border-radius: 12px;
+        padding: 13px 16px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      .quiz-nota.ok {
+        background: #e4f6ea;
+        color: var(--verde-esc);
+      }
+      .quiz-nota.falha {
+        background: #fde8e8;
+        color: var(--risco-esc);
+      }
+
+      /* certificado */
+      .certificado {
+        border: 2px solid var(--roxo);
+        border-radius: 16px;
+        padding: 30px 26px;
+        text-align: center;
+        position: relative;
+        background:
+          radial-gradient(38rem 20rem at 50% -30%, #f3eefd 0%, transparent 60%),
+          var(--card);
+      }
+      .certificado::before {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border: 1px solid var(--suave);
+        border-radius: 11px;
+        pointer-events: none;
+      }
+      .certificado .cert-rotulo {
+        font-size: 10.5px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--roxo-esc);
+        font-weight: 600;
+      }
+      .certificado h3 {
+        font-family: "Fraunces", serif;
+        font-size: 25px;
+        margin: 12px 0 3px;
+      }
+      .certificado .cert-curso {
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      .certificado .cert-carga {
+        font-size: 12.5px;
+        color: var(--mut);
+        margin-top: 9px;
+      }
+      .cert-codigo {
+        display: inline-block;
+        margin-top: 16px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 8px;
+        padding: 7px 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .cert-verif {
+        font-size: 11px;
+        color: var(--mut);
+        margin-top: 9px;
+      }
+
+      /* ---------- Banner / toast ---------- */
+      .banner {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        text-align: center;
+        font-size: 11.5px;
+        padding: 8px 14px;
+        background: rgba(23, 19, 31, 0.93);
+        color: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(8px);
+      }
+      .banner a {
+        color: #c4b5fd;
+        font-weight: 600;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 56px;
+        transform: translate(-50%, 14px);
+        opacity: 0;
+        z-index: 55;
+        background: var(--ink);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 11px 19px;
+        border-radius: 11px;
+        box-shadow: 0 16px 40px -12px rgba(23, 19, 31, 0.6);
+        pointer-events: none;
+        transition:
+          opacity 0.22s,
+          transform 0.22s;
+        max-width: 88vw;
+      }
+      .toast.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @keyframes sobe {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes surge {
+        from {
+          opacity: 0;
+        }
+      }
+
+      /* ---------- Responsivo ---------- */
+      @media (max-width: 940px) {
+        .curso-grade {
+          grid-template-columns: 1fr;
+        }
+        .lateral {
+          position: static;
+        }
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 720px) {
+        main {
+          padding: 20px 14px 100px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+          gap: 10px;
+          padding: 10px 14px;
+        }
+        .usuario .usuario-nome {
+          display: none;
+        }
+        .visoes {
+          order: 3;
+          flex: 1 1 100%;
+          min-width: 0;
+          overflow-x: auto;
+          width: 100%;
+        }
+        .visoes button {
+          flex: 1;
+          text-align: center;
+          padding: 8px 10px;
+        }
+        .secao-cab h1 {
+          font-size: 24px;
+        }
+        .curso-hero-corpo {
+          padding: 22px 18px;
+        }
+        .curso-hero h1 {
+          font-size: 23px;
+        }
+        .catalogo {
+          grid-template-columns: 1fr;
+        }
+        .linha-campos {
+          grid-template-columns: 1fr;
+        }
+        .contagem {
+          flex-basis: 100%;
+          margin-left: 0;
+        }
+        /* tabela vira cards */
+        .tabela thead {
+          display: none;
+        }
+        .tabela,
+        .tabela tbody {
+          display: block;
+        }
+        .tabela tr {
+          display: block;
+          padding: 8px 4px;
+          border-bottom: 1px solid var(--borda);
+        }
+        .tabela tr:last-child {
+          border-bottom: 0;
+        }
+        .tabela td {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          border-bottom: 0;
+          padding: 6px 10px;
+        }
+        .tabela td::before {
+          content: attr(data-th);
+          font-size: 10.5px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--mut);
+          font-weight: 600;
+          flex-shrink: 0;
+        }
+        .tabela td.acoes::before {
+          content: "";
+        }
+        .aluno-cel b,
+        .aluno-cel small {
+          max-width: 46vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Login fake -->
+    <div class="tela-login" id="telaLogin">
+      <div class="login-card">
+        <div class="login-logo">
+          <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#7C3AED" />
+            <path d="M16 7 27 25H5Z" fill="#FAF9FC" />
+            <path
+              d="M16 7l4.4 7.2-2.2 2.1-2.2-2.4-2.2 2.4-2.2-2.1z"
+              fill="#EDE7FB"
+            />
+          </svg>
+          <span class="marca-txt">CUME</span>
+        </div>
+        <p class="login-sub">Plataforma de cursos e área de membros</p>
+        <form id="formLogin">
+          <div class="campo">
+            <label for="loginEmail">E-mail</label>
+            <input
+              id="loginEmail"
+              type="email"
+              value="demo@cume-cursos.com.br"
+              autocomplete="off"
+            />
+          </div>
+          <div class="campo">
+            <label for="loginSenha">Senha</label>
+            <input
+              id="loginSenha"
+              type="password"
+              value="demonstracao"
+              autocomplete="off"
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-roxo btn-larga"
+            data-testid="login-entrar"
+          >
+            Entrar na demonstração
+          </button>
+        </form>
+        <p class="login-nota">
+          Ambiente de demonstração — qualquer credencial entra.
+        </p>
+      </div>
+    </div>
+
+    <!-- App -->
+    <div id="app" hidden>
+      <header class="topbar">
+        <a
+          class="marca"
+          href="#"
+          id="marcaHome"
+          aria-label="CUME — voltar ao catálogo"
+        >
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#7C3AED" />
+            <path d="M16 7 27 25H5Z" fill="#FAF9FC" />
+            <path
+              d="M16 7l4.4 7.2-2.2 2.1-2.2-2.4-2.2 2.4-2.2-2.1z"
+              fill="#EDE7FB"
+            />
+          </svg>
+          CUME
+        </a>
+        <nav class="visoes" role="tablist" aria-label="Alternar visão">
+          <button
+            type="button"
+            role="tab"
+            id="tabAluno"
+            aria-selected="true"
+            data-visao="aluno"
+            data-testid="visao-aluno"
+          >
+            Área do aluno
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tabProdutor"
+            aria-selected="false"
+            data-visao="produtor"
+            data-testid="visao-produtor"
+          >
+            Painel do produtor
+          </button>
+        </nav>
+        <div class="usuario">
+          <span class="avatar" aria-hidden="true">MQ</span>
+          <span class="usuario-nome">Marina Queiroz</span>
+        </div>
+      </header>
+
+      <main>
+        <!-- ===== Área do aluno ===== -->
+        <section id="vAluno" aria-label="Área do aluno">
+          <div id="telaCatalogo">
+            <div class="secao-cab">
+              <div>
+                <h1>Boas-vindas de volta, Marina</h1>
+                <p class="sub">
+                  Continue de onde parou — seu progresso é salvo
+                  automaticamente.
+                </p>
+              </div>
+            </div>
+            <div class="catalogo" id="catalogo"></div>
+          </div>
+          <div id="telaCurso" hidden></div>
+        </section>
+
+        <!-- ===== Painel do produtor ===== -->
+        <section id="vProdutor" aria-label="Painel do produtor" hidden>
+          <div class="secao-cab">
+            <div>
+              <h1>Painel do produtor</h1>
+              <p class="sub">
+                Matrículas, progresso e certificados dos seus alunos.
+              </p>
+            </div>
+            <div class="cab-acoes">
+              <button
+                type="button"
+                class="btn btn-fantasma"
+                id="btnRestaurar"
+                data-testid="restaurar-demo"
+              >
+                Restaurar demo
+              </button>
+              <button
+                type="button"
+                class="btn btn-roxo"
+                id="btnNovo"
+                data-testid="novo-registro"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 1v12M1 7h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Nova matrícula
+              </button>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <span class="kpi-rotulo">Alunos ativos (30d)</span>
+              <b class="num" id="kpiAtivos" data-testid="kpi-total">—</b>
+              <span class="kpi-extra" id="kpiAtivosExtra"></span>
+            </div>
+            <div class="kpi ok">
+              <span class="kpi-rotulo">Taxa de conclusão</span>
+              <b class="num" id="kpiConclusao">—</b>
+              <span class="kpi-extra" id="kpiConclusaoExtra"></span>
+            </div>
+            <div class="kpi alerta">
+              <span class="kpi-rotulo">Alunos em risco</span>
+              <b class="num" id="kpiRisco">—</b>
+              <span class="kpi-extra">sem acesso há 14+ dias</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-rotulo">Certificados no mês</span>
+              <b class="num" id="kpiCerts">—</b>
+              <span class="kpi-extra" id="kpiCertsExtra"></span>
+            </div>
+          </div>
+
+          <div class="painel grafico-painel">
+            <div class="painel-cab">
+              <div>
+                <h2>Conclusão por módulo</h2>
+                <p class="painel-sub">
+                  % de alunos que já concluíram cada módulo do curso.
+                </p>
+              </div>
+              <select
+                id="selCursoGrafico"
+                aria-label="Curso exibido no gráfico"
+              ></select>
+            </div>
+            <svg
+              id="grafico"
+              viewBox="0 0 640 250"
+              role="img"
+              aria-label="Gráfico de barras: percentual de alunos que concluíram cada módulo"
+            ></svg>
+          </div>
+
+          <div class="painel">
+            <div class="lista-toolbar">
+              <input
+                type="search"
+                id="inpBusca"
+                data-testid="busca"
+                placeholder="Buscar aluno por nome ou e-mail…"
+                aria-label="Buscar aluno por nome ou e-mail"
+              />
+              <div
+                class="chips"
+                role="group"
+                aria-label="Filtros de matrícula"
+                id="chipsFiltro"
+              >
+                <button
+                  type="button"
+                  class="chip"
+                  aria-pressed="true"
+                  data-filtro="todos"
+                >
+                  Todos
+                </button>
+                <button
+                  type="button"
+                  class="chip chip-risco"
+                  aria-pressed="false"
+                  data-filtro="risco"
+                >
+                  Em risco (14d+)
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  aria-pressed="false"
+                  data-filtro="concluidos"
+                >
+                  Concluíram
+                </button>
+              </div>
+              <span
+                class="contagem num"
+                id="contagemLista"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead>
+                  <tr>
+                    <th scope="col">Aluno</th>
+                    <th scope="col">Curso</th>
+                    <th scope="col">Origem</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Matrícula</th>
+                    <th scope="col">Último acesso</th>
+                    <th scope="col">Progresso</th>
+                    <th scope="col"><span class="sr-only">Ações</span></th>
+                  </tr>
+                </thead>
+                <tbody id="listaAlunos" data-testid="lista-principal"></tbody>
+              </table>
+              <div class="vazio" id="vazioLista" hidden>
+                <svg
+                  width="120"
+                  height="90"
+                  viewBox="0 0 120 90"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="14"
+                    y="12"
+                    width="92"
+                    height="16"
+                    rx="8"
+                    fill="#EDE7FB"
+                  />
+                  <rect
+                    x="14"
+                    y="36"
+                    width="70"
+                    height="16"
+                    rx="8"
+                    fill="#F3EEFD"
+                  />
+                  <rect
+                    x="14"
+                    y="60"
+                    width="82"
+                    height="16"
+                    rx="8"
+                    fill="#F8F5FE"
+                  />
+                  <circle
+                    cx="92"
+                    cy="62"
+                    r="15"
+                    fill="none"
+                    stroke="#7C3AED"
+                    stroke-width="3.5"
+                  />
+                  <line
+                    x1="103"
+                    y1="73"
+                    x2="113"
+                    y2="83"
+                    stroke="#7C3AED"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <b>Nenhum aluno encontrado</b>
+                <p>
+                  Ajuste a busca ou os filtros — ou registre uma nova matrícula
+                  manual.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Modal: nova matrícula / edição -->
+      <div class="veu" id="veuRegistro" hidden>
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="tituloRegistro"
+          data-testid="modal"
+        >
+          <div class="modal-cab">
+            <div>
+              <h2 id="tituloRegistro">Nova matrícula</h2>
+              <p>Matrícula manual — sem cobrança via plataforma.</p>
+            </div>
+            <button
+              type="button"
+              class="fechar"
+              id="fecharRegistro"
+              aria-label="Fechar"
+            >
+              &times;
+            </button>
+          </div>
+          <form id="formRegistro" data-testid="form-registro" novalidate>
+            <div class="campo" id="campoNome">
+              <label for="fNome">Nome completo</label>
+              <input
+                type="text"
+                id="fNome"
+                name="nome"
+                placeholder="Ex.: Helena Sampaio"
+              />
+              <span class="erro-msg">Informe o nome do aluno.</span>
+            </div>
+            <div class="campo" id="campoEmail">
+              <label for="fEmail">E-mail</label>
+              <input
+                type="email"
+                id="fEmail"
+                name="email"
+                placeholder="aluno@email.com.br"
+              />
+              <span class="erro-msg">Informe um e-mail válido.</span>
+            </div>
+            <div class="campo">
+              <label for="fCurso">Curso</label>
+              <select id="fCurso" name="curso"></select>
+            </div>
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="fOrigem">Origem</label>
+                <select id="fOrigem" name="origem">
+                  <option value="Hotmart">Hotmart</option>
+                  <option value="Kiwify">Kiwify</option>
+                  <option value="manual" selected>manual</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="fStatus">Status</label>
+                <select id="fStatus" name="status">
+                  <option value="Ativa" selected>Ativa</option>
+                  <option value="Expirada">Expirada</option>
+                  <option value="Reembolsada">Reembolsada</option>
+                </select>
+              </div>
+              <div class="campo" id="campoProgresso">
+                <label for="fProgresso">Progresso (%)</label>
+                <input
+                  type="number"
+                  id="fProgresso"
+                  name="progresso"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                />
+                <span class="erro-msg">Use um valor de 0 a 100.</span>
+              </div>
+            </div>
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="fMatricula">Data de matrícula</label>
+                <input type="date" id="fMatricula" name="matricula" />
+              </div>
+              <div class="campo">
+                <label for="fAcesso">Último acesso</label>
+                <input type="date" id="fAcesso" name="acesso" />
+              </div>
+            </div>
+            <div class="modal-pe">
+              <button
+                type="button"
+                class="btn btn-fantasma"
+                id="cancelarRegistro"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                class="btn btn-roxo"
+                data-testid="salvar-registro"
+              >
+                Salvar matrícula
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal: prova de conclusão -->
+      <div class="veu" id="veuQuiz" hidden>
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="tituloQuiz"
+          data-testid="modal-quiz"
+        >
+          <div class="modal-cab">
+            <div>
+              <h2 id="tituloQuiz">Prova de conclusão</h2>
+              <p id="subQuiz">3 perguntas · nota mínima 7,0 para aprovação.</p>
+            </div>
+            <button
+              type="button"
+              class="fechar"
+              data-fecha="veuQuiz"
+              aria-label="Fechar"
+            >
+              &times;
+            </button>
+          </div>
+          <div id="quizCorpo"></div>
+        </div>
+      </div>
+
+      <!-- Modal: certificado -->
+      <div class="veu" id="veuCert" hidden>
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="tituloCert"
+          data-testid="modal-certificado"
+        >
+          <div class="modal-cab">
+            <div>
+              <h2 id="tituloCert">Certificado de conclusão</h2>
+              <p>Documento com código verificador único.</p>
+            </div>
+            <button
+              type="button"
+              class="fechar"
+              data-fecha="veuCert"
+              aria-label="Fechar"
+            >
+              &times;
+            </button>
+          </div>
+          <div id="certCorpo"></div>
+        </div>
+      </div>
+
+      <div class="toast num" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <footer class="banner" role="note">
+      Demonstração funcional · dados fictícios · tudo roda no seu navegador ·
+      <a href="/conceitos">ANDRADE, Estúdio digital</a>
+    </footer>
+    <script>
+      "use strict";
+
+      /* ---------- determinismo p/ verificação ---------- */
+      const E2E =
+        new URLSearchParams(location.search).has("e2e") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (E2E) document.documentElement.classList.add("sem-motion");
+
+      /* ---------- utilidades ---------- */
+      function esc(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const $ = (id) => document.getElementById(id);
+      const DIA = 864e5;
+      const HOJE = new Date();
+      HOJE.setHours(0, 0, 0, 0);
+      const MESES = [
+        "janeiro",
+        "fevereiro",
+        "março",
+        "abril",
+        "maio",
+        "junho",
+        "julho",
+        "agosto",
+        "setembro",
+        "outubro",
+        "novembro",
+        "dezembro",
+      ];
+      function isoLocal(d) {
+        const p = (n) => String(n).padStart(2, "0");
+        return (
+          d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate())
+        );
+      }
+      function isoDias(n) {
+        return isoLocal(new Date(HOJE.getTime() - n * DIA));
+      }
+      function diasDesde(iso) {
+        return Math.round((HOJE - new Date(iso + "T00:00:00")) / DIA);
+      }
+      function fmtData(iso) {
+        const [a, m, d] = iso.split("-");
+        return d + "/" + m + "/" + a;
+      }
+      function relAcesso(iso) {
+        const n = diasDesde(iso);
+        if (n <= 0) return "hoje";
+        if (n === 1) return "ontem";
+        return "há " + n + " dias";
+      }
+      function iniciais(nome) {
+        return nome
+          .split(" ")
+          .filter(Boolean)
+          .map((p) => p[0])
+          .slice(0, 2)
+          .join("")
+          .toUpperCase();
+      }
+
+      /* ---------- catálogo fixo de cursos ---------- */
+      const CURSOS = [
+        {
+          id: "c1",
+          nome: "Gestão Financeira para PMEs",
+          sub: "Finanças",
+          carga: "24 horas",
+          cor1: "#7C3AED",
+          cor2: "#3B1D6E",
+          acento: "#C4B5FD",
+          cert: "MK-8F3A-21C9",
+          modulos: [
+            {
+              nome: "Fundamentos do caixa",
+              drip: 0,
+              aulas: [
+                "Boas-vindas e método CUME",
+                "Caixa não é lucro",
+                "Mapeando entradas e saídas",
+                "Contas PJ e PF separadas",
+                "Diagnóstico financeiro inicial",
+                "Planilha-base do curso",
+                "Rotina semanal de caixa",
+              ],
+            },
+            {
+              nome: "Precificação e margem",
+              drip: 7,
+              aulas: [
+                "Custo direto e indireto",
+                "Markup sem achismo",
+                "Margem de contribuição",
+                "Preço psicológico no varejo",
+                "Erros clássicos de precificação",
+                "Estudo de caso: padaria Dona Lu",
+              ],
+            },
+            {
+              nome: "Fluxo de caixa projetado",
+              drip: 14,
+              aulas: [
+                "Projeção de 90 dias",
+                "Sazonalidade do seu setor",
+                "Cenários otimista e pessimista",
+                "Capital de giro na prática",
+                "Quando (não) pegar crédito",
+                "Negociando prazos com fornecedores",
+              ],
+            },
+            {
+              nome: "Impostos e regime tributário",
+              drip: 21,
+              aulas: [
+                "Simples, Presumido ou Real?",
+                "DAS sem susto",
+                "Pró-labore e distribuição de lucros",
+                "Obrigações mensais do MEI ao ME",
+                "Contador: o que exigir",
+                "Checklist fiscal do trimestre",
+              ],
+            },
+            {
+              nome: "Indicadores e rotina financeira",
+              drip: 30,
+              aulas: [
+                "Os 5 números que importam",
+                "Ponto de equilíbrio",
+                "DRE gerencial simplificado",
+                "Ritual mensal de fechamento",
+                "Plano de ação dos próximos 90 dias",
+              ],
+            },
+          ],
+          quiz: [
+            {
+              p: "Qual indicador mostra quanto sobra de cada venda para pagar os custos fixos?",
+              ops: [
+                "Faturamento bruto",
+                "Margem de contribuição",
+                "Ticket médio",
+              ],
+              certa: 1,
+            },
+            {
+              p: "Separar contas PJ e PF serve principalmente para…",
+              ops: [
+                "Pagar menos imposto automaticamente",
+                "Enxergar o caixa real do negócio",
+                "Aumentar o limite do cartão",
+              ],
+              certa: 1,
+            },
+            {
+              p: "O ponto de equilíbrio é atingido quando…",
+              ops: [
+                "A receita cobre todos os custos e despesas",
+                "O estoque zera",
+                "O lucro dobra em relação ao mês anterior",
+              ],
+              certa: 0,
+            },
+          ],
+        },
+        {
+          id: "c2",
+          nome: "Tráfego Local",
+          sub: "Marketing",
+          carga: "16 horas",
+          cor1: "#8B5CF6",
+          cor2: "#312E81",
+          acento: "#A5B4FC",
+          cert: "MK-2B7E-90D4",
+          modulos: [
+            {
+              nome: "Fundamentos do tráfego local",
+              drip: 0,
+              aulas: [
+                "O raio de 5 km que paga suas contas",
+                "Google Perfil da Empresa",
+                "Instagram como vitrine local",
+                "Oferta de entrada irresistível",
+                "Metas realistas de mídia",
+              ],
+            },
+            {
+              nome: "Campanhas no Google",
+              drip: 7,
+              aulas: [
+                "Pesquisa local: estrutura",
+                "Palavras-chave de bairro",
+                "Anúncio que gera ligação",
+                "Extensões de local e chamada",
+                "Orçamento diário sem desperdício",
+                "Leitura de relatórios",
+              ],
+            },
+            {
+              nome: "Campanhas no Meta",
+              drip: 14,
+              aulas: [
+                "Público por geolocalização",
+                "Criativo com prova social",
+                "Campanha de mensagens no WhatsApp",
+                "Remarketing de visitantes",
+                "Teste A/B enxuto",
+              ],
+            },
+            {
+              nome: "Mensuração e escala",
+              drip: 21,
+              aulas: [
+                "UTM sem mistério",
+                "Custo por lead local",
+                "Quando aumentar o orçamento",
+                "Funil de indicação",
+              ],
+            },
+          ],
+          quiz: [
+            {
+              p: "Para um negócio de bairro, o público de anúncio mais eficiente é segmentado por…",
+              ops: [
+                "Interesse em viagens",
+                "Raio de geolocalização",
+                "Lookalike mundial",
+              ],
+              certa: 1,
+            },
+            {
+              p: "O Google Perfil da Empresa serve para…",
+              ops: [
+                "Aparecer nas buscas e no Maps da região",
+                "Substituir o site institucional",
+                "Disparar e-mail marketing",
+              ],
+              certa: 0,
+            },
+            {
+              p: "O principal indicador de uma campanha local de mensagens é…",
+              ops: [
+                "Curtidas na página",
+                "Custo por conversa iniciada",
+                "Alcance total",
+              ],
+              certa: 1,
+            },
+          ],
+        },
+        {
+          id: "c3",
+          nome: "Confeitaria Profissional",
+          sub: "Gastronomia",
+          carga: "22 horas",
+          cor1: "#A855F7",
+          cor2: "#6B21A8",
+          acento: "#F0ABFC",
+          cert: "MK-6C1F-47A8",
+          modulos: [
+            {
+              nome: "Base da confeitaria",
+              drip: 0,
+              aulas: [
+                "Equipamentos essenciais",
+                "Higiene e boas práticas",
+                "Tipos de massa",
+                "Ponto de calda sem termômetro",
+              ],
+            },
+            {
+              nome: "Recheios e coberturas",
+              drip: 7,
+              aulas: [
+                "Brigadeiro gourmet de verdade",
+                "Ganache nas três texturas",
+                "Chantininho estável no calor",
+                "Frutas: pré-preparo e conserva",
+              ],
+            },
+            {
+              nome: "Bolos de vitrine",
+              drip: 10,
+              aulas: [
+                "Bolo vulcão que não resseca",
+                "Red velvet brasileiro",
+                "Bolo de pote para revenda",
+                "Congelamento correto",
+              ],
+            },
+            {
+              nome: "Tortas e sobremesas",
+              drip: 14,
+              aulas: [
+                "Torta de limão premium",
+                "Cheesecake de frutas vermelhas",
+                "Pavê de colher gourmet",
+                "Sobremesas na taça",
+              ],
+            },
+            {
+              nome: "Decoração",
+              drip: 21,
+              aulas: [
+                "Espátula e acabamento liso",
+                "Bico de confeitar: 6 técnicas",
+                "Drip cake",
+                "Topos e apliques",
+              ],
+            },
+            {
+              nome: "Precificação e vendas",
+              drip: 28,
+              aulas: [
+                "Ficha técnica de cada receita",
+                "Preço por fatia e por encomenda",
+                "Cardápio digital no WhatsApp",
+                "Encomendas de data comemorativa",
+              ],
+            },
+          ],
+          quiz: [
+            {
+              p: "A ficha técnica de uma receita serve para…",
+              ops: [
+                "Decorar a embalagem",
+                "Calcular o custo real e definir o preço",
+                "Substituir o prazo de validade",
+              ],
+              certa: 1,
+            },
+            {
+              p: "Para o chantilly ficar estável no calor, o segredo é…",
+              ops: [
+                "Bater em ponto firme com tudo bem gelado",
+                "Adicionar mais açúcar",
+                "Usar creme em temperatura ambiente",
+              ],
+              certa: 0,
+            },
+            {
+              p: "O congelamento correto de bolos exige…",
+              ops: [
+                "Congelar ainda quente",
+                "Embalar bem e descongelar na geladeira",
+                "Deixar destampado no freezer",
+              ],
+              certa: 1,
+            },
+          ],
+        },
+      ];
+      function cursoPorId(id) {
+        return CURSOS.find((c) => c.id === id);
+      }
+      function totalAulas(c) {
+        return c.modulos.reduce((s, m) => s + m.aulas.length, 0);
+      }
+
+      /* ---------- seed determinístico ---------- */
+      function criarSeed() {
+        const rnd = mulberry32(20260702);
+        const NOMES = [
+          "Ana",
+          "Bruno",
+          "Carla",
+          "Diego",
+          "Elisa",
+          "Fábio",
+          "Gabriela",
+          "Heitor",
+          "Isabela",
+          "João",
+          "Karina",
+          "Lucas",
+          "Mariana",
+          "Nicolas",
+          "Olívia",
+          "Paulo",
+          "Rafaela",
+          "Samuel",
+          "Tatiane",
+          "Vinícius",
+          "Yasmin",
+          "André",
+          "Beatriz",
+          "César",
+          "Débora",
+          "Eduardo",
+          "Fernanda",
+          "Gustavo",
+          "Helena",
+          "Igor",
+        ];
+        const SOBRE = [
+          "Almeida",
+          "Barbosa",
+          "Cardoso",
+          "Duarte",
+          "Esteves",
+          "Ferraz",
+          "Gonçalves",
+          "Hoffmann",
+          "Ibrahim",
+          "Junqueira",
+          "Klein",
+          "Lacerda",
+          "Meireles",
+          "Nogueira",
+          "Oliveira",
+          "Pacheco",
+          "Queiroz",
+          "Ribeiro",
+          "Sampaio",
+          "Teixeira",
+          "Uchoa",
+          "Vasconcelos",
+          "Xavier",
+          "Zanetti",
+        ];
+        const DOM = ["gmail.com", "hotmail.com", "outlook.com", "yahoo.com.br"];
+        const alunos = [];
+        let riscoFeitos = 0;
+        for (let i = 0; i < 80; i++) {
+          const nome =
+            NOMES[Math.floor(rnd() * NOMES.length)] +
+            " " +
+            SOBRE[Math.floor(rnd() * SOBRE.length)];
+          const email =
+            nome
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[̀-ͯ]/g, "")
+              .replace(/\s+/g, ".") +
+            (i % 3 === 0 ? String(i + 2) : "") +
+            "@" +
+            DOM[i % 4];
+          const curso = CURSOS[Math.floor(rnd() * 3)].id;
+          const rO = rnd();
+          const origem = rO < 0.45 ? "Hotmart" : rO < 0.8 ? "Kiwify" : "manual";
+          const rS = rnd();
+          const status =
+            rS < 0.8 ? "Ativa" : rS < 0.92 ? "Expirada" : "Reembolsada";
+          const matDias = 3 + Math.floor(rnd() * 175);
+          const rP = rnd();
+          let progresso;
+          if (matDias > 45 && rP < 0.28) progresso = 100;
+          else progresso = Math.min(96, Math.round(rP * 110 * rnd()));
+          let acessoDias;
+          if (
+            status === "Ativa" &&
+            riscoFeitos < 15 &&
+            matDias >= 40 &&
+            rnd() < 0.4
+          ) {
+            acessoDias = 14 + Math.floor(rnd() * 35);
+            riscoFeitos++;
+          } else {
+            acessoDias = Math.min(matDias, Math.floor(rnd() * 13));
+          }
+          let certEm = null;
+          if (progresso === 100 && rnd() < 0.55) {
+            certEm =
+              rnd() < 0.5
+                ? isoLocal(
+                    new Date(
+                      HOJE.getFullYear(),
+                      HOJE.getMonth(),
+                      1 + Math.floor(rnd() * HOJE.getDate()),
+                    ),
+                  )
+                : isoDias(32 + Math.floor(rnd() * 60));
+          }
+          alunos.push({
+            id: "a" + (i + 1),
+            nome,
+            email,
+            curso,
+            origem,
+            status,
+            matriculadoEm: isoDias(matDias),
+            ultimoAcesso: isoDias(acessoDias),
+            progresso,
+            certEm,
+          });
+        }
+        const demo = {
+          nome: "Marina Queiroz",
+          matriculas: { c1: isoDias(23), c2: isoDias(10), c3: isoDias(2) },
+          aulas: {},
+          quiz: {},
+          certs: {},
+        };
+        const chavesC1 = [];
+        CURSOS[0].modulos.forEach((m, mi) =>
+          m.aulas.forEach((a, ai) => chavesC1.push("c1-m" + mi + "-a" + ai)),
+        );
+        chavesC1.slice(0, 17).forEach((k) => (demo.aulas[k] = true)); // 17/25 liberadas = 68%
+        demo.aulas["c2-m0-a0"] = true;
+        demo.aulas["c2-m0-a1"] = true;
+        return { alunos, demo };
+      }
+
+      /* ---------- armazenamento resiliente ---------- */
+      const STORE_KEY = "andrade:cume-cursos:v1";
+      let _mem = null; // fallback p/ modo privado
+      function dadosValidos(o) {
+        return (
+          !!o &&
+          Array.isArray(o.alunos) &&
+          !!o.demo &&
+          typeof o.demo === "object" &&
+          !!o.demo.matriculas &&
+          !!o.demo.aulas
+        );
+      }
+      function carregarDados() {
+        try {
+          const bruto = localStorage.getItem(STORE_KEY);
+          if (bruto) {
+            const o = JSON.parse(bruto);
+            if (dadosValidos(o)) return o;
+          }
+        } catch {}
+        return _mem ?? criarSeed();
+      }
+      function salvarDados(d) {
+        _mem = d;
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(d));
+        } catch {}
+      }
+      function restaurarDemo() {
+        try {
+          localStorage.removeItem(STORE_KEY);
+        } catch {}
+        _mem = null;
+        estado = criarSeed();
+        salvarDados(estado);
+        renderTudo();
+        toast("Demonstração restaurada aos dados originais.");
+      }
+
+      let estado = carregarDados();
+      salvarDados(estado);
+
+      /* ---------- estado de UI ---------- */
+      let visaoAtual = "aluno";
+      let cursoAberto = null;
+      let editandoId = null;
+      let filtroAtual = "todos";
+      let focoAnterior = null;
+      const modAbertos = new Set();
+
+      /* ---------- derivados do aluno-demo ---------- */
+      function modLiberado(c, m) {
+        return diasDesde(estado.demo.matriculas[c.id]) >= m.drip;
+      }
+      function diasParaLiberar(c, m) {
+        return m.drip - diasDesde(estado.demo.matriculas[c.id]);
+      }
+      function contagemDemo(c) {
+        let tot = 0,
+          feitas = 0;
+        c.modulos.forEach((m, mi) => {
+          if (!modLiberado(c, m)) return;
+          m.aulas.forEach((a, ai) => {
+            tot++;
+            if (estado.demo.aulas[c.id + "-m" + mi + "-a" + ai]) feitas++;
+          });
+        });
+        return { tot, feitas, pct: tot ? Math.round((feitas / tot) * 100) : 0 };
+      }
+      function ehRisco(a) {
+        return a.status === "Ativa" && diasDesde(a.ultimoAcesso) >= 14;
+      }
+
+      /* ---------- capas em gradiente SVG ---------- */
+      function capaSVG(c, ctx) {
+        const gid = "grad-" + c.id + "-" + ctx;
+        return (
+          '<svg class="capa" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Capa do curso ' +
+          esc(c.nome) +
+          '">' +
+          '<defs><linearGradient id="' +
+          gid +
+          '" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="' +
+          c.cor1 +
+          '"/><stop offset="1" stop-color="' +
+          c.cor2 +
+          '"/></linearGradient></defs>' +
+          '<rect width="640" height="360" fill="url(#' +
+          gid +
+          ')"/>' +
+          '<circle cx="540" cy="52" r="130" fill="' +
+          c.acento +
+          '" opacity=".18"/>' +
+          '<circle cx="70" cy="340" r="160" fill="#17131F" opacity=".16"/>' +
+          '<path d="M0 360 220 150 340 275 470 110 640 360Z" fill="#FAF9FC" opacity=".13"/>' +
+          '<path d="M0 360 190 205 320 330 640 55v305Z" fill="#17131F" opacity=".22"/>' +
+          '<text x="40" y="82" font-family="Fraunces,Georgia,serif" font-size="46" font-weight="700" fill="#FAF9FC" opacity=".92">' +
+          esc(c.sub) +
+          "</text></svg>"
+        );
+      }
+      const ICO_CHECK =
+        '<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const ICO_LOCK =
+        '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+      const ICO_EDIT =
+        '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 2.1 13.9 4.7 5.6 13H3v-2.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      const ICO_TRASH =
+        '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M6.5 4V2.8h3V4M4 4l.7 9.2h6.6L12 4M6.6 6.8v3.9M9.4 6.8v3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+      const ICO_SETA =
+        '<svg class="mod-seta" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.2 7 9.2l4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const ICO_SELO =
+        '<svg class="selo-mini" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#EDE7FB"/><circle cx="20" cy="20" r="12.5" fill="#7C3AED"/><path d="M14.5 20.5 18.2 24 26 15.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      /* ---------- área do aluno: catálogo ---------- */
+      function renderCatalogo() {
+        $("catalogo").innerHTML = CURSOS.map((c) => {
+          const { pct } = contagemDemo(c);
+          const tem = estado.demo.certs[c.id];
+          const cta = tem
+            ? "Rever curso"
+            : pct === 0
+              ? "Começar curso"
+              : "Continuar curso";
+          return (
+            '<article class="curso-card">' +
+            capaSVG(c, "card") +
+            '<div class="curso-corpo"><h2>' +
+            esc(c.nome) +
+            "</h2>" +
+            '<div class="curso-meta"><span>' +
+            c.modulos.length +
+            " módulos</span><span>" +
+            totalAulas(c) +
+            " aulas</span><span>" +
+            c.carga +
+            "</span></div>" +
+            '<div class="curso-prog"><div class="rotulo"><span>Progresso</span><b class="num">' +
+            pct +
+            "%</b></div>" +
+            '<div class="barra"><i style="width:' +
+            pct +
+            '%"></i></div></div>' +
+            '<button type="button" class="btn ' +
+            (pct > 0 ? "btn-roxo" : "btn-fantasma") +
+            '" data-abrir="' +
+            c.id +
+            '">' +
+            cta +
+            "</button></div></article>"
+          );
+        }).join("");
+      }
+
+      /* ---------- área do aluno: curso aberto ---------- */
+      function abrirCurso(id) {
+        cursoAberto = id;
+        const c = cursoPorId(id);
+        if (![...modAbertos].some((k) => k.startsWith(id + ":"))) {
+          let alvo = 0;
+          for (let mi = 0; mi < c.modulos.length; mi++) {
+            const m = c.modulos[mi];
+            if (!modLiberado(c, m)) continue;
+            const feitas = m.aulas.filter(
+              (a, ai) => estado.demo.aulas[id + "-m" + mi + "-a" + ai],
+            ).length;
+            alvo = mi;
+            if (feitas < m.aulas.length) break;
+          }
+          modAbertos.add(id + ":" + alvo);
+        }
+        $("telaCatalogo").hidden = true;
+        $("telaCurso").hidden = false;
+        renderCurso();
+        window.scrollTo(0, 0);
+        const v = $("telaCurso").querySelector(".voltar");
+        if (v) v.focus();
+      }
+      function renderCurso() {
+        const c = cursoPorId(cursoAberto);
+        if (!c) return;
+        const { tot, feitas, pct } = contagemDemo(c);
+        const cert = estado.demo.certs[c.id];
+        const nota = estado.demo.quiz[c.id];
+        const modHtml = c.modulos
+          .map((m, mi) => {
+            if (!modLiberado(c, m)) {
+              const d = diasParaLiberar(c, m);
+              return (
+                '<div class="modulo-trancado"><span class="cadeado">' +
+                ICO_LOCK +
+                "</span>" +
+                '<div class="mod-info"><h3>Módulo ' +
+                (mi + 1) +
+                " · " +
+                esc(m.nome) +
+                "</h3><small>" +
+                m.aulas.length +
+                " aulas · liberação programada</small></div>" +
+                '<span class="drip">Libera em ' +
+                d +
+                (d === 1 ? " dia" : " dias") +
+                "</span></div>"
+              );
+            }
+            const fm = m.aulas.filter(
+              (a, ai) => estado.demo.aulas[c.id + "-m" + mi + "-a" + ai],
+            ).length;
+            const aberto = modAbertos.has(c.id + ":" + mi) ? " open" : "";
+            return (
+              '<details class="modulo" data-mi="' +
+              mi +
+              '"' +
+              aberto +
+              "><summary>" +
+              '<span class="mod-indice num">' +
+              String(mi + 1).padStart(2, "0") +
+              "</span>" +
+              '<div class="mod-info"><h3>' +
+              esc(m.nome) +
+              '</h3><small class="num">' +
+              fm +
+              "/" +
+              m.aulas.length +
+              " aulas concluídas</small></div>" +
+              ICO_SETA +
+              "</summary>" +
+              '<div class="aulas">' +
+              m.aulas
+                .map((a, ai) => {
+                  const k = c.id + "-m" + mi + "-a" + ai;
+                  const feita = !!estado.demo.aulas[k];
+                  const dur = 4 + ((mi * 7 + ai * 5) % 11);
+                  return (
+                    '<button type="button" class="aula' +
+                    (feita ? " feita" : "") +
+                    '" data-aula="' +
+                    k +
+                    '" aria-pressed="' +
+                    feita +
+                    '">' +
+                    '<span class="checa">' +
+                    ICO_CHECK +
+                    '</span><span class="aula-titulo">' +
+                    esc(a) +
+                    '</span><span class="dur num">' +
+                    String(dur).padStart(2, "0") +
+                    " min</span></button>"
+                  );
+                })
+                .join("") +
+              "</div></details>"
+            );
+          })
+          .join("");
+        let certHtml;
+        if (cert) {
+          certHtml =
+            '<div class="cert-status">' +
+            ICO_SELO +
+            '<span>Aprovado na prova com nota <b class="num">' +
+            String(nota).replace(".", ",") +
+            "</b>. Certificado emitido em " +
+            fmtData(cert.data) +
+            ".</span></div>" +
+            '<button type="button" class="btn btn-verde" id="btnVerCert" data-testid="ver-certificado">Ver certificado</button>';
+        } else if (pct === 100) {
+          certHtml =
+            '<div class="cert-status">' +
+            ICO_SELO +
+            "<span>Aulas liberadas 100% concluídas — a prova de conclusão está disponível.</span></div>" +
+            '<button type="button" class="btn btn-roxo" id="btnQuiz" data-testid="abrir-quiz">Fazer prova de conclusão</button>';
+        } else {
+          certHtml =
+            '<div class="cert-status">' +
+            ICO_SELO +
+            "<span>Conclua as aulas liberadas para desbloquear a prova e o certificado de " +
+            c.carga +
+            ".</span></div>" +
+            '<button type="button" class="btn btn-fantasma" id="btnQuiz" aria-disabled="true" data-testid="abrir-quiz">Fazer prova de conclusão</button>';
+        }
+        $("telaCurso").innerHTML =
+          '<button type="button" class="voltar" id="btnVoltar">&#8592; Voltar aos meus cursos</button>' +
+          '<div class="curso-hero">' +
+          capaSVG(c, "hero") +
+          '<div class="curso-hero-corpo"><span class="trilha">' +
+          esc(c.sub) +
+          " · " +
+          c.carga +
+          "</span><h1>" +
+          esc(c.nome) +
+          "</h1>" +
+          '<div class="hero-meta"><span>' +
+          c.modulos.length +
+          " módulos</span><span>" +
+          totalAulas(c) +
+          " aulas</span><span>Certificado com código verificador</span></div>" +
+          '<div class="assinatura-prog"><div class="frase"><span>Você concluiu <b class="num" data-testid="progresso-pct">' +
+          pct +
+          "%</b> do curso</span>" +
+          '<span class="num">' +
+          feitas +
+          " de " +
+          tot +
+          " aulas liberadas</span></div>" +
+          '<div class="barra" data-testid="progresso-curso"><i style="width:' +
+          pct +
+          '%"></i></div></div></div></div>' +
+          '<div class="curso-grade"><div class="modulos">' +
+          modHtml +
+          "</div>" +
+          '<aside class="lateral"><div class="painel cert-painel"><h2>Certificado</h2>' +
+          certHtml +
+          "</div>" +
+          '<div class="painel"><h2>Liberação programada</h2><p class="painel-sub">Os módulos liberam a partir da <b>sua</b> data de matrícula (' +
+          fmtData(estado.demo.matriculas[c.id]) +
+          "), não de uma data fixa da turma.</p></div></aside></div>";
+      }
+
+      /* ---------- quiz de conclusão ---------- */
+      function abrirQuiz(opener) {
+        const c = cursoPorId(cursoAberto);
+        $("subQuiz").textContent = c.nome + " · 3 perguntas · nota mínima 7,0.";
+        $("quizCorpo").innerHTML =
+          '<form id="formQuiz" novalidate>' +
+          c.quiz
+            .map(
+              (q, qi) =>
+                '<fieldset class="quiz-perg" style="border:0;padding:0;min-width:0"><legend class="enunciado">' +
+                (qi + 1) +
+                ". " +
+                esc(q.p) +
+                "</legend>" +
+                q.ops
+                  .map(
+                    (op, oi) =>
+                      '<label class="quiz-op"><input type="radio" name="q' +
+                      qi +
+                      '" value="' +
+                      oi +
+                      '"/><span>' +
+                      esc(op) +
+                      "</span></label>",
+                  )
+                  .join("") +
+                "</fieldset>",
+            )
+            .join("") +
+          '<div id="quizResultado" aria-live="polite"></div>' +
+          '<div class="modal-pe"><button type="button" class="btn btn-fantasma" data-fecha="veuQuiz">Cancelar</button>' +
+          '<button type="submit" class="btn btn-roxo" data-testid="enviar-quiz">Enviar respostas</button></div></form>';
+        $("formQuiz").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const c2 = cursoPorId(cursoAberto);
+          const respostas = c2.quiz.map((q, qi) => {
+            const sel = $("formQuiz").querySelector(
+              'input[name="q' + qi + '"]:checked',
+            );
+            return sel ? Number(sel.value) : -1;
+          });
+          const res = $("quizResultado");
+          if (respostas.includes(-1)) {
+            res.innerHTML =
+              '<div class="quiz-nota falha">Responda as 3 perguntas antes de enviar.</div>';
+            return;
+          }
+          const acertos = respostas.filter(
+            (r, i) => r === c2.quiz[i].certa,
+          ).length;
+          const nota = Math.round((acertos / 3) * 100) / 10;
+          const notaTxt = nota.toFixed(1).replace(".", ",");
+          if (nota >= 7) {
+            estado.demo.quiz[c2.id] = nota;
+            estado.demo.certs[c2.id] = {
+              codigo: c2.cert,
+              data: isoLocal(HOJE),
+            };
+            salvarDados(estado);
+            renderCurso();
+            renderCatalogo();
+            res.innerHTML =
+              '<div class="quiz-nota ok">Aprovação! Nota ' +
+              notaTxt +
+              " de 10 — seu certificado foi emitido.</div>" +
+              '<div class="modal-pe" style="margin-top:0"><button type="button" class="btn btn-verde" id="btnCertDoQuiz">Ver meu certificado</button></div>';
+            $("btnCertDoQuiz").addEventListener("click", () => {
+              fecharVeu("veuQuiz");
+              abrirCert($("telaCurso").querySelector("#btnVerCert"));
+            });
+          } else {
+            res.innerHTML =
+              '<div class="quiz-nota falha">Nota ' +
+              notaTxt +
+              " de 10 — a nota mínima é 7,0. Revise as aulas e tente novamente.</div>";
+          }
+        });
+        abrirVeu("veuQuiz", opener);
+      }
+
+      /* ---------- certificado ---------- */
+      function abrirCert(opener) {
+        const c = cursoPorId(cursoAberto);
+        const cert = c && estado.demo.certs[c.id];
+        if (!cert) return;
+        const nota = estado.demo.quiz[c.id];
+        $("certCorpo").innerHTML =
+          '<div class="certificado">' +
+          ICO_SELO.replace(
+            'class="selo-mini"',
+            'class="selo-mini" style="margin:0 auto 4px;display:block"',
+          ) +
+          '<span class="cert-rotulo">Certificado de conclusão</span>' +
+          "<h3>" +
+          esc(estado.demo.nome) +
+          "</h3>" +
+          '<p class="cert-curso">concluiu o curso <b>' +
+          esc(c.nome) +
+          "</b></p>" +
+          '<p class="cert-carga num">Carga horária: ' +
+          c.carga +
+          " · Nota final: " +
+          String(nota).replace(".", ",") +
+          " · Emitido em " +
+          fmtData(cert.data) +
+          "</p>" +
+          '<span class="cert-codigo" data-testid="cert-codigo">Código verificador: ' +
+          cert.codigo +
+          "</span>" +
+          '<p class="cert-verif">Autenticidade verificável em cume-cursos.com.br/verificar (fictício)</p></div>';
+        abrirVeu("veuCert", opener);
+      }
+
+      /* ---------- painel do produtor ---------- */
+      function alunosFiltrados() {
+        const q = $("inpBusca").value.trim().toLowerCase();
+        return estado.alunos.filter((a) => {
+          if (
+            q &&
+            !(
+              a.nome.toLowerCase().includes(q) ||
+              a.email.toLowerCase().includes(q)
+            )
+          )
+            return false;
+          if (filtroAtual === "risco" && !ehRisco(a)) return false;
+          if (filtroAtual === "concluidos" && a.progresso < 100) return false;
+          return true;
+        });
+      }
+      const CORES_AV = [
+        "#7C3AED",
+        "#5B21B6",
+        "#0F766E",
+        "#B45309",
+        "#3B1D6E",
+        "#A855F7",
+      ];
+      function renderTabela() {
+        const lista = alunosFiltrados();
+        $("vazioLista").hidden = lista.length > 0;
+        $("contagemLista").textContent =
+          lista.length + " de " + estado.alunos.length + " matrículas";
+        $("listaAlunos").innerHTML = lista
+          .map((a) => {
+            const c = cursoPorId(a.curso);
+            const cor = CORES_AV[a.nome.length % CORES_AV.length];
+            const risco = ehRisco(a)
+              ? ' <span class="flag-risco">risco</span>'
+              : "";
+            return (
+              '<tr data-item data-id="' +
+              a.id +
+              '">' +
+              '<td data-th="Aluno"><div class="aluno-cel"><span class="avatar-mini" style="background:' +
+              cor +
+              '">' +
+              esc(iniciais(a.nome)) +
+              "</span><div><b>" +
+              esc(a.nome) +
+              "</b><small>" +
+              esc(a.email) +
+              "</small></div></div></td>" +
+              '<td data-th="Curso">' +
+              esc(c ? c.nome : a.curso) +
+              "</td>" +
+              '<td data-th="Origem"><span class="tag tag-' +
+              esc(String(a.origem).toLowerCase()) +
+              '">' +
+              esc(a.origem) +
+              "</span></td>" +
+              '<td data-th="Status"><span class="tag st-' +
+              esc(String(a.status).toLowerCase()) +
+              '">' +
+              esc(a.status) +
+              "</span></td>" +
+              '<td data-th="Matrícula" class="num">' +
+              fmtData(a.matriculadoEm) +
+              "</td>" +
+              '<td data-th="Último acesso" class="num">' +
+              relAcesso(a.ultimoAcesso) +
+              risco +
+              "</td>" +
+              '<td data-th="Progresso"><div class="prog-cel"><div class="barra mini"><i style="width:' +
+              a.progresso +
+              '%"></i></div><span class="num">' +
+              a.progresso +
+              "%</span></div></td>" +
+              '<td class="acoes"><button type="button" class="icone" data-acao="editar" data-testid="editar-item" aria-label="Editar matrícula de ' +
+              esc(a.nome) +
+              '">' +
+              ICO_EDIT +
+              "</button>" +
+              '<button type="button" class="icone perigo" data-acao="excluir" data-testid="excluir-item" aria-label="Excluir matrícula de ' +
+              esc(a.nome) +
+              '">' +
+              ICO_TRASH +
+              "</button></td></tr>"
+            );
+          })
+          .join("");
+      }
+      function renderKPIs() {
+        const A = estado.alunos;
+        const ativos30 = A.filter(
+          (a) => a.status === "Ativa" && diasDesde(a.ultimoAcesso) <= 30,
+        ).length;
+        const concluidos = A.filter((a) => a.progresso >= 100).length;
+        const taxa = A.length ? Math.round((concluidos / A.length) * 100) : 0;
+        const risco = A.filter(ehRisco).length;
+        const certs = A.filter((a) => {
+          if (!a.certEm) return false;
+          const d = new Date(a.certEm + "T00:00:00");
+          return (
+            d.getMonth() === HOJE.getMonth() &&
+            d.getFullYear() === HOJE.getFullYear()
+          );
+        }).length;
+        $("kpiAtivos").textContent = ativos30;
+        $("kpiAtivosExtra").textContent = "de " + A.length + " matrículas";
+        $("kpiConclusao").textContent = taxa + "%";
+        $("kpiConclusaoExtra").textContent = concluidos + " alunos concluíram";
+        $("kpiRisco").textContent = risco;
+        $("kpiCerts").textContent = certs;
+        $("kpiCertsExtra").textContent =
+          "emitidos em " + MESES[HOJE.getMonth()];
+      }
+      function renderGrafico() {
+        const svg = $("grafico");
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        const NS = "http://www.w3.org/2000/svg";
+        const c = cursoPorId($("selCursoGrafico").value) || CURSOS[0];
+        const doCurso = estado.alunos.filter((a) => a.curso === c.id);
+        const n = c.modulos.length;
+        const W = 640,
+          H = 250,
+          pT = 18,
+          pB = 40,
+          pL = 40,
+          pR = 12;
+        const areaH = H - pT - pB;
+        const el = (tag, attrs, txt) => {
+          const e = document.createElementNS(NS, tag);
+          for (const k in attrs) e.setAttribute(k, attrs[k]);
+          if (txt != null) e.textContent = txt;
+          return e;
+        };
+        [0, 25, 50, 75, 100].forEach((v) => {
+          const y = pT + ((100 - v) / 100) * areaH;
+          svg.appendChild(
+            el("line", {
+              x1: pL,
+              y1: y,
+              x2: W - pR,
+              y2: y,
+              stroke: "#EDE7FB",
+              "stroke-width": v === 0 ? 2 : 1,
+            }),
+          );
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: pL - 8,
+                y: y + 4,
+                "text-anchor": "end",
+                "font-size": 11,
+                fill: "#5C5670",
+                "font-family": "Lexend,sans-serif",
+              },
+              v + "",
+            ),
+          );
+        });
+        const cw = (W - pL - pR) / n;
+        c.modulos.forEach((m, i) => {
+          const limiar = Math.round(((i + 1) / n) * 100);
+          const qtd = doCurso.filter((a) => a.progresso >= limiar).length;
+          const v = doCurso.length
+            ? Math.round((qtd / doCurso.length) * 100)
+            : 0;
+          const bw = Math.min(56, cw * 0.55);
+          const x = pL + cw * i + (cw - bw) / 2;
+          const bh = Math.max(2, (v / 100) * areaH);
+          const y = pT + areaH - bh;
+          const barra = el("rect", {
+            x,
+            y,
+            width: bw,
+            height: bh,
+            rx: 6,
+            fill: i === n - 1 ? "#A78BFA" : "#7C3AED",
+          });
+          barra.appendChild(
+            el(
+              "title",
+              {},
+              "Módulo " +
+                (i + 1) +
+                " — " +
+                m.nome +
+                ": " +
+                v +
+                "% dos alunos concluíram",
+            ),
+          );
+          svg.appendChild(barra);
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: x + bw / 2,
+                y: y - 7,
+                "text-anchor": "middle",
+                "font-size": 12,
+                "font-weight": 600,
+                fill: "#17131F",
+                "font-family": "Lexend,sans-serif",
+              },
+              v + "%",
+            ),
+          );
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: x + bw / 2,
+                y: H - pB + 18,
+                "text-anchor": "middle",
+                "font-size": 11.5,
+                fill: "#5C5670",
+                "font-family": "Lexend,sans-serif",
+              },
+              "M" + (i + 1),
+            ),
+          );
+        });
+      }
+      function renderProdutor() {
+        renderKPIs();
+        renderTabela();
+        renderGrafico();
+      }
+      function renderTudo() {
+        renderCatalogo();
+        if (cursoAberto && !$("telaCurso").hidden) renderCurso();
+        renderProdutor();
+      }
+
+      /* ---------- modais genéricos ---------- */
+      function abrirVeu(id, opener) {
+        focoAnterior = opener || document.activeElement;
+        $(id).hidden = false;
+        const primeiro = $(id).querySelector("input, select, button");
+        if (primeiro) primeiro.focus();
+      }
+      function fecharVeu(id) {
+        $(id).hidden = true;
+        if (focoAnterior && document.contains(focoAnterior))
+          focoAnterior.focus();
+        focoAnterior = null;
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        ["veuRegistro", "veuQuiz", "veuCert"].forEach((v) => {
+          if (!$(v).hidden) fecharVeu(v);
+        });
+      });
+      ["veuRegistro", "veuQuiz", "veuCert"].forEach((v) => {
+        $(v).addEventListener("click", (e) => {
+          if (e.target === $(v)) fecharVeu(v);
+        });
+      });
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-fecha]");
+        if (b) fecharVeu(b.dataset.fecha);
+      });
+
+      /* ---------- CRUD de matrículas ---------- */
+      function marcarErro(campoId, tem) {
+        $(campoId).classList.toggle("invalido", !!tem);
+      }
+      function abrirRegistro(id, opener) {
+        editandoId = id || null;
+        $("tituloRegistro").textContent = id
+          ? "Editar matrícula"
+          : "Nova matrícula";
+        ["campoNome", "campoEmail", "campoProgresso"].forEach((c) =>
+          marcarErro(c, false),
+        );
+        const f = $("formRegistro");
+        f.reset();
+        if (id) {
+          const a = estado.alunos.find((x) => x.id === id);
+          if (!a) return;
+          $("fNome").value = a.nome;
+          $("fEmail").value = a.email;
+          $("fCurso").value = a.curso;
+          $("fOrigem").value = a.origem;
+          $("fStatus").value = a.status;
+          $("fProgresso").value = a.progresso;
+          $("fMatricula").value = a.matriculadoEm;
+          $("fAcesso").value = a.ultimoAcesso;
+        } else {
+          $("fMatricula").value = isoLocal(HOJE);
+          $("fAcesso").value = isoLocal(HOJE);
+        }
+        abrirVeu("veuRegistro", opener);
+        $("fNome").focus();
+      }
+      $("formRegistro").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nome = $("fNome").value.trim();
+        const email = $("fEmail").value.trim();
+        const prog = Number($("fProgresso").value);
+        let ok = true;
+        marcarErro("campoNome", !nome);
+        if (!nome) ok = false;
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        marcarErro("campoEmail", !emailOk);
+        if (!emailOk) ok = false;
+        const progOk = Number.isFinite(prog) && prog >= 0 && prog <= 100;
+        marcarErro("campoProgresso", !progOk);
+        if (!progOk) ok = false;
+        if (!ok) return;
+        const dados = {
+          nome,
+          email,
+          curso: $("fCurso").value,
+          origem: $("fOrigem").value,
+          status: $("fStatus").value,
+          matriculadoEm: $("fMatricula").value || isoLocal(HOJE),
+          ultimoAcesso: $("fAcesso").value || isoLocal(HOJE),
+          progresso: Math.round(prog),
+        };
+        if (editandoId) {
+          const a = estado.alunos.find((x) => x.id === editandoId);
+          if (a) Object.assign(a, dados);
+          toast("Matrícula de " + nome + " atualizada.");
+        } else {
+          estado.alunos.unshift(
+            Object.assign({ id: "a" + Date.now(), certEm: null }, dados),
+          );
+          toast("Matrícula de " + nome + " criada com sucesso.");
+        }
+        salvarDados(estado);
+        renderProdutor();
+        fecharVeu("veuRegistro");
+      });
+      $("listaAlunos").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-acao]");
+        if (!btn) return;
+        const tr = btn.closest("tr[data-item]");
+        if (!tr) return;
+        const id = tr.dataset.id;
+        if (btn.dataset.acao === "editar") abrirRegistro(id, btn);
+        else if (btn.dataset.acao === "excluir") {
+          const a = estado.alunos.find((x) => x.id === id);
+          estado.alunos = estado.alunos.filter((x) => x.id !== id);
+          salvarDados(estado);
+          renderProdutor();
+          toast("Matrícula de " + (a ? a.nome : "aluno") + " excluída.");
+        }
+      });
+
+      /* ---------- toast ---------- */
+      let toastTimer = null;
+      function toast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("on"), 2600);
+      }
+
+      /* ---------- visões ---------- */
+      function setVisao(v) {
+        visaoAtual = v;
+        $("vAluno").hidden = v !== "aluno";
+        $("vProdutor").hidden = v !== "produtor";
+        $("tabAluno").setAttribute("aria-selected", v === "aluno");
+        $("tabProdutor").setAttribute("aria-selected", v === "produtor");
+      }
+
+      /* ---------- ligações de eventos ---------- */
+      $("formLogin").addEventListener("submit", (e) => {
+        e.preventDefault();
+        $("telaLogin").hidden = true;
+        $("app").hidden = false;
+        setVisao(E2E ? "produtor" : "aluno");
+      });
+      document
+        .querySelectorAll(".visoes button")
+        .forEach((b) =>
+          b.addEventListener("click", () => setVisao(b.dataset.visao)),
+        );
+      $("marcaHome").addEventListener("click", (e) => {
+        e.preventDefault();
+        setVisao("aluno");
+        $("telaCurso").hidden = true;
+        $("telaCatalogo").hidden = false;
+        renderCatalogo();
+      });
+      $("catalogo").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-abrir]");
+        if (b) abrirCurso(b.dataset.abrir);
+      });
+      $("telaCurso").addEventListener("click", (e) => {
+        const aula = e.target.closest("button[data-aula]");
+        if (aula) {
+          const k = aula.dataset.aula;
+          const antes = contagemDemo(cursoPorId(cursoAberto)).pct;
+          if (estado.demo.aulas[k]) delete estado.demo.aulas[k];
+          else estado.demo.aulas[k] = true;
+          salvarDados(estado);
+          renderCurso();
+          const depois = contagemDemo(cursoPorId(cursoAberto)).pct;
+          if (depois === 100 && antes < 100)
+            toast("Curso concluído! A prova de conclusão foi liberada.");
+          return;
+        }
+        if (e.target.closest("#btnVoltar")) {
+          $("telaCurso").hidden = true;
+          $("telaCatalogo").hidden = false;
+          renderCatalogo();
+          return;
+        }
+        const q = e.target.closest("#btnQuiz");
+        if (q) {
+          if (q.getAttribute("aria-disabled") === "true")
+            toast("Conclua as aulas liberadas para desbloquear a prova.");
+          else abrirQuiz(q);
+          return;
+        }
+        if (e.target.closest("#btnVerCert"))
+          abrirCert(e.target.closest("#btnVerCert"));
+      });
+      $("telaCurso").addEventListener(
+        "toggle",
+        (e) => {
+          const d = e.target;
+          if (!(d instanceof HTMLDetailsElement) || !cursoAberto) return;
+          const k = cursoAberto + ":" + d.dataset.mi;
+          if (d.open) modAbertos.add(k);
+          else modAbertos.delete(k);
+        },
+        true,
+      );
+      $("btnNovo").addEventListener("click", (e) =>
+        abrirRegistro(null, e.currentTarget),
+      );
+      $("btnRestaurar").addEventListener("click", () => {
+        modAbertos.clear();
+        restaurarDemo();
+      });
+      $("fecharRegistro").addEventListener("click", () =>
+        fecharVeu("veuRegistro"),
+      );
+      $("cancelarRegistro").addEventListener("click", () =>
+        fecharVeu("veuRegistro"),
+      );
+      $("inpBusca").addEventListener("input", renderTabela);
+      $("chipsFiltro").addEventListener("click", (e) => {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        filtroAtual = chip.dataset.filtro;
+        document
+          .querySelectorAll("#chipsFiltro .chip")
+          .forEach((c) => c.setAttribute("aria-pressed", c === chip));
+        renderTabela();
+      });
+      $("selCursoGrafico").addEventListener("change", renderGrafico);
+
+      /* ---------- init ---------- */
+      CURSOS.forEach((c) => {
+        const o1 = document.createElement("option");
+        o1.value = c.id;
+        o1.textContent = c.nome;
+        $("fCurso").appendChild(o1);
+        $("selCursoGrafico").appendChild(o1.cloneNode(true));
+      });
+      renderTudo();
+    </script>
+  </body>
+</html>

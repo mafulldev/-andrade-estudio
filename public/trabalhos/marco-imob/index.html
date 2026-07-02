@@ -1,0 +1,2977 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>
+      MARCO — Do lançamento à escritura, sem planilha · Conceito funcional
+      ANDRADE
+    </title>
+    <meta
+      name="description"
+      content="MARCO: gestão de vendas de incorporadora com espelho de vendas ao vivo, reservas com validade, propostas e ranking de corretores. Demonstração funcional — dados fictícios, tudo roda no navegador."
+    />
+    <meta
+      property="og:title"
+      content="MARCO — Do lançamento à escritura, sem planilha"
+    />
+    <meta
+      property="og:description"
+      content="Espelho de vendas torre × andar × final, reservas com contagem regressiva, propostas e comissões. Conceito funcional do ANDRADE Estúdio digital."
+    />
+    <meta
+      property="og:image"
+      content="https://www.andradestudio.dev.br/opengraph-image"
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233F4A3C'/%3E%3Crect x='7' y='7' width='8' height='8' rx='1.5' fill='%234D7C0F'/%3E%3Crect x='17' y='7' width='8' height='8' rx='1.5' fill='%23D97706'/%3E%3Crect x='7' y='17' width='8' height='8' rx='1.5' fill='%23B91C1C'/%3E%3Crect x='17' y='17' width='8' height='8' rx='1.5' fill='%23F5F1EA'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Karla:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --greige: #f5f1ea;
+        --greige-2: #ede7dc;
+        --papel: #fbf8f2;
+        --linha: #e2dacb;
+        --linha-2: #d5ccb9;
+        --ink: #2a2724;
+        --ink-2: #5c564d;
+        --ink-3: #8a8274;
+        --oliva: #3f4a3c;
+        --oliva-2: #333d31;
+        --oliva-claro: #eaede6;
+        --oliva-borda: #55614f;
+        --disp: #4d7c0f;
+        --res: #d97706;
+        --prop: #ea580c;
+        --vend: #b91c1c;
+        --bloq: #78716c;
+        --perm: #7e22ce;
+        --erro: #b91c1c;
+        --raio: 10px;
+        --sombra:
+          0 1px 2px rgba(42, 39, 36, 0.05),
+          0 10px 30px -12px rgba(42, 39, 36, 0.18);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        overflow-x: clip;
+      }
+      html,
+      body {
+        background: var(--greige);
+      }
+      body {
+        font-family: "Karla", system-ui, sans-serif;
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.5;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sem-motion *,
+      .sem-motion *::before,
+      .sem-motion *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      input,
+      select {
+        font: inherit;
+        color: var(--ink);
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--oliva);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      .topbar :focus-visible,
+      .painel :focus-visible,
+      .login :focus-visible {
+        outline-color: #f5f1ea;
+      }
+      strong,
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+      .display {
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      /* ---------- LOGIN ---------- */
+      .login {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: var(--oliva);
+        color: var(--greige);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background-image: radial-gradient(
+          ellipse 90% 60% at 50% -10%,
+          rgba(245, 241, 234, 0.1),
+          transparent 60%
+        );
+      }
+      .login-card {
+        width: 100%;
+        max-width: 400px;
+        animation: subir 0.5s ease both;
+      }
+      .login-marca {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 34px;
+      }
+      .login-marca svg {
+        flex: none;
+      }
+      .login-marca h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 44px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        line-height: 1;
+      }
+      .login-marca p {
+        font-size: 12.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #bfc7b8;
+        margin-top: 4px;
+      }
+      .login-card .campo {
+        margin-bottom: 14px;
+      }
+      .login-card label {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #bfc7b8;
+        margin-bottom: 6px;
+      }
+      .login-card input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--oliva-borda);
+        background: rgba(245, 241, 234, 0.07);
+        color: var(--greige);
+        font-size: 15px;
+      }
+      .btn-entrar {
+        width: 100%;
+        margin-top: 10px;
+        padding: 14px;
+        border-radius: 8px;
+        background: var(--greige);
+        color: var(--oliva);
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.02em;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .btn-entrar:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+      }
+      .login-nota {
+        margin-top: 22px;
+        font-size: 12.5px;
+        color: #9aa491;
+        text-align: center;
+      }
+      @keyframes subir {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ---------- TOPBAR ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--oliva);
+        color: var(--greige);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 20px;
+        height: 58px;
+      }
+      .marca {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex: none;
+      }
+      .marca b {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        font-size: 23px;
+        letter-spacing: 0.14em;
+      }
+      .marca span {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #aeb8a6;
+      }
+      .emp {
+        font-size: 12.5px;
+        color: #cdd3c6;
+        border-left: 1px solid var(--oliva-borda);
+        padding-left: 16px;
+        white-space: nowrap;
+      }
+      .emp b {
+        color: var(--greige);
+        font-weight: 600;
+      }
+      .abas {
+        display: flex;
+        gap: 4px;
+        margin-left: 8px;
+      }
+      .aba {
+        padding: 7px 13px;
+        border-radius: 7px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #bfc7b8;
+        white-space: nowrap;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .aba:hover {
+        color: var(--greige);
+        background: rgba(245, 241, 234, 0.08);
+      }
+      .aba[aria-selected="true"] {
+        background: var(--greige);
+        color: var(--oliva);
+      }
+      .topbar .direita {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .busca-wrap {
+        position: relative;
+      }
+      .busca-wrap svg {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      #busca {
+        width: 220px;
+        max-width: 100%;
+        padding: 8px 10px 8px 32px;
+        border-radius: 8px;
+        border: 1px solid var(--oliva-borda);
+        background: rgba(245, 241, 234, 0.08);
+        color: var(--greige);
+        font-size: 13.5px;
+      }
+      #busca::placeholder {
+        color: #9aa491;
+      }
+      .btn-fant {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--oliva-borda);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #cdd3c6;
+        white-space: nowrap;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .btn-fant:hover {
+        background: rgba(245, 241, 234, 0.08);
+        color: var(--greige);
+      }
+
+      /* ---------- KPIs ---------- */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        padding: 18px 20px 4px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .kpi {
+        background: var(--papel);
+        border: 1px solid var(--linha);
+        border-radius: var(--raio);
+        padding: 14px 16px 12px;
+        box-shadow: var(--sombra);
+        animation: subir 0.4s ease both;
+      }
+      .kpi:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .kpi:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .kpi:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .kpi:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+      .kpi .rotulo {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+      .kpi .valor {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        font-size: 30px;
+        line-height: 1.15;
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi .sub {
+        font-size: 12px;
+        color: var(--ink-2);
+        margin-top: 1px;
+      }
+      .kpi-vgv .valor {
+        color: var(--oliva);
+      }
+      .kpi-vgv .barra {
+        height: 5px;
+        border-radius: 3px;
+        background: var(--greige-2);
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .kpi-vgv .barra i {
+        display: block;
+        height: 100%;
+        background: var(--oliva);
+        border-radius: 3px;
+        transition: width 0.4s ease;
+      }
+      .mix {
+        display: flex;
+        gap: 10px;
+        margin-top: 7px;
+      }
+      .mix span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        color: var(--ink-2);
+        font-variant-numeric: tabular-nums;
+      }
+      .mix i {
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        flex: none;
+      }
+
+      /* ---------- LAYOUT PRINCIPAL ---------- */
+      main {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 14px 20px 92px;
+      }
+      .vista {
+        animation: subir 0.35s ease both;
+      }
+      .sec-cab {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 10px 0 14px;
+      }
+      .sec-cab h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .sec-cab .conta {
+        font-size: 12.5px;
+        color: var(--ink-3);
+      }
+      .btn-primario {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--oliva);
+        color: var(--greige);
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 13.5px;
+        box-shadow: var(--sombra);
+        transition:
+          background 0.15s,
+          transform 0.15s;
+      }
+      .btn-primario:hover {
+        background: var(--oliva-2);
+        transform: translateY(-1px);
+      }
+      .legenda {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin: 0 0 16px;
+      }
+      .legenda span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--ink-2);
+      }
+      .legenda i {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        flex: none;
+      }
+
+      /* ---------- ESPELHO ---------- */
+      .espelho-scroll {
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+      .espelho {
+        display: flex;
+        gap: 26px;
+        min-width: max-content;
+      }
+      .torre {
+        background: var(--papel);
+        border: 1px solid var(--linha);
+        border-radius: var(--raio);
+        padding: 16px 18px 14px;
+        box-shadow: var(--sombra);
+      }
+      .torre-cab {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .torre-cab h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 21px;
+        font-weight: 600;
+      }
+      .torre-cab small {
+        font-size: 11.5px;
+        color: var(--ink-3);
+      }
+      .grade {
+        display: grid;
+        grid-template-columns: 34px repeat(4, 52px);
+        gap: 5px;
+        align-items: center;
+      }
+      .grade .cab-final {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--ink-3);
+        text-align: center;
+        padding-bottom: 2px;
+      }
+      .grade .rot-andar {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink-3);
+        text-align: right;
+        padding-right: 8px;
+        font-variant-numeric: tabular-nums;
+      }
+      .cel {
+        position: relative;
+        height: 40px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease,
+          opacity 0.2s ease;
+      }
+      .cel:hover {
+        transform: scale(1.09);
+        box-shadow: 0 4px 14px -3px rgba(42, 39, 36, 0.4);
+        z-index: 2;
+      }
+      .cel.sel {
+        box-shadow:
+          0 0 0 2.5px var(--ink),
+          0 4px 14px -3px rgba(42, 39, 36, 0.4);
+        z-index: 2;
+      }
+      .cel .cd {
+        position: absolute;
+        bottom: 1px;
+        left: 0;
+        right: 0;
+        font-size: 7.5px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        opacity: 0.95;
+      }
+      .cel .fila-n {
+        position: absolute;
+        top: 2px;
+        right: 3px;
+        font-size: 8px;
+        line-height: 1;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 4px;
+        padding: 1.5px 3px;
+      }
+      .st-disponivel {
+        background: var(--disp);
+        color: #fff;
+      }
+      .st-reservada {
+        background: var(--res);
+        color: #1c1917;
+      }
+      .st-proposta {
+        background: var(--prop);
+        color: #1c1917;
+      }
+      .st-vendida {
+        background: var(--vend);
+        color: #fff;
+      }
+      .st-bloqueada {
+        background: var(--bloq);
+        color: #fff;
+      }
+      .st-permuta {
+        background: var(--perm);
+        color: #fff;
+      }
+      .cel.fora {
+        opacity: 0.18;
+      }
+      .dot-disponivel {
+        background: var(--disp);
+      }
+      .dot-reservada {
+        background: var(--res);
+      }
+      .dot-proposta {
+        background: var(--prop);
+      }
+      .dot-vendida {
+        background: var(--vend);
+      }
+      .dot-bloqueada {
+        background: var(--bloq);
+      }
+      .dot-permuta {
+        background: var(--perm);
+      }
+
+      /* ---------- LISTA DE RESERVAS ---------- */
+      .reservas-sec {
+        margin-top: 26px;
+      }
+      .atividade {
+        font-size: 12px;
+        color: var(--ink-3);
+        margin: -6px 0 12px;
+      }
+      .lista-reservas {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 12px;
+      }
+      .reserva-card {
+        background: var(--papel);
+        border: 1px solid var(--linha);
+        border-radius: var(--raio);
+        padding: 14px 16px;
+        box-shadow: var(--sombra);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .reserva-topo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .uni-tag {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 700;
+        font-size: 19px;
+        letter-spacing: 0.04em;
+      }
+      .pill {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 99px;
+      }
+      .pill-res {
+        background: #fcebd4;
+        color: #92400e;
+      }
+      .pill-fila {
+        background: var(--greige-2);
+        color: var(--ink-2);
+      }
+      .pill-prop {
+        background: #fde3d3;
+        color: #9a3412;
+      }
+      .pill-analise {
+        background: #fde3d3;
+        color: #9a3412;
+      }
+      .pill-aprovada {
+        background: #e4eed2;
+        color: #3f6212;
+      }
+      .pill-recusada {
+        background: #f7d9d9;
+        color: #991b1b;
+      }
+      .reserva-corretor {
+        font-size: 13.5px;
+        color: var(--ink-2);
+      }
+      .reserva-corretor b {
+        color: var(--ink);
+      }
+      .countdown {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      .countdown b {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #92400e;
+      }
+      .countdown.urgente b {
+        color: var(--vend);
+      }
+      .countdown small {
+        font-size: 11.5px;
+        color: var(--ink-3);
+      }
+      .reserva-acoes {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 2px;
+        border-top: 1px dashed var(--linha);
+        padding-top: 10px;
+      }
+      .btn-mini {
+        padding: 6px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--linha-2);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-2);
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s;
+      }
+      .btn-mini:hover {
+        background: var(--greige-2);
+        color: var(--ink);
+      }
+      .btn-mini.perigo:hover {
+        background: #f7d9d9;
+        border-color: #e4b4b4;
+        color: #991b1b;
+      }
+      .btn-mini.avancar {
+        border-color: var(--oliva);
+        color: var(--oliva);
+      }
+      .btn-mini.avancar:hover {
+        background: var(--oliva);
+        color: var(--greige);
+      }
+
+      /* ---------- ESTADO VAZIO ---------- */
+      .vazio {
+        grid-column: 1/-1;
+        background: var(--papel);
+        border: 1px dashed var(--linha-2);
+        border-radius: var(--raio);
+        padding: 38px 20px;
+        text-align: center;
+        color: var(--ink-3);
+      }
+      .vazio svg {
+        margin-bottom: 10px;
+        opacity: 0.85;
+      }
+      .vazio p {
+        font-size: 13.5px;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+      .vazio b {
+        color: var(--ink-2);
+      }
+
+      /* ---------- TABELAS ---------- */
+      .tabela-wrap {
+        background: var(--papel);
+        border: 1px solid var(--linha);
+        border-radius: var(--raio);
+        box-shadow: var(--sombra);
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 760px;
+        font-size: 13.5px;
+      }
+      thead th {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--linha);
+        background: var(--greige);
+        position: sticky;
+        top: 0;
+      }
+      tbody td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--linha);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr {
+        transition: background 0.12s;
+      }
+      tbody tr:hover {
+        background: var(--greige);
+      }
+      td.dir,
+      th.dir {
+        text-align: right;
+      }
+      .st-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .st-chip i {
+        width: 8px;
+        height: 8px;
+        border-radius: 99px;
+      }
+      .preco-forte {
+        font-weight: 700;
+      }
+      .rank-pos {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--ink-3);
+      }
+      tr.top1 .rank-pos {
+        color: var(--oliva);
+      }
+      .split {
+        font-size: 11.5px;
+        color: var(--ink-3);
+      }
+
+      /* ---------- PAINEL DA UNIDADE ---------- */
+      .painel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 392px;
+        max-width: 100vw;
+        z-index: 40;
+        background: var(--oliva);
+        color: var(--greige);
+        box-shadow: -18px 0 50px -18px rgba(42, 39, 36, 0.5);
+        display: flex;
+        flex-direction: column;
+        animation: entrarPainel 0.25s ease both;
+      }
+      @keyframes entrarPainel {
+        from {
+          transform: translateX(24px);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .painel-cab {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 22px 0;
+      }
+      .painel-cab .uni {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        line-height: 1;
+      }
+      .painel-cab .fechar {
+        margin-left: auto;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--oliva-borda);
+        color: #cdd3c6;
+        font-size: 16px;
+        flex: none;
+      }
+      .painel-cab .fechar:hover {
+        background: rgba(245, 241, 234, 0.08);
+      }
+      .painel-corpo {
+        padding: 14px 22px 22px;
+        overflow-y: auto;
+        flex: 1;
+      }
+      .painel .st-linha {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .painel .st-linha i {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+      }
+      .painel .st-linha b {
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .ficha {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 16px;
+        padding: 14px 0;
+        border-top: 1px solid var(--oliva-borda);
+        border-bottom: 1px solid var(--oliva-borda);
+      }
+      .ficha dt {
+        font-size: 10.5px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #9aa491;
+      }
+      .ficha dd {
+        font-size: 14.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .painel .preco-bloco {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--oliva-borda);
+      }
+      .painel .preco-bloco .rotulo {
+        font-size: 10.5px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #9aa491;
+      }
+      .painel .preco-bloco .display {
+        font-size: 31px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .painel .preco-bloco small {
+        font-size: 12.5px;
+        color: #bfc7b8;
+      }
+      .painel-reserva {
+        margin-top: 14px;
+        background: rgba(245, 241, 234, 0.07);
+        border: 1px solid var(--oliva-borda);
+        border-radius: var(--raio);
+        padding: 13px 15px;
+        font-size: 13px;
+      }
+      .painel-reserva .countdown b {
+        color: #f3c078;
+      }
+      .painel-reserva .countdown.urgente b {
+        color: #f2a5a5;
+      }
+      .painel-reserva ul {
+        list-style: none;
+        margin-top: 8px;
+      }
+      .painel-reserva li {
+        padding: 5px 0;
+        border-top: 1px dashed var(--oliva-borda);
+        color: #cdd3c6;
+      }
+      .painel-acoes {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .btn-painel {
+        padding: 11px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 13.5px;
+        text-align: center;
+        transition:
+          transform 0.15s,
+          background 0.15s;
+      }
+      .btn-painel.cheio {
+        background: var(--greige);
+        color: var(--oliva);
+      }
+      .btn-painel.cheio:hover {
+        transform: translateY(-1px);
+      }
+      .btn-painel.vazado {
+        border: 1px solid var(--oliva-borda);
+        color: #cdd3c6;
+      }
+      .btn-painel.vazado:hover {
+        background: rgba(245, 241, 234, 0.08);
+        color: var(--greige);
+      }
+      .painel .voltar-mob {
+        display: none;
+      }
+
+      /* ---------- MODAL ---------- */
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(42, 39, 36, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: aparecer 0.2s ease both;
+      }
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal {
+        background: var(--papel);
+        border-radius: 14px;
+        width: 100%;
+        max-width: 460px;
+        max-height: 92vh;
+        overflow-y: auto;
+        padding: 24px 26px;
+        box-shadow: 0 30px 80px -20px rgba(42, 39, 36, 0.55);
+        animation: subir 0.25s ease both;
+      }
+      .modal h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 26px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .modal .sub {
+        font-size: 13px;
+        color: var(--ink-2);
+        margin-bottom: 16px;
+      }
+      .campo {
+        margin-bottom: 12px;
+      }
+      .campo label {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+        margin-bottom: 5px;
+      }
+      .campo input,
+      .campo select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--linha-2);
+        background: #fff;
+        font-size: 14px;
+      }
+      .campo input:focus-visible,
+      .campo select:focus-visible {
+        outline: 2px solid var(--oliva);
+        outline-offset: 1px;
+      }
+      .duas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .tres {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+      }
+      .form-erro {
+        background: #f7d9d9;
+        border: 1px solid #e4b4b4;
+        color: #991b1b;
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .modal-acoes {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 18px;
+      }
+      .btn-cancelar {
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 13.5px;
+        color: var(--ink-2);
+      }
+      .btn-cancelar:hover {
+        background: var(--greige-2);
+      }
+      .btn-salvar {
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: var(--oliva);
+        color: var(--greige);
+        font-weight: 700;
+        font-size: 13.5px;
+      }
+      .btn-salvar:hover {
+        background: var(--oliva-2);
+      }
+
+      /* ---------- BANNER ---------- */
+      .banner {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 35;
+        background: rgba(42, 39, 36, 0.92);
+        color: #d8d2c6;
+        font-size: 12px;
+        text-align: center;
+        padding: 8px 14px;
+        backdrop-filter: blur(4px);
+      }
+      .banner a {
+        color: #f5f1ea;
+        font-weight: 600;
+      }
+
+      /* ---------- RESPONSIVO ---------- */
+      @media (max-width: 1080px) {
+        .kpis {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .emp {
+          display: none;
+        }
+      }
+      @media (max-width: 860px) {
+        .topbar {
+          flex-wrap: wrap;
+          height: auto;
+          padding: 10px 14px;
+          gap: 10px;
+        }
+        .abas {
+          flex: 1;
+          min-width: 0;
+          overflow-x: auto;
+          order: 3;
+          width: 100%;
+          margin-left: 0;
+          padding-bottom: 2px;
+        }
+        .topbar .direita {
+          margin-left: auto;
+        }
+        #busca {
+          width: 150px;
+        }
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+          padding: 14px 14px 2px;
+        }
+        main {
+          padding: 12px 14px 96px;
+        }
+        .painel {
+          width: 100vw;
+          animation: none;
+        }
+        .painel .voltar-mob {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 13px;
+          font-weight: 600;
+          color: #cdd3c6;
+          padding: 6px 0;
+        }
+        .lista-reservas {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+          gap: 9px;
+        }
+        .kpi .valor {
+          font-size: 24px;
+        }
+        .grade {
+          grid-template-columns: 30px repeat(4, 46px);
+        }
+        .modal {
+          padding: 20px 18px;
+        }
+        .duas,
+        .tres {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOGIN -->
+    <div class="login" id="telaLogin">
+      <div class="login-card">
+        <div class="login-marca">
+          <svg width="52" height="52" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#333D31" />
+            <rect x="7" y="7" width="8" height="8" rx="1.5" fill="#4D7C0F" />
+            <rect x="17" y="7" width="8" height="8" rx="1.5" fill="#D97706" />
+            <rect x="7" y="17" width="8" height="8" rx="1.5" fill="#B91C1C" />
+            <rect x="17" y="17" width="8" height="8" rx="1.5" fill="#F5F1EA" />
+          </svg>
+          <div>
+            <h1>MARCO</h1>
+            <p>Gestão de vendas de incorporadora</p>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="loginEmail">E-mail corporativo</label>
+          <input
+            id="loginEmail"
+            type="email"
+            value="demo@marcoimob.com.br"
+            autocomplete="off"
+          />
+        </div>
+        <div class="campo">
+          <label for="loginSenha">Senha</label>
+          <input
+            id="loginSenha"
+            type="password"
+            value="demonstracao"
+            autocomplete="off"
+          />
+        </div>
+        <button
+          class="btn-entrar"
+          data-testid="login-entrar"
+          id="btnEntrar"
+          type="button"
+        >
+          Entrar na demonstração
+        </button>
+        <p class="login-nota">
+          Ambiente de demonstração · nenhum dado real é usado
+        </p>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div id="app" hidden>
+      <header class="topbar">
+        <div class="marca"><b>MARCO</b><span>Vendas</span></div>
+        <div class="emp">
+          Empreendimento&nbsp; <b>Reserva do Horizonte</b> · Sumaré/SP
+        </div>
+        <nav class="abas" role="tablist" aria-label="Seções">
+          <button
+            class="aba"
+            role="tab"
+            aria-selected="true"
+            data-vista="espelho"
+            id="abaEspelho"
+          >
+            Espelho de vendas
+          </button>
+          <button
+            class="aba"
+            role="tab"
+            aria-selected="false"
+            data-vista="precos"
+          >
+            Tabela de preços
+          </button>
+          <button
+            class="aba"
+            role="tab"
+            aria-selected="false"
+            data-vista="corretores"
+          >
+            Corretores
+          </button>
+        </nav>
+        <div class="direita">
+          <div class="busca-wrap">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F5F1EA"
+              stroke-width="2.4"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              id="busca"
+              data-testid="busca"
+              type="search"
+              placeholder="Corretor ou unidade…"
+              aria-label="Buscar corretor ou unidade"
+            />
+          </div>
+          <button
+            class="btn-fant"
+            data-testid="restaurar-demo"
+            id="btnRestaurar"
+            type="button"
+          >
+            Restaurar demo
+          </button>
+        </div>
+      </header>
+
+      <section class="kpis" aria-label="Indicadores">
+        <div class="kpi kpi-vgv">
+          <span class="rotulo">VGV vendido</span>
+          <div class="valor" id="kpiVendido">—</div>
+          <div class="sub" id="kpiVendidoSub">—</div>
+          <div class="barra">
+            <i id="kpiVendidoBarra" style="width: 0%"></i>
+          </div>
+        </div>
+        <div class="kpi kpi-vgv">
+          <span class="rotulo">VGV comprometido</span>
+          <div class="valor" data-testid="kpi-total" id="kpiTotal">—</div>
+          <div class="sub" id="kpiTotalSub">
+            vendido + reservado + em proposta
+          </div>
+        </div>
+        <div class="kpi">
+          <span class="rotulo">Mix do espelho</span>
+          <div class="valor" id="kpiDisp">—</div>
+          <div class="mix" id="kpiMix"></div>
+        </div>
+        <div class="kpi">
+          <span class="rotulo">Reservas ativas</span>
+          <div class="valor" id="kpiReservas">—</div>
+          <div class="sub" id="kpiReservasSub">—</div>
+        </div>
+        <div class="kpi">
+          <span class="rotulo">Comissões a pagar</span>
+          <div class="valor" id="kpiComissoes">—</div>
+          <div class="sub">5% · split 60/40 corretor/imobiliária</div>
+        </div>
+      </section>
+
+      <main>
+        <!-- VISTA ESPELHO -->
+        <section class="vista" id="vista-espelho">
+          <div class="sec-cab">
+            <h2>Espelho de vendas</h2>
+            <span class="conta" id="contaUnidades"
+              >96 unidades · 2 torres · 12 andares</span
+            >
+            <button
+              class="btn-primario"
+              data-testid="novo-registro"
+              id="btnNovaReserva"
+              type="button"
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Nova reserva
+            </button>
+          </div>
+          <div class="legenda" id="legenda"></div>
+          <div class="espelho-scroll">
+            <div class="espelho" id="espelho"></div>
+          </div>
+
+          <section class="reservas-sec" aria-label="Reservas ativas">
+            <div class="sec-cab">
+              <h2>Reservas &amp; propostas</h2>
+              <span class="conta" id="contaReservas"></span>
+            </div>
+            <p class="atividade" id="atividade"></p>
+            <div
+              class="lista-reservas"
+              id="listaReservas"
+              data-testid="lista-principal"
+            ></div>
+          </section>
+        </section>
+
+        <!-- VISTA TABELA DE PREÇOS -->
+        <section class="vista" id="vista-precos" hidden>
+          <div class="sec-cab">
+            <h2>Tabela de preços por condição</h2>
+            <span class="conta"
+              >À vista −8% · 30/70 na chave · 20/80 direto com a
+              incorporadora</span
+            >
+          </div>
+          <div class="tabela-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Unidade</th>
+                  <th scope="col">Tipologia</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="dir">Tabela</th>
+                  <th scope="col" class="dir">À vista −8%</th>
+                  <th scope="col" class="dir">30/70 · sinal</th>
+                  <th scope="col" class="dir">20/80 · mensal (80×)</th>
+                </tr>
+              </thead>
+              <tbody id="tbPrecos"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VISTA CORRETORES -->
+        <section class="vista" id="vista-corretores" hidden>
+          <div class="sec-cab">
+            <h2>Ranking de corretores</h2>
+            <span class="conta"
+              >Comissão 5% do valor fechado · split 60/40
+              corretor/imobiliária</span
+            >
+          </div>
+          <div class="tabela-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Corretor</th>
+                  <th scope="col">Imobiliária</th>
+                  <th scope="col" class="dir">Vendas</th>
+                  <th scope="col" class="dir">VGV fechado</th>
+                  <th scope="col" class="dir">Comissão (5%)</th>
+                  <th scope="col" class="dir">Corretor 60% / Imob. 40%</th>
+                </tr>
+              </thead>
+              <tbody id="tbCorretores"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- PAINEL DA UNIDADE -->
+      <aside class="painel" id="painel" hidden aria-label="Detalhe da unidade">
+        <div
+          class="painel-corpo-wrap"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
+          <div class="painel-cab">
+            <div>
+              <button class="voltar-mob" id="btnVoltarPainel" type="button">
+                ← Voltar ao espelho
+              </button>
+              <div class="uni" id="painelUni">—</div>
+            </div>
+            <button
+              class="fechar"
+              id="btnFecharPainel"
+              type="button"
+              aria-label="Fechar painel"
+            >
+              ✕
+            </button>
+          </div>
+          <div class="painel-corpo" id="painelCorpo"></div>
+        </div>
+      </aside>
+
+      <!-- MODAL -->
+      <div class="modal-bg" id="modalBg" hidden>
+        <div
+          class="modal"
+          data-testid="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modalTitulo"
+        >
+          <h3 id="modalTitulo">Nova reserva</h3>
+          <p class="sub" id="modalSub">
+            A reserva segura a unidade até o fim da validade.
+          </p>
+          <div class="form-erro" id="formErro" hidden></div>
+
+          <form id="formReserva" data-testid="form-registro" novalidate>
+            <div class="duas">
+              <div class="campo">
+                <label for="fTorre">Torre</label>
+                <select id="fTorre" name="torre">
+                  <option value="A">Torre A</option>
+                  <option value="B">Torre B</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="fUnidade">Unidade disponível</label>
+                <select id="fUnidade" name="unidade" required></select>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="fNome">Corretor responsável</label>
+              <input
+                id="fNome"
+                name="nome"
+                type="text"
+                list="listaCorretores"
+                placeholder="Ex.: Renata Sales"
+                required
+              />
+              <datalist id="listaCorretores"></datalist>
+            </div>
+            <div class="duas">
+              <div class="campo">
+                <label for="fCreci">CRECI</label>
+                <input
+                  id="fCreci"
+                  name="creci"
+                  type="text"
+                  placeholder="Ex.: 145.203-F"
+                  required
+                />
+              </div>
+              <div class="campo">
+                <label for="fImob">Imobiliária</label>
+                <input
+                  id="fImob"
+                  name="imobiliaria"
+                  type="text"
+                  placeholder="Ex.: Attria Imóveis"
+                  required
+                />
+              </div>
+            </div>
+            <div class="campo">
+              <label for="fValidade">Validade da reserva</label>
+              <select id="fValidade" name="validade">
+                <option value="24">24 horas</option>
+                <option value="48" selected>48 horas</option>
+                <option value="72">72 horas</option>
+              </select>
+            </div>
+            <div class="modal-acoes">
+              <button class="btn-cancelar" type="button" id="btnCancelarModal">
+                Cancelar
+              </button>
+              <button
+                class="btn-salvar"
+                data-testid="salvar-registro"
+                id="btnSalvar"
+                type="submit"
+              >
+                Salvar reserva
+              </button>
+            </div>
+          </form>
+
+          <form id="formProposta" hidden novalidate>
+            <div class="campo">
+              <label for="pValor">Valor ofertado (R$)</label>
+              <input
+                id="pValor"
+                name="valor"
+                type="number"
+                min="1"
+                step="1000"
+                placeholder="Ex.: 512000"
+                required
+              />
+            </div>
+            <div class="tres">
+              <div class="campo">
+                <label for="pSinal">Sinal (R$)</label>
+                <input
+                  id="pSinal"
+                  name="sinal"
+                  type="number"
+                  min="0"
+                  step="1000"
+                  placeholder="51.000"
+                  required
+                />
+              </div>
+              <div class="campo">
+                <label for="pMensais">Nº de mensais</label>
+                <input
+                  id="pMensais"
+                  name="mensais"
+                  type="number"
+                  min="0"
+                  max="120"
+                  placeholder="36"
+                  required
+                />
+              </div>
+              <div class="campo">
+                <label for="pBaloes">Balões anuais</label>
+                <input
+                  id="pBaloes"
+                  name="baloes"
+                  type="number"
+                  min="0"
+                  max="10"
+                  placeholder="3"
+                  required
+                />
+              </div>
+            </div>
+            <div class="campo">
+              <label for="pBanco">Financiamento do saldo</label>
+              <select id="pBanco" name="banco">
+                <option value="Caixa">Caixa Econômica Federal</option>
+                <option value="Itaú">Itaú</option>
+              </select>
+            </div>
+            <div class="modal-acoes">
+              <button
+                class="btn-cancelar"
+                type="button"
+                id="btnCancelarProposta"
+              >
+                Cancelar
+              </button>
+              <button class="btn-salvar" type="submit" id="btnSalvarProposta">
+                Enviar proposta
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <footer class="banner" role="note">
+        Demonstração funcional · dados fictícios · tudo roda no seu navegador ·
+        <a href="/conceitos">ANDRADE, Estúdio digital</a>
+      </footer>
+    </div>
+    <script>
+      "use strict";
+      /* ===== Determinismo p/ verificação ===== */
+      const E2E =
+        new URLSearchParams(location.search).has("e2e") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (E2E) document.documentElement.classList.add("sem-motion");
+
+      /* ===== Segurança de interpolação ===== */
+      function esc(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      /* ===== PRNG determinístico ===== */
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* ===== Formatação ===== */
+      const fmtBRL = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        maximumFractionDigits: 0,
+      });
+      const fmtMi = (v) =>
+        "R$ " + (v / 1e6).toFixed(1).replace(".", ",") + " mi";
+      const fmtPct = (a, b) =>
+        (b ? ((100 * a) / b).toFixed(1).replace(".", ",") : "0") + "%";
+      const HORA = 36e5;
+      function fmtCd(ms) {
+        if (ms <= 0) return "0h00min";
+        const h = Math.floor(ms / HORA);
+        const m = Math.floor((ms % HORA) / 6e4);
+        return h + "h" + String(m).padStart(2, "0") + "min";
+      }
+
+      /* ===== Domínio ===== */
+      const TORRES = ["A", "B"];
+      const FINAIS = ["01", "02", "03", "04"];
+      const ROTULO_ST = {
+        disponivel: "Disponível",
+        reservada: "Reservada",
+        proposta: "Em proposta",
+        vendida: "Vendida",
+        bloqueada: "Bloqueada",
+        permuta: "Permuta",
+      };
+      const SOL = {
+        "01": "Norte/Leste",
+        "02": "Leste",
+        "03": "Oeste",
+        "04": "Norte/Oeste",
+      };
+      const CORRETORES = [
+        { nome: "Renata Sales", creci: "145.203-F", imob: "Attria Imóveis" },
+        {
+          nome: "Mariana Lopes",
+          creci: "172.556-F",
+          imob: "Lopes & Horizonte",
+        },
+        { nome: "Fábio Cardoso", creci: "98.441-F", imob: "Attria Imóveis" },
+        {
+          nome: "Diego Nakamura",
+          creci: "133.020-F",
+          imob: "Nakamura Consultoria",
+        },
+        { nome: "Carla Menezes", creci: "156.789-F", imob: "Vetor Urbano" },
+        { nome: "Paulo Otávio Reis", creci: "88.310-F", imob: "Vetor Urbano" },
+      ];
+
+      function precoUnidade(torre, andar, tip) {
+        const base =
+          tip === 3
+            ? 455000 + (andar - 1) * 40000
+            : 389000 + (andar - 1) * 6000;
+        const mult = (torre === "B" ? 1.05 : 1) * (andar === 12 ? 1.25 : 1);
+        return Math.round((base * mult) / 1000) * 1000;
+      }
+
+      function criarSeed() {
+        const rng = mulberry32(20260702);
+        const agora = Date.now();
+        const unidades = [];
+        for (const torre of TORRES)
+          for (let andar = 1; andar <= 12; andar++)
+            for (const fin of FINAIS) {
+              const tip = fin === "01" || fin === "04" ? 3 : 2;
+              unidades.push({
+                id: torre + "-" + (andar * 100 + Number(fin)),
+                torre,
+                andar,
+                final: fin,
+                tip,
+                area: tip === 3 ? 89.6 : 64.8,
+                vagas: tip === 3 ? 2 : 1,
+                sol: SOL[fin],
+                preco: precoUnidade(torre, andar, tip),
+                status: "disponivel",
+                venda: null,
+              });
+            }
+        // sorteio determinístico de status
+        const idx = unidades.map((_, i) => i);
+        for (let i = idx.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [idx[i], idx[j]] = [idx[j], idx[i]];
+        }
+        const vendidas = idx.slice(0, 46);
+        const reservadas = idx.slice(46, 54);
+        const emProposta = idx.slice(54, 56);
+        idx.slice(56, 59).forEach((i) => (unidades[i].status = "bloqueada"));
+        idx.slice(59, 61).forEach((i) => (unidades[i].status = "permuta"));
+
+        // vendas com corretor, data e comissão
+        const pesos = [12, 10, 8, 7, 5, 4];
+        let cIdx = 0,
+          usados = 0;
+        for (const i of vendidas) {
+          if (usados >= pesos[cIdx]) {
+            cIdx++;
+            usados = 0;
+          }
+          const c = CORRETORES[cIdx];
+          usados++;
+          const u = unidades[i];
+          const dias = 2 + Math.floor(rng() * 118);
+          u.status = "vendida";
+          u.venda = {
+            nome: c.nome,
+            creci: c.creci,
+            imob: c.imob,
+            valor: Math.round((u.preco * (0.97 + rng() * 0.05)) / 1000) * 1000,
+            data: agora - dias * 24 * HORA,
+            paga: dias > 30,
+          };
+        }
+
+        // reservas ativas (2 expirando em poucas horas)
+        const reservas = [];
+        let seq = 1;
+        const janelas = [
+          [47.53, 72],
+          [2.6, 24],
+          [5.4, 24],
+          [21, 24],
+          [33.2, 48],
+          [58.1, 72],
+          [12.4, 24],
+          [66.7, 72],
+        ];
+        reservadas.forEach((i, k) => {
+          const u = unidades[i];
+          u.status = "reservada";
+          const c = CORRETORES[Math.floor(rng() * 6)];
+          const [resta, validade] = janelas[k];
+          const expiraEm = agora + resta * HORA;
+          reservas.push({
+            id: "R-" + String(seq++).padStart(3, "0"),
+            uid: u.id,
+            nome: c.nome,
+            creci: c.creci,
+            imobiliaria: c.imob,
+            validade,
+            criadaEm: expiraEm - validade * HORA,
+            expiraEm,
+            fila: 1,
+            status: "ativa",
+            prop: null,
+          });
+        });
+        // fila de espera na primeira e na quarta unidade reservada
+        [
+          [0, 1],
+          [3, 4],
+        ].forEach(([k, ci]) => {
+          const u = unidades[reservadas[k]];
+          const c = CORRETORES[ci];
+          reservas.push({
+            id: "R-" + String(seq++).padStart(3, "0"),
+            uid: u.id,
+            nome: c.nome,
+            creci: c.creci,
+            imobiliaria: c.imob,
+            validade: 48,
+            criadaEm: agora - 3 * HORA,
+            expiraEm: null,
+            fila: 2,
+            status: "ativa",
+            prop: null,
+          });
+        });
+        // propostas em análise
+        emProposta.forEach((i, k) => {
+          const u = unidades[i];
+          u.status = "proposta";
+          const c = CORRETORES[k === 0 ? 0 : 3];
+          reservas.push({
+            id: "R-" + String(seq++).padStart(3, "0"),
+            uid: u.id,
+            nome: c.nome,
+            creci: c.creci,
+            imobiliaria: c.imob,
+            validade: 48,
+            criadaEm: agora - 20 * HORA,
+            expiraEm: agora + 28 * HORA,
+            fila: 1,
+            status: "proposta",
+            prop: {
+              valor: Math.round((u.preco * 0.96) / 1000) * 1000,
+              sinal: Math.round((u.preco * 0.1) / 1000) * 1000,
+              mensais: 36,
+              baloes: 3,
+              banco: k === 0 ? "Caixa" : "Itaú",
+              status: "Em análise",
+            },
+          });
+        });
+
+        return {
+          unidades,
+          reservas,
+          seq,
+          atividades: [
+            "Proposta de " + CORRETORES[0].nome + " em análise no Itaú",
+            "Reserva R-002 expira em menos de 3 horas",
+            "Unidade B-1104 vendida por " + CORRETORES[1].nome,
+          ],
+        };
+      }
+
+      function dadosValidos(o) {
+        return (
+          !!o &&
+          Array.isArray(o.unidades) &&
+          o.unidades.length === 96 &&
+          Array.isArray(o.reservas) &&
+          Array.isArray(o.atividades)
+        );
+      }
+
+      /* ===== Armazenamento resiliente ===== */
+      const STORE_KEY = "andrade:marco-imob:v1";
+      let _mem = null; // fallback p/ modo privado
+      function carregarDados() {
+        try {
+          const bruto = localStorage.getItem(STORE_KEY);
+          if (bruto) {
+            const o = JSON.parse(bruto);
+            if (dadosValidos(o)) return o;
+          }
+        } catch {}
+        return _mem ?? criarSeed();
+      }
+      function salvarDados(d) {
+        _mem = d;
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(d));
+        } catch {}
+      }
+      function restaurarDemo() {
+        try {
+          localStorage.removeItem(STORE_KEY);
+        } catch {}
+        _mem = null;
+        estado = criarSeed();
+        salvarDados(estado);
+        renderTudo();
+      }
+
+      /* ===== Estado ===== */
+      let estado = carregarDados();
+      salvarDados(estado);
+      let vistaAtual = "espelho";
+      let painelUid = null;
+      let modalCtx = null; // {modo:"nova"|"editar"|"fila"|"proposta", reservaId, uidFixa}
+      let ultimoFoco = null;
+      const $ = (id) => document.getElementById(id);
+
+      function unidade(uid) {
+        return estado.unidades.find((u) => u.id === uid);
+      }
+      function reservasDa(uid) {
+        return estado.reservas
+          .filter((r) => r.uid === uid)
+          .sort((a, b) => a.fila - b.fila);
+      }
+      function titularDe(uid) {
+        return estado.reservas.find((r) => r.uid === uid && r.fila === 1);
+      }
+      function registrarAtividade(txt) {
+        estado.atividades.unshift(txt);
+        estado.atividades = estado.atividades.slice(0, 200);
+      }
+
+      /* ===== Derivados ===== */
+      function calcular() {
+        const us = estado.unidades;
+        const total = us.reduce((s, u) => s + u.preco, 0);
+        const vendido = us.reduce(
+          (s, u) => s + (u.venda ? u.venda.valor : 0),
+          0,
+        );
+        const emReserva = us.reduce(
+          (s, u) =>
+            s +
+            (u.status === "reservada" || u.status === "proposta" ? u.preco : 0),
+          0,
+        );
+        const cont = {
+          disponivel: 0,
+          reservada: 0,
+          proposta: 0,
+          vendida: 0,
+          bloqueada: 0,
+          permuta: 0,
+        };
+        us.forEach((u) => cont[u.status]++);
+        const comissoes = us.reduce(
+          (s, u) => s + (u.venda && !u.venda.paga ? u.venda.valor * 0.05 : 0),
+          0,
+        );
+        const agora = Date.now();
+        const urgentes = estado.reservas.filter(
+          (r) =>
+            r.status === "ativa" &&
+            r.fila === 1 &&
+            r.expiraEm &&
+            r.expiraEm - agora < 6 * HORA,
+        ).length;
+        return {
+          total,
+          vendido,
+          comprometido: vendido + emReserva,
+          cont,
+          comissoes,
+          urgentes,
+        };
+      }
+
+      /* ===== Render ===== */
+      function renderKPIs() {
+        const d = calcular();
+        $("kpiVendido").textContent = fmtMi(d.vendido);
+        $("kpiVendidoSub").textContent =
+          d.cont.vendida +
+          " de 96 unidades · " +
+          fmtPct(d.vendido, d.total) +
+          " do VGV";
+        $("kpiVendidoBarra").style.width =
+          ((100 * d.vendido) / d.total).toFixed(1) + "%";
+        $("kpiTotal").textContent = fmtPct(d.comprometido, d.total);
+        $("kpiTotalSub").textContent =
+          fmtMi(d.comprometido) + " de " + fmtMi(d.total);
+        $("kpiDisp").textContent = d.cont.disponivel + " à venda";
+        $("kpiMix").innerHTML =
+          '<span><i class="dot-disponivel"></i>' +
+          d.cont.disponivel +
+          " disp.</span>" +
+          '<span><i class="dot-reservada"></i>' +
+          (d.cont.reservada + d.cont.proposta) +
+          " res.</span>" +
+          '<span><i class="dot-vendida"></i>' +
+          d.cont.vendida +
+          " vend.</span>";
+        $("kpiReservas").textContent = estado.reservas.length;
+        $("kpiReservasSub").textContent = d.urgentes
+          ? d.urgentes + " expirando em menos de 6h"
+          : "nenhuma expira nas próximas 6h";
+        $("kpiComissoes").textContent = fmtBRL.format(d.comissoes);
+      }
+
+      function renderLegenda() {
+        $("legenda").innerHTML = Object.keys(ROTULO_ST)
+          .map(
+            (st) =>
+              "<span><i class='dot-" +
+              st +
+              "'></i>" +
+              ROTULO_ST[st] +
+              "</span>",
+          )
+          .join("");
+      }
+
+      function combinaBusca(u, q) {
+        if (!q) return true;
+        if (u.id.toLowerCase().includes(q)) return true;
+        const rs = reservasDa(u.id);
+        if (
+          rs.some(
+            (r) =>
+              r.nome.toLowerCase().includes(q) ||
+              r.imobiliaria.toLowerCase().includes(q),
+          )
+        )
+          return true;
+        return !!(u.venda && u.venda.nome.toLowerCase().includes(q));
+      }
+
+      function renderEspelho() {
+        const q = $("busca").value.trim().toLowerCase();
+        const agora = Date.now();
+        let html = "";
+        for (const torre of TORRES) {
+          html +=
+            "<div class='torre'><div class='torre-cab'><h3>Torre " +
+            torre +
+            "</h3><small>12 andares · finais 01–04</small></div><div class='grade'>" +
+            "<span></span>" +
+            FINAIS.map((f) => "<span class='cab-final'>" + f + "</span>").join(
+              "",
+            );
+          for (let andar = 12; andar >= 1; andar--) {
+            html += "<span class='rot-andar'>" + andar + "º</span>";
+            for (const fin of FINAIS) {
+              const u = unidade(torre + "-" + (andar * 100 + Number(fin)));
+              const tit = titularDe(u.id);
+              const nFila = reservasDa(u.id).length;
+              const fora = q && !combinaBusca(u, q) ? " fora" : "";
+              const sel = painelUid === u.id ? " sel" : "";
+              let extra = "";
+              if (tit && tit.status === "ativa" && tit.expiraEm)
+                extra =
+                  "<span class='cd' data-cd='" +
+                  tit.expiraEm +
+                  "'>" +
+                  fmtCd(tit.expiraEm - agora) +
+                  "</span>";
+              if (nFila > 1)
+                extra += "<span class='fila-n'>+" + (nFila - 1) + "</span>";
+              html +=
+                "<button type='button' class='cel st-" +
+                u.status +
+                fora +
+                sel +
+                "' data-uid='" +
+                u.id +
+                "' aria-label='Torre " +
+                torre +
+                ", apartamento " +
+                (andar * 100 + Number(fin)) +
+                ", " +
+                u.tip +
+                " dormitórios, " +
+                ROTULO_ST[u.status] +
+                "'><span>" +
+                fin +
+                "</span>" +
+                extra +
+                "</button>";
+            }
+          }
+          html += "</div></div>";
+        }
+        $("espelho").innerHTML = html;
+      }
+
+      function pillDe(r) {
+        if (r.status === "proposta") {
+          const st = r.prop.status;
+          const cls =
+            st === "Aprovada"
+              ? "pill-aprovada"
+              : st === "Recusada"
+                ? "pill-recusada"
+                : "pill-analise";
+          return "<span class='pill " + cls + "'>Proposta · " + st + "</span>";
+        }
+        if (r.fila > 1)
+          return (
+            "<span class='pill pill-fila'>Fila · posição " + r.fila + "</span>"
+          );
+        return "<span class='pill pill-res'>Reserva ativa</span>";
+      }
+
+      function renderReservas() {
+        const q = $("busca").value.trim().toLowerCase();
+        const agora = Date.now();
+        const lista = estado.reservas
+          .filter(
+            (r) =>
+              !q ||
+              r.uid.toLowerCase().includes(q) ||
+              r.nome.toLowerCase().includes(q) ||
+              r.imobiliaria.toLowerCase().includes(q),
+          )
+          .slice()
+          .sort(
+            (a, b) =>
+              (a.expiraEm || Infinity) - (b.expiraEm || Infinity) ||
+              a.fila - b.fila,
+          );
+        $("contaReservas").textContent =
+          estado.reservas.length +
+          " registro" +
+          (estado.reservas.length === 1 ? "" : "s") +
+          (q ? " · filtro ativo" : "");
+        $("atividade").textContent = estado.atividades[0]
+          ? "Última movimentação: " + estado.atividades[0]
+          : "";
+        if (!lista.length) {
+          $("listaReservas").innerHTML =
+            "<div class='vazio'>" +
+            "<svg width='72' height='56' viewBox='0 0 72 56' fill='none' aria-hidden='true'>" +
+            "<rect x='10' y='12' width='22' height='38' rx='2' stroke='#B9AE97' stroke-width='2'/>" +
+            "<rect x='40' y='4' width='22' height='46' rx='2' stroke='#B9AE97' stroke-width='2'/>" +
+            "<path d='M16 20h4M24 20h4M16 28h4M24 28h4M46 12h4M54 12h4M46 20h4M54 20h4M46 28h4M54 28h4' stroke='#B9AE97' stroke-width='2' stroke-linecap='round'/>" +
+            "<path d='M4 50h64' stroke='#B9AE97' stroke-width='2' stroke-linecap='round'/></svg>" +
+            (q
+              ? "<p><b>Nenhum resultado para a busca.</b><br/>Tente o nome do corretor, a imobiliária ou a unidade (ex.: A-1201).</p>"
+              : "<p><b>Nenhuma reserva ativa.</b><br/>Clique em <b>Nova reserva</b> ou toque numa unidade disponível no espelho.</p>") +
+            "</div>";
+          return;
+        }
+        $("listaReservas").innerHTML = lista
+          .map((r) => {
+            const u = unidade(r.uid);
+            let meio = "";
+            if (r.status === "proposta") {
+              meio =
+                "<div class='reserva-corretor'>" +
+                fmtBRL.format(r.prop.valor) +
+                " · sinal " +
+                fmtBRL.format(r.prop.sinal) +
+                " · " +
+                r.prop.mensais +
+                " mensais · " +
+                r.prop.baloes +
+                " balões · " +
+                esc(r.prop.banco) +
+                "</div>";
+            } else if (r.fila > 1) {
+              meio =
+                "<div class='reserva-corretor'>Assume automaticamente se a reserva titular expirar ou for cancelada.</div>";
+            } else if (r.expiraEm) {
+              const resta = r.expiraEm - agora;
+              meio =
+                "<div class='countdown" +
+                (resta < 6 * HORA ? " urgente" : "") +
+                "'><b data-cd='" +
+                r.expiraEm +
+                "'>" +
+                fmtCd(resta) +
+                "</b><small>até expirar · validade de " +
+                r.validade +
+                "h</small></div>";
+            }
+            let acoes =
+              "<button type='button' class='btn-mini' data-testid='editar-item' data-acao='editar' data-id='" +
+              r.id +
+              "'>Editar</button>" +
+              "<button type='button' class='btn-mini perigo' data-testid='excluir-item' data-acao='cancelar' data-id='" +
+              r.id +
+              "'>Cancelar</button>";
+            if (r.status === "ativa" && r.fila === 1)
+              acoes +=
+                "<button type='button' class='btn-mini avancar' data-acao='proposta' data-id='" +
+                r.id +
+                "'>Evoluir p/ proposta</button>";
+            if (r.status === "proposta" && r.prop.status === "Em análise")
+              acoes +=
+                "<button type='button' class='btn-mini avancar' data-acao='aprovar' data-id='" +
+                r.id +
+                "'>Aprovar → vendida</button>" +
+                "<button type='button' class='btn-mini perigo' data-acao='recusar' data-id='" +
+                r.id +
+                "'>Recusar</button>";
+            return (
+              "<article class='reserva-card' data-item data-id='" +
+              r.id +
+              "'>" +
+              "<div class='reserva-topo'><span class='uni-tag'>" +
+              esc(r.uid) +
+              "</span>" +
+              pillDe(r) +
+              "</div><div class='reserva-corretor'><b>" +
+              esc(r.nome) +
+              "</b> · CRECI " +
+              esc(r.creci) +
+              " · " +
+              esc(r.imobiliaria) +
+              " <span class='split'>· " +
+              u.tip +
+              " dorms · " +
+              fmtBRL.format(u.preco) +
+              "</span></div>" +
+              meio +
+              "<div class='reserva-acoes'>" +
+              acoes +
+              "</div></article>"
+            );
+          })
+          .join("");
+      }
+
+      function renderPrecos() {
+        const q = $("busca").value.trim().toLowerCase();
+        const linhas = estado.unidades
+          .filter((u) => !q || combinaBusca(u, q))
+          .slice()
+          .sort((a, b) =>
+            a.torre === b.torre
+              ? b.andar - a.andar
+              : a.torre < b.torre
+                ? -1
+                : 1,
+          );
+        $("tbPrecos").innerHTML =
+          linhas
+            .map((u) => {
+              const p = u.preco;
+              return (
+                "<tr><td><b>" +
+                u.id +
+                "</b></td><td>" +
+                u.tip +
+                " dorms · " +
+                String(u.area).replace(".", ",") +
+                " m² · " +
+                u.vagas +
+                (u.vagas > 1 ? " vagas" : " vaga") +
+                "</td>" +
+                "<td><span class='st-chip'><i class='dot-" +
+                u.status +
+                "'></i>" +
+                ROTULO_ST[u.status] +
+                "</span></td>" +
+                "<td class='dir preco-forte'>" +
+                fmtBRL.format(p) +
+                "</td>" +
+                "<td class='dir'>" +
+                fmtBRL.format(Math.round(p * 0.92)) +
+                "</td>" +
+                "<td class='dir'>" +
+                fmtBRL.format(Math.round(p * 0.3)) +
+                "</td>" +
+                "<td class='dir'>" +
+                fmtBRL.format(Math.round((p * 0.8) / 80)) +
+                "</td></tr>"
+              );
+            })
+            .join("") ||
+          "<tr><td colspan='7' style='text-align:center;color:#8A8274;padding:28px'>Nenhuma unidade corresponde à busca.</td></tr>";
+      }
+
+      function renderCorretores() {
+        const q = $("busca").value.trim().toLowerCase();
+        const mapa = new Map();
+        CORRETORES.forEach((c) =>
+          mapa.set(c.nome, { ...c, vendas: 0, vgv: 0 }),
+        );
+        estado.unidades.forEach((u) => {
+          if (!u.venda) return;
+          if (!mapa.has(u.venda.nome))
+            mapa.set(u.venda.nome, {
+              nome: u.venda.nome,
+              creci: u.venda.creci,
+              imob: u.venda.imob,
+              vendas: 0,
+              vgv: 0,
+            });
+          const c = mapa.get(u.venda.nome);
+          c.vendas++;
+          c.vgv += u.venda.valor;
+        });
+        const rank = [...mapa.values()]
+          .filter(
+            (c) =>
+              !q ||
+              c.nome.toLowerCase().includes(q) ||
+              c.imob.toLowerCase().includes(q),
+          )
+          .sort((a, b) => b.vgv - a.vgv);
+        $("tbCorretores").innerHTML =
+          rank
+            .map((c, i) => {
+              const com = c.vgv * 0.05;
+              return (
+                "<tr class='" +
+                (i === 0 ? "top1" : "") +
+                "'><td><span class='rank-pos'>" +
+                (i + 1) +
+                "º</span></td><td><b>" +
+                esc(c.nome) +
+                "</b><br/><span class='split'>CRECI " +
+                esc(c.creci) +
+                "</span></td><td>" +
+                esc(c.imob) +
+                "</td>" +
+                "<td class='dir'>" +
+                c.vendas +
+                "</td>" +
+                "<td class='dir preco-forte'>" +
+                fmtBRL.format(c.vgv) +
+                "</td>" +
+                "<td class='dir'>" +
+                fmtBRL.format(com) +
+                "</td>" +
+                "<td class='dir'>" +
+                fmtBRL.format(com * 0.6) +
+                " <span class='split'>/ " +
+                fmtBRL.format(com * 0.4) +
+                "</span></td></tr>"
+              );
+            })
+            .join("") ||
+          "<tr><td colspan='7' style='text-align:center;color:#8A8274;padding:28px'>Nenhum corretor corresponde à busca.</td></tr>";
+      }
+
+      function renderPainel() {
+        if (!painelUid) return;
+        const u = unidade(painelUid);
+        const agora = Date.now();
+        $("painelUni").textContent = u.id;
+        let html =
+          "<div class='st-linha'><i class='dot-" +
+          u.status +
+          "'></i><b>" +
+          ROTULO_ST[u.status] +
+          "</b></div>" +
+          "<dl class='ficha'>" +
+          "<div><dt>Tipologia</dt><dd>" +
+          u.tip +
+          " dormitórios</dd></div>" +
+          "<div><dt>Área privativa</dt><dd>" +
+          String(u.area).replace(".", ",") +
+          " m²</dd></div>" +
+          "<div><dt>Vagas</dt><dd>" +
+          u.vagas +
+          "</dd></div>" +
+          "<div><dt>Posição solar</dt><dd>" +
+          u.sol +
+          "</dd></div>" +
+          "<div><dt>Torre / andar</dt><dd>Torre " +
+          u.torre +
+          " · " +
+          u.andar +
+          "º</dd></div>" +
+          "<div><dt>Final</dt><dd>" +
+          u.final +
+          "</dd></div></dl>" +
+          "<div class='preco-bloco'><span class='rotulo'>Preço de tabela</span>" +
+          "<div class='display'>" +
+          fmtBRL.format(u.preco) +
+          "</div><small>" +
+          fmtBRL.format(Math.round(u.preco / u.area)) +
+          " por m² · à vista " +
+          fmtBRL.format(Math.round(u.preco * 0.92)) +
+          " (−8%)</small></div>";
+
+        const rs = reservasDa(u.id);
+        const tit = rs[0];
+        if (tit) {
+          html += "<div class='painel-reserva'>";
+          if (tit.status === "proposta") {
+            html +=
+              "<b>Proposta " +
+              esc(tit.prop.status) +
+              "</b> · " +
+              esc(tit.nome) +
+              "<br/>" +
+              fmtBRL.format(tit.prop.valor) +
+              " · sinal " +
+              fmtBRL.format(tit.prop.sinal) +
+              " · " +
+              tit.prop.mensais +
+              " mensais · " +
+              tit.prop.baloes +
+              " balões · financ. " +
+              esc(tit.prop.banco);
+          } else {
+            html +=
+              "<b>Reserva de " +
+              esc(tit.nome) +
+              "</b> · " +
+              esc(tit.imobiliaria) +
+              "<div class='countdown" +
+              (tit.expiraEm - agora < 6 * HORA ? " urgente" : "") +
+              "'><b data-cd='" +
+              tit.expiraEm +
+              "'>" +
+              fmtCd(tit.expiraEm - agora) +
+              "</b><small>até expirar — depois volta a Disponível</small></div>";
+          }
+          if (rs.length > 1)
+            html +=
+              "<ul>" +
+              rs
+                .slice(1)
+                .map(
+                  (r) =>
+                    "<li>Fila " +
+                    r.fila +
+                    " · " +
+                    esc(r.nome) +
+                    " · " +
+                    esc(r.imobiliaria) +
+                    "</li>",
+                )
+                .join("") +
+              "</ul>";
+          html += "</div>";
+        }
+        if (u.venda) {
+          html +=
+            "<div class='painel-reserva'><b>Venda fechada</b> · " +
+            esc(u.venda.nome) +
+            " · " +
+            esc(u.venda.imob) +
+            "<br/>Valor fechado " +
+            fmtBRL.format(u.venda.valor) +
+            " · comissão " +
+            fmtBRL.format(u.venda.valor * 0.05) +
+            (u.venda.paga ? " (paga)" : " (a pagar)") +
+            "</div>";
+        }
+        if (u.status === "bloqueada")
+          html +=
+            "<div class='painel-reserva'>Unidade bloqueada pela incorporadora — fora de venda no momento.</div>";
+        if (u.status === "permuta")
+          html +=
+            "<div class='painel-reserva'>Unidade destinada à permuta com o terrenista — não compõe o VGV de venda.</div>";
+
+        html += "<div class='painel-acoes'>";
+        if (u.status === "disponivel")
+          html +=
+            "<button type='button' class='btn-painel cheio' data-acao='reservar'>Reservar esta unidade</button>";
+        if (u.status === "reservada") {
+          html +=
+            "<button type='button' class='btn-painel cheio' data-acao='proposta' data-id='" +
+            tit.id +
+            "'>Evoluir para proposta</button>" +
+            "<button type='button' class='btn-painel vazado' data-acao='fila'>Entrar na fila de reserva</button>";
+        }
+        if (u.status === "proposta" && tit && tit.prop.status === "Em análise")
+          html +=
+            "<button type='button' class='btn-painel cheio' data-acao='aprovar' data-id='" +
+            tit.id +
+            "'>Aprovar proposta → Vendida</button>" +
+            "<button type='button' class='btn-painel vazado' data-acao='recusar' data-id='" +
+            tit.id +
+            "'>Recusar proposta</button>";
+        html += "</div>";
+        $("painelCorpo").innerHTML = html;
+      }
+
+      function renderTudo() {
+        renderKPIs();
+        renderEspelho();
+        renderReservas();
+        renderPrecos();
+        renderCorretores();
+        if (painelUid && !$("painel").hidden) renderPainel();
+      }
+
+      /* ===== Painel ===== */
+      function abrirPainel(uid) {
+        painelUid = uid;
+        $("painel").hidden = false;
+        renderEspelho();
+        renderPainel();
+        $("btnFecharPainel").focus();
+      }
+      function fecharPainel() {
+        painelUid = null;
+        $("painel").hidden = true;
+        renderEspelho();
+      }
+
+      /* ===== Modal ===== */
+      function abrirModal(ctx) {
+        modalCtx = ctx;
+        ultimoFoco = document.activeElement;
+        $("formErro").hidden = true;
+        const ehProposta = ctx.modo === "proposta";
+        $("formReserva").hidden = ehProposta;
+        $("formProposta").hidden = !ehProposta;
+        $("modalBg").hidden = false;
+        if (ehProposta) {
+          const r = estado.reservas.find((x) => x.id === ctx.reservaId);
+          const u = unidade(r.uid);
+          $("modalTitulo").textContent = "Proposta · " + u.id;
+          $("modalSub").textContent =
+            "Condição de pagamento ofertada por " +
+            r.nome +
+            " (tabela " +
+            fmtBRL.format(u.preco) +
+            ").";
+          $("pValor").value = "";
+          $("pSinal").value = "";
+          $("pMensais").value = "";
+          $("pBaloes").value = "";
+          $("pBanco").value = "Caixa";
+          $("pValor").focus();
+          return;
+        }
+        const f = $("formReserva");
+        f.reset();
+        const fixa = !!ctx.uidFixa;
+        $("fTorre").disabled = fixa;
+        $("fUnidade").disabled = fixa;
+        if (ctx.modo === "nova") {
+          $("modalTitulo").textContent = fixa
+            ? "Nova reserva · " + ctx.uidFixa
+            : "Nova reserva";
+          $("modalSub").textContent =
+            "A reserva segura a unidade até o fim da validade.";
+          $("fTorre").value = fixa ? ctx.uidFixa[0] : "A";
+          popularUnidades(fixa ? ctx.uidFixa : null);
+          (fixa ? $("fNome") : $("fTorre")).focus();
+        } else if (ctx.modo === "fila") {
+          $("modalTitulo").textContent = "Entrar na fila · " + ctx.uidFixa;
+          $("modalSub").textContent =
+            "A unidade está reservada. Quem entra na fila assume automaticamente se a reserva atual cair.";
+          $("fTorre").value = ctx.uidFixa[0];
+          popularUnidades(ctx.uidFixa, true);
+          $("fNome").focus();
+        } else {
+          const r = estado.reservas.find((x) => x.id === ctx.reservaId);
+          $("modalTitulo").textContent = "Editar reserva · " + r.uid;
+          $("modalSub").textContent =
+            "Corretor e validade podem ser ajustados. A unidade não muda.";
+          $("fTorre").value = r.uid[0];
+          $("fTorre").disabled = true;
+          $("fUnidade").disabled = true;
+          popularUnidades(r.uid, true);
+          $("fNome").value = r.nome;
+          $("fCreci").value = r.creci;
+          $("fImob").value = r.imobiliaria;
+          $("fValidade").value = String(r.validade);
+          $("fNome").focus();
+        }
+      }
+      function fecharModal() {
+        $("modalBg").hidden = true;
+        modalCtx = null;
+        if (ultimoFoco && document.contains(ultimoFoco)) ultimoFoco.focus();
+      }
+      function popularUnidades(uidFixa, qualquerStatus) {
+        const torre = $("fTorre").value;
+        const opts = uidFixa
+          ? [unidade(uidFixa)]
+          : estado.unidades.filter(
+              (u) => u.torre === torre && u.status === "disponivel",
+            );
+        $("fUnidade").innerHTML = opts.length
+          ? opts
+              .map(
+                (u) =>
+                  "<option value='" +
+                  u.id +
+                  "'>" +
+                  u.id +
+                  " · " +
+                  u.andar +
+                  "º · final " +
+                  u.final +
+                  " · " +
+                  u.tip +
+                  "D · " +
+                  fmtBRL.format(u.preco) +
+                  "</option>",
+              )
+              .join("")
+          : "<option value=''>— sem unidades disponíveis nesta torre —</option>";
+        if (uidFixa) $("fUnidade").value = uidFixa;
+      }
+
+      /* ===== Ações de negócio ===== */
+      function promoverOuLiberar(uid) {
+        const u = unidade(uid);
+        const fila = reservasDa(uid);
+        if (fila.length) {
+          fila.forEach((r, i) => (r.fila = i + 1));
+          const novo = fila[0];
+          novo.criadaEm = Date.now();
+          novo.expiraEm = Date.now() + novo.validade * HORA;
+          u.status = "reservada";
+          registrarAtividade(
+            novo.nome +
+              " assumiu a reserva de " +
+              uid +
+              " pela fila (validade " +
+              novo.validade +
+              "h)",
+          );
+        } else {
+          u.status = "disponivel";
+        }
+      }
+      function cancelarReserva(id, motivo) {
+        const r = estado.reservas.find((x) => x.id === id);
+        if (!r) return;
+        estado.reservas = estado.reservas.filter((x) => x.id !== id);
+        if (r.fila === 1) {
+          promoverOuLiberar(r.uid);
+          if (unidade(r.uid).status === "disponivel")
+            registrarAtividade(
+              (motivo === "expirou" ? "Reserva de " : "Reserva cancelada — ") +
+                r.uid +
+                (motivo === "expirou"
+                  ? " expirou e a unidade voltou a Disponível"
+                  : " voltou a Disponível"),
+            );
+        } else {
+          reservasDa(r.uid).forEach((x, i) => (x.fila = i + 1));
+          registrarAtividade("Saída da fila de " + r.uid + " (" + r.nome + ")");
+        }
+        salvarDados(estado);
+        renderTudo();
+      }
+
+      /* ===== Countdown + expiração automática ===== */
+      function tick() {
+        const agora = Date.now();
+        const vencidas = estado.reservas.filter(
+          (r) =>
+            r.status === "ativa" &&
+            r.fila === 1 &&
+            r.expiraEm &&
+            r.expiraEm <= agora,
+        );
+        if (vencidas.length) {
+          vencidas.forEach((r) => cancelarReserva(r.id, "expirou"));
+          return; // cancelarReserva já re-renderizou
+        }
+        document.querySelectorAll("[data-cd]").forEach((el) => {
+          const resta = Number(el.dataset.cd) - agora;
+          el.textContent = fmtCd(resta);
+          const box = el.closest(".countdown");
+          if (box) box.classList.toggle("urgente", resta < 6 * HORA);
+        });
+      }
+      setInterval(tick, 1000);
+
+      /* ===== Eventos ===== */
+      $("btnEntrar").addEventListener("click", () => {
+        $("telaLogin").hidden = true;
+        $("app").hidden = false;
+      });
+      $("btnRestaurar").addEventListener("click", restaurarDemo);
+      $("busca").addEventListener("input", () => {
+        renderEspelho();
+        renderReservas();
+        renderPrecos();
+        renderCorretores();
+      });
+      document.querySelectorAll(".aba").forEach((b) =>
+        b.addEventListener("click", () => {
+          vistaAtual = b.dataset.vista;
+          document
+            .querySelectorAll(".aba")
+            .forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+          ["espelho", "precos", "corretores"].forEach(
+            (v) => ($("vista-" + v).hidden = v !== vistaAtual),
+          );
+        }),
+      );
+      $("btnNovaReserva").addEventListener("click", () =>
+        abrirModal({ modo: "nova" }),
+      );
+      $("fTorre").addEventListener("change", () => {
+        if (!$("fTorre").disabled) popularUnidades(null);
+      });
+      $("btnCancelarModal").addEventListener("click", fecharModal);
+      $("btnCancelarProposta").addEventListener("click", fecharModal);
+      $("modalBg").addEventListener("click", (e) => {
+        if (e.target === $("modalBg")) fecharModal();
+      });
+
+      $("espelho").addEventListener("click", (e) => {
+        const cel = e.target.closest(".cel");
+        if (cel) abrirPainel(cel.dataset.uid);
+      });
+      $("btnFecharPainel").addEventListener("click", fecharPainel);
+      $("btnVoltarPainel").addEventListener("click", fecharPainel);
+      $("painelCorpo").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-acao]");
+        if (!btn || !painelUid) return;
+        const acao = btn.dataset.acao;
+        if (acao === "reservar")
+          abrirModal({ modo: "nova", uidFixa: painelUid });
+        if (acao === "fila") abrirModal({ modo: "fila", uidFixa: painelUid });
+        if (acao === "proposta")
+          abrirModal({ modo: "proposta", reservaId: btn.dataset.id });
+        if (acao === "aprovar") aprovarProposta(btn.dataset.id);
+        if (acao === "recusar") recusarProposta(btn.dataset.id);
+      });
+
+      $("listaReservas").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-acao]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const acao = btn.dataset.acao;
+        if (acao === "editar") abrirModal({ modo: "editar", reservaId: id });
+        if (acao === "cancelar") cancelarReserva(id);
+        if (acao === "proposta")
+          abrirModal({ modo: "proposta", reservaId: id });
+        if (acao === "aprovar") aprovarProposta(id);
+        if (acao === "recusar") recusarProposta(id);
+      });
+
+      $("formReserva").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const uid = $("fUnidade").value;
+        const nome = $("fNome").value.trim();
+        const creci = $("fCreci").value.trim();
+        const imob = $("fImob").value.trim();
+        const validade = Number($("fValidade").value);
+        const erros = [];
+        if (!uid) erros.push("unidade");
+        if (!nome) erros.push("corretor");
+        if (!creci) erros.push("CRECI");
+        if (!imob) erros.push("imobiliária");
+        if (erros.length) {
+          $("formErro").textContent =
+            "Preencha os campos obrigatórios: " + erros.join(", ") + ".";
+          $("formErro").hidden = false;
+          return;
+        }
+        if (modalCtx.modo === "editar") {
+          const r = estado.reservas.find((x) => x.id === modalCtx.reservaId);
+          r.nome = nome;
+          r.creci = creci;
+          r.imobiliaria = imob;
+          if (r.validade !== validade && r.fila === 1 && r.status === "ativa") {
+            r.validade = validade;
+            r.expiraEm = r.criadaEm + validade * HORA;
+          } else r.validade = validade;
+          registrarAtividade(
+            "Reserva de " + r.uid + " atualizada (" + nome + ")",
+          );
+        } else {
+          const u = unidade(uid);
+          const ehFila = modalCtx.modo === "fila" || u.status !== "disponivel";
+          if (!ehFila && u.status !== "disponivel") {
+            $("formErro").textContent =
+              "Esta unidade não está mais disponível.";
+            $("formErro").hidden = false;
+            return;
+          }
+          const pos = ehFila ? reservasDa(uid).length + 1 : 1;
+          estado.reservas.push({
+            id: "R-" + String(estado.seq++).padStart(3, "0"),
+            uid,
+            nome,
+            creci,
+            imobiliaria: imob,
+            validade,
+            criadaEm: Date.now(),
+            expiraEm: ehFila ? null : Date.now() + validade * HORA,
+            fila: pos,
+            status: "ativa",
+            prop: null,
+          });
+          if (!ehFila) u.status = "reservada";
+          registrarAtividade(
+            ehFila
+              ? nome + " entrou na fila de " + uid + " (posição " + pos + ")"
+              : "Reserva de " +
+                  uid +
+                  " criada para " +
+                  nome +
+                  " · validade " +
+                  validade +
+                  "h",
+          );
+        }
+        salvarDados(estado);
+        renderTudo();
+        fecharModal();
+      });
+
+      $("formProposta").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const valor = Number($("pValor").value);
+        const sinal = Number($("pSinal").value);
+        const mensais = $("pMensais").value;
+        const baloes = $("pBaloes").value;
+        if (
+          !valor ||
+          valor <= 0 ||
+          $("pSinal").value === "" ||
+          mensais === "" ||
+          baloes === ""
+        ) {
+          $("formErro").textContent =
+            "Informe valor ofertado, sinal, nº de mensais e balões anuais.";
+          $("formErro").hidden = false;
+          return;
+        }
+        const r = estado.reservas.find((x) => x.id === modalCtx.reservaId);
+        r.status = "proposta";
+        r.prop = {
+          valor,
+          sinal,
+          mensais: Number(mensais),
+          baloes: Number(baloes),
+          banco: $("pBanco").value,
+          status: "Em análise",
+        };
+        unidade(r.uid).status = "proposta";
+        registrarAtividade(
+          "Proposta de " +
+            fmtBRL.format(valor) +
+            " em " +
+            r.uid +
+            " enviada para análise (" +
+            r.prop.banco +
+            ")",
+        );
+        salvarDados(estado);
+        renderTudo();
+        fecharModal();
+      });
+
+      function aprovarProposta(id) {
+        const r = estado.reservas.find((x) => x.id === id);
+        if (!r || !r.prop) return;
+        const u = unidade(r.uid);
+        r.prop.status = "Aprovada";
+        u.status = "vendida";
+        u.venda = {
+          nome: r.nome,
+          creci: r.creci,
+          imob: r.imobiliaria,
+          valor: r.prop.valor,
+          data: Date.now(),
+          paga: false,
+        };
+        estado.reservas = estado.reservas.filter((x) => x.uid !== r.uid);
+        registrarAtividade(
+          u.id +
+            " vendida por " +
+            fmtBRL.format(r.prop.valor) +
+            " · corretor " +
+            r.nome,
+        );
+        salvarDados(estado);
+        renderTudo();
+      }
+      function recusarProposta(id) {
+        const r = estado.reservas.find((x) => x.id === id);
+        if (!r || !r.prop) return;
+        r.prop.status = "Recusada";
+        r.status = "ativa";
+        r.expiraEm = Math.max(r.expiraEm || 0, Date.now() + 12 * HORA);
+        unidade(r.uid).status = "reservada";
+        registrarAtividade(
+          "Proposta em " +
+            r.uid +
+            " recusada — reserva segue ativa por mais 12h+",
+        );
+        salvarDados(estado);
+        renderTudo();
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (!$("modalBg").hidden) fecharModal();
+        else if (!$("painel").hidden) fecharPainel();
+      });
+
+      /* ===== Boot ===== */
+      $("listaCorretores").innerHTML = CORRETORES.map(
+        (c) => "<option value='" + esc(c.nome) + "'></option>",
+      ).join("");
+      renderLegenda();
+      renderTudo();
+    </script>
+  </body>
+</html>

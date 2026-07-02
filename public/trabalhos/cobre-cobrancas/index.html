@@ -1,0 +1,2712 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>COBRE — Cobranças que se pagam · Conceito funcional ANDRADE</title>
+    <meta
+      name="description"
+      content="COBRE: painel financeiro de cobranças PIX, boleto e cartão com régua de cobrança automática. Conceito funcional do ANDRADE Estúdio digital — dados fictícios, roda 100% no navegador."
+    />
+    <meta property="og:title" content="COBRE — Cobranças que se pagam" />
+    <meta
+      property="og:description"
+      content="Painel financeiro de cobranças PIX, boleto e cartão com régua de cobrança automática. Conceito funcional ANDRADE."
+    />
+    <meta
+      property="og:image"
+      content="https://www.andradestudio.dev.br/opengraph-image"
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1220'/%3E%3Cpath d='M21.5 11.5a6 6 0 1 0 0 9' stroke='%23F59E0B' stroke-width='3.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --fundo: #0b1220;
+        --card: #111a2c;
+        --card2: #0e1626;
+        --borda: #1d2a42;
+        --borda2: #27395c;
+        --texto: #e6eaf2;
+        --muted: #8b95a9;
+        --muted2: #5e6a82;
+        --ambar: #f59e0b;
+        --ambar-esc: #b45309;
+        --pos: #34d399;
+        --neg: #f87171;
+        --pix: #2dd4bf;
+        --azul: #7c9cf5;
+        --roxo: #c084fc;
+        --ui: "Archivo", system-ui, sans-serif;
+        --mono: "Spline Sans Mono", ui-monospace, monospace;
+        --raio: 12px;
+        --sombra: 0 10px 30px rgba(3, 7, 18, 0.45);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      /* Blindagens obrigatórias */
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        overflow-x: clip;
+      }
+      .sem-motion *,
+      .sem-motion *::before,
+      .sem-motion *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+      html {
+        color-scheme: dark;
+      }
+      body {
+        background: var(--fundo);
+        color: var(--texto);
+        font-family: var(--ui);
+        font-size: 14px;
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+      ::selection {
+        background: rgba(245, 158, 11, 0.3);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      input,
+      select {
+        font: inherit;
+        color: var(--texto);
+      }
+      a {
+        color: var(--pix);
+      }
+      :focus-visible {
+        outline: 2px solid var(--ambar);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      .num {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+      .vis-oculto {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      /* ===== Login ===== */
+      .tela-login {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: radial-gradient(
+          1200px 700px at 70% -10%,
+          #12213e 0%,
+          var(--fundo) 55%
+        );
+      }
+      .login-card {
+        width: 100%;
+        max-width: 400px;
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        padding: 38px 34px;
+        box-shadow: var(--sombra);
+        animation: subir 0.45s ease both;
+      }
+      @keyframes subir {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 22px;
+        letter-spacing: 0.04em;
+      }
+      .logo svg {
+        flex: none;
+      }
+      .logo small {
+        display: block;
+        font-weight: 500;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .login-card h1 {
+        font-size: 17px;
+        font-weight: 600;
+        margin: 26px 0 4px;
+      }
+      .login-card > p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 22px;
+      }
+      .campo {
+        margin-bottom: 14px;
+      }
+      .campo label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 5px;
+        letter-spacing: 0.02em;
+      }
+      .campo input,
+      .campo select {
+        width: 100%;
+        background: var(--card2);
+        border: 1px solid var(--borda);
+        border-radius: 8px;
+        padding: 9px 12px;
+        transition: border-color 0.18s;
+      }
+      .campo input:focus,
+      .campo select:focus {
+        border-color: var(--ambar);
+        outline: none;
+      }
+      .campo .erro-msg {
+        display: none;
+        color: var(--neg);
+        font-size: 12px;
+        margin-top: 4px;
+      }
+      .campo.invalido input {
+        border-color: var(--neg);
+      }
+      .campo.invalido .erro-msg {
+        display: block;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border-radius: 8px;
+        padding: 9px 16px;
+        font-weight: 600;
+        font-size: 13.5px;
+        transition:
+          background 0.18s,
+          border-color 0.18s,
+          transform 0.12s;
+        white-space: nowrap;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-primario {
+        background: var(--ambar);
+        color: #171003;
+      }
+      .btn-primario:hover {
+        background: #fbbf24;
+      }
+      .btn-fantasma {
+        border: 1px solid var(--borda2);
+        color: var(--texto);
+        background: var(--card);
+      }
+      .btn-fantasma:hover {
+        border-color: var(--ambar);
+        color: var(--ambar);
+      }
+      .btn-largo {
+        width: 100%;
+        padding: 11px;
+      }
+      .login-rodape {
+        margin-top: 18px;
+        font-size: 12px;
+        color: var(--muted2);
+        text-align: center;
+      }
+
+      /* ===== Estrutura ===== */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 22px;
+        background: rgba(11, 18, 32, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--borda);
+      }
+      .topbar .logo {
+        font-size: 17px;
+      }
+      .topbar-acoes {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .saldo-pill {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--muted);
+        border: 1px solid var(--borda);
+        border-radius: 99px;
+        padding: 5px 14px;
+      }
+      .saldo-pill b {
+        color: var(--pos);
+        font-weight: 600;
+      }
+      @media (min-width: 900px) {
+        .saldo-pill {
+          display: inline-flex;
+        }
+      }
+      .painel {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 22px 22px 90px;
+        display: grid;
+        /* minmax(0,1fr): a track nunca infla além da tela por causa do
+           min-content do gráfico SVG (senão estoura no mobile) */
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      /* itens de grid podem encolher abaixo do próprio conteúdo */
+      .kpis,
+      .grade-graficos,
+      .kpis > *,
+      .grade-graficos > * {
+        min-width: 0;
+      }
+
+      /* KPIs */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        padding: 16px 18px;
+        animation: subir 0.4s ease both;
+      }
+      .kpi:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .kpi:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .kpi:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .kpi h3 {
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .kpi .valor {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 24px;
+        font-weight: 600;
+        margin-top: 6px;
+        letter-spacing: -0.01em;
+      }
+      .kpi .sub {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .kpi .ponto {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .kpi .valor.pos {
+        color: var(--pos);
+      }
+      .kpi .valor.neg {
+        color: var(--neg);
+      }
+      .kpi .valor.ambar {
+        color: var(--ambar);
+      }
+
+      /* Cards genéricos */
+      .cartao {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        padding: 18px 20px;
+      }
+      .cartao-cab {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .cartao-cab h2 {
+        font-size: 14.5px;
+        font-weight: 700;
+      }
+      .cartao-cab .dica {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .grade-graficos {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .coluna-lateral {
+        display: grid;
+        gap: 16px;
+        align-content: start;
+      }
+
+      /* Gráfico fluxo */
+      .grafico-wrap {
+        width: 100%;
+        overflow: hidden;
+      }
+      .grafico-wrap svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .legenda {
+        display: flex;
+        gap: 16px;
+        font-size: 12px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      .legenda span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legenda i {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+
+      /* Card recuperação */
+      .card-recuperacao {
+        background:
+          linear-gradient(135deg, #132036 0%, #0f1b30 60%), var(--card);
+        border: 1px solid var(--borda2);
+        border-radius: var(--raio);
+        padding: 18px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .card-recuperacao::after {
+        content: "";
+        position: absolute;
+        right: -30px;
+        top: -30px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(52, 211, 153, 0.16),
+          transparent 70%
+        );
+      }
+      .card-recuperacao h3 {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--pos);
+      }
+      .card-recuperacao .valor {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 26px;
+        font-weight: 600;
+        margin: 6px 0 2px;
+      }
+      .card-recuperacao p {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      /* Filtros + chips */
+      .filtros {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 2px;
+      }
+      .chips::-webkit-scrollbar {
+        display: none;
+      }
+      .chip {
+        flex: none;
+        border: 1px solid var(--borda);
+        border-radius: 99px;
+        padding: 5px 13px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+        transition: all 0.18s;
+        background: var(--card2);
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--ambar);
+        border-color: var(--ambar);
+        color: #171003;
+      }
+      .chip:hover:not([aria-pressed="true"]) {
+        border-color: var(--borda2);
+        color: var(--texto);
+      }
+      .filtros select {
+        background: var(--card2);
+        border: 1px solid var(--borda);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 13px;
+      }
+      .busca-wrap {
+        position: relative;
+      }
+      .busca-wrap svg {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+      .busca-wrap input {
+        background: var(--card2);
+        border: 1px solid var(--borda);
+        border-radius: 8px;
+        padding: 7px 12px 7px 32px;
+        font-size: 13px;
+        width: 210px;
+        transition: border-color 0.18s;
+      }
+      .busca-wrap input:focus {
+        border-color: var(--ambar);
+        outline: none;
+      }
+
+      /* Tabela */
+      .tabela-scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+      thead th {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: left;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--borda);
+        white-space: nowrap;
+      }
+      tbody td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--borda);
+        vertical-align: middle;
+      }
+      tbody tr {
+        transition: background 0.15s;
+        cursor: pointer;
+      }
+      tbody tr:hover {
+        background: rgba(29, 42, 66, 0.4);
+      }
+      td.direita,
+      th.direita {
+        text-align: right;
+      }
+      .cliente-cel b {
+        display: block;
+        font-weight: 600;
+        font-size: 13.5px;
+      }
+      .cliente-cel small {
+        color: var(--muted2);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border-radius: 6px;
+        padding: 2.5px 9px;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .tag i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .tag-pendente {
+        background: rgba(245, 158, 11, 0.12);
+        color: var(--ambar);
+      }
+      .tag-pendente i {
+        background: var(--ambar);
+      }
+      .tag-recebida {
+        background: rgba(52, 211, 153, 0.12);
+        color: var(--pos);
+      }
+      .tag-recebida i {
+        background: var(--pos);
+      }
+      .tag-vencida {
+        background: rgba(248, 113, 113, 0.13);
+        color: var(--neg);
+      }
+      .tag-vencida i {
+        background: var(--neg);
+      }
+      .tag-estornada {
+        background: rgba(139, 149, 169, 0.13);
+        color: var(--muted);
+      }
+      .tag-estornada i {
+        background: var(--muted);
+      }
+      .tag-negativada {
+        background: rgba(192, 132, 252, 0.13);
+        color: var(--roxo);
+      }
+      .tag-negativada i {
+        background: var(--roxo);
+      }
+      .forma-cel {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .forma-cel svg {
+        flex: none;
+      }
+      .acoes-cel {
+        display: flex;
+        gap: 4px;
+        justify-content: flex-end;
+      }
+      .btn-icone {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        transition: all 0.15s;
+        border: 1px solid transparent;
+      }
+      .btn-icone:hover {
+        color: var(--texto);
+        background: var(--borda);
+        border-color: var(--borda2);
+      }
+      .btn-icone.receber:hover {
+        color: var(--pos);
+      }
+      .btn-icone.perigo:hover {
+        color: var(--neg);
+      }
+      .rodape-tabela {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      /* Estado vazio */
+      .vazio {
+        text-align: center;
+        padding: 46px 20px;
+        color: var(--muted);
+      }
+      .vazio svg {
+        margin: 0 auto 14px;
+        display: block;
+        opacity: 0.85;
+      }
+      .vazio b {
+        display: block;
+        color: var(--texto);
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      /* ===== Drawer detalhe ===== */
+      .drawer-fundo {
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 8, 16, 0.6);
+        z-index: 40;
+        opacity: 0;
+        transition: opacity 0.22s;
+      }
+      .drawer-fundo.aberto {
+        opacity: 1;
+      }
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(480px, 100vw);
+        background: var(--card2);
+        border-left: 1px solid var(--borda);
+        z-index: 45;
+        transform: translateX(100%);
+        transition: transform 0.26s ease;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .drawer.aberto {
+        transform: none;
+        box-shadow: -20px 0 60px rgba(3, 7, 18, 0.6);
+      }
+      .drawer-cab {
+        position: sticky;
+        top: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 22px;
+        background: var(--card2);
+        border-bottom: 1px solid var(--borda);
+        z-index: 2;
+      }
+      .drawer-cab h2 {
+        font-size: 15px;
+        font-weight: 700;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .drawer-corpo {
+        padding: 20px 22px 30px;
+        display: grid;
+        gap: 18px;
+      }
+      .det-topo {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .det-topo .valor-grande {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .det-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 16px;
+        font-size: 13px;
+      }
+      .det-meta dt {
+        color: var(--muted2);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .det-meta dd {
+        margin-top: 2px;
+      }
+      .det-meta .mono {
+        font-family: var(--mono);
+        font-size: 12px;
+        word-break: break-all;
+      }
+      .secao-det {
+        border: 1px solid var(--borda);
+        border-radius: var(--raio);
+        padding: 16px;
+        background: var(--card);
+      }
+      .secao-det h3 {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .pix-area {
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .qr-moldura {
+        background: #fff;
+        border-radius: 10px;
+        padding: 8px;
+        width: 132px;
+        height: 132px;
+      }
+      .qr-moldura svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .pix-payload {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--muted);
+        background: var(--card2);
+        border: 1px solid var(--borda);
+        border-radius: 8px;
+        padding: 8px 10px;
+        max-height: 74px;
+        overflow: hidden;
+        word-break: break-all;
+        position: relative;
+      }
+      .pix-payload::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 26px;
+        background: linear-gradient(transparent, var(--card2));
+      }
+      .btn-pix {
+        background: rgba(45, 212, 191, 0.12);
+        color: var(--pix);
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        width: 100%;
+        margin-top: 8px;
+      }
+      .btn-pix:hover {
+        background: rgba(45, 212, 191, 0.2);
+      }
+      .linha-digitavel {
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .linha-digitavel span {
+        background: var(--card2);
+        border: 1px solid var(--borda);
+        border-radius: 6px;
+        padding: 4px 8px;
+      }
+      /* Régua timeline */
+      .regua {
+        list-style: none;
+        position: relative;
+        padding-left: 24px;
+      }
+      .regua::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: var(--borda2);
+      }
+      .regua li {
+        position: relative;
+        padding: 0 0 16px 8px;
+      }
+      .regua li:last-child {
+        padding-bottom: 0;
+      }
+      .regua .no {
+        position: absolute;
+        left: -24px;
+        top: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid var(--borda2);
+        background: var(--card2);
+        z-index: 1;
+      }
+      .regua li.disparado .no {
+        border-color: var(--ambar);
+        background: var(--ambar);
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+      }
+      .regua li.pago .no {
+        border-color: var(--pos);
+        background: var(--pos);
+      }
+      .regua b {
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+      }
+      .regua b .quando {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--ambar);
+        font-weight: 500;
+      }
+      .regua li .desc {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .regua li .data {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted2);
+      }
+      .regua li.futuro {
+        opacity: 0.5;
+      }
+      .encargos {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 10px;
+        font-size: 13px;
+      }
+      .encargos .rotulo {
+        color: var(--muted);
+      }
+      .encargos .num {
+        text-align: right;
+      }
+      .encargos .total {
+        border-top: 1px solid var(--borda);
+        padding-top: 6px;
+        margin-top: 4px;
+        font-weight: 700;
+      }
+      .det-acoes {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .btn-receber {
+        background: rgba(52, 211, 153, 0.14);
+        color: var(--pos);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+      }
+      .btn-receber:hover {
+        background: rgba(52, 211, 153, 0.24);
+      }
+      .liquidada {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        background: rgba(52, 211, 153, 0.08);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+      .liquidada b {
+        color: var(--pos);
+      }
+
+      /* ===== Modal ===== */
+      .modal-fundo {
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 8, 16, 0.65);
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .modal-fundo.aberto {
+        opacity: 1;
+      }
+      .modal {
+        width: 100%;
+        max-width: 520px;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        background: var(--card);
+        border: 1px solid var(--borda2);
+        border-radius: 14px;
+        box-shadow: var(--sombra);
+        transform: translateY(10px) scale(0.98);
+        transition: transform 0.2s;
+      }
+      .modal-fundo.aberto .modal {
+        transform: none;
+      }
+      .modal-cab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--borda);
+      }
+      .modal-cab h2 {
+        font-size: 15.5px;
+        font-weight: 700;
+      }
+      .modal form {
+        padding: 18px 22px 22px;
+      }
+      .form-grade {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 14px;
+      }
+      .campo.col-2 {
+        grid-column: 1/-1;
+      }
+      .modal-acoes {
+        display: flex;
+        justify-content: flex-end;
+        gap: 9px;
+        margin-top: 8px;
+      }
+      .form-erro-geral {
+        display: none;
+        background: rgba(248, 113, 113, 0.1);
+        border: 1px solid rgba(248, 113, 113, 0.35);
+        color: var(--neg);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 12.5px;
+        margin-bottom: 14px;
+      }
+      .form-erro-geral.visivel {
+        display: block;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 64px;
+        left: 50%;
+        transform: translateX(-50%) translateY(16px);
+        background: #16233c;
+        border: 1px solid var(--borda2);
+        color: var(--texto);
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 13px;
+        font-weight: 500;
+        z-index: 70;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.25s;
+        box-shadow: var(--sombra);
+        max-width: calc(100vw - 32px);
+      }
+      .toast.visivel {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast.ok {
+        border-color: rgba(52, 211, 153, 0.5);
+      }
+      .toast.ok::before {
+        content: "✓ ";
+        color: var(--pos);
+      }
+
+      /* Banner demo */
+      .banner-demo {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 35;
+        background: rgba(11, 18, 32, 0.95);
+        backdrop-filter: blur(6px);
+        border-top: 1px solid var(--borda);
+        padding: 7px 16px;
+        text-align: center;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .banner-demo a {
+        color: var(--ambar);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .banner-demo a:hover {
+        text-decoration: underline;
+      }
+
+      /* ===== Responsivo ===== */
+      @media (max-width: 980px) {
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grade-graficos {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 720px) {
+        .painel {
+          padding: 14px 12px 100px;
+        }
+        .topbar {
+          padding: 9px 12px;
+          gap: 8px;
+        }
+        .topbar .logo small {
+          display: none;
+        }
+        .btn .rotulo-btn {
+          display: none;
+        }
+        .btn {
+          padding: 9px 11px;
+        }
+        .busca-wrap {
+          flex: 1;
+          min-width: 0;
+        }
+        .busca-wrap input {
+          width: 100%;
+        }
+        .filtros {
+          gap: 8px;
+        }
+        .kpi .valor {
+          font-size: 19px;
+        }
+        .cartao {
+          padding: 14px;
+        }
+        /* tabela vira cards */
+        .tabela-scroll {
+          overflow: visible;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          display: none;
+        }
+        tbody tr {
+          border: 1px solid var(--borda);
+          border-radius: 10px;
+          margin-bottom: 10px;
+          padding: 12px 14px;
+          background: var(--card2);
+        }
+        tbody td {
+          border: 0;
+          padding: 3px 0;
+        }
+        td[data-rotulo] {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+        }
+        td[data-rotulo]::before {
+          content: attr(data-rotulo);
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--muted2);
+        }
+        .acoes-cel {
+          justify-content: flex-end;
+          padding-top: 8px;
+          margin-top: 6px;
+          border-top: 1px solid var(--borda);
+        }
+        .pix-area {
+          grid-template-columns: 1fr;
+        }
+        .qr-moldura {
+          margin: 0 auto;
+        }
+        .det-meta {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Login fake -->
+    <section
+      class="tela-login"
+      id="telaLogin"
+      aria-label="Acesso à demonstração"
+    >
+      <div class="login-card">
+        <div class="logo">
+          <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+            <rect
+              width="32"
+              height="32"
+              rx="7"
+              fill="#0B1220"
+              stroke="#1D2A42"
+            />
+            <path
+              d="M21.5 11.5a6 6 0 1 0 0 9"
+              stroke="#F59E0B"
+              stroke-width="3.4"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+          <span>COBRE<small>fintech de cobranças</small></span>
+        </div>
+        <h1>Entrar no painel</h1>
+        <p>
+          Ambiente de demonstração — os dados são fictícios e ficam só no seu
+          navegador.
+        </p>
+        <div class="campo">
+          <label for="loginEmail">E-mail</label>
+          <input
+            id="loginEmail"
+            type="email"
+            value="demo@cobre.com.br"
+            autocomplete="off"
+          />
+        </div>
+        <div class="campo">
+          <label for="loginSenha">Senha</label>
+          <input
+            id="loginSenha"
+            type="password"
+            value="demonstracao"
+            autocomplete="off"
+          />
+        </div>
+        <button
+          type="button"
+          class="btn btn-primario btn-largo"
+          data-testid="login-entrar"
+          id="btnEntrar"
+        >
+          Entrar na demonstração
+        </button>
+        <p class="login-rodape">Conceito funcional · ANDRADE Estúdio digital</p>
+      </div>
+    </section>
+
+    <!-- App -->
+    <div id="app" hidden>
+      <header class="topbar">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect
+              width="32"
+              height="32"
+              rx="7"
+              fill="#0B1220"
+              stroke="#1D2A42"
+            />
+            <path
+              d="M21.5 11.5a6 6 0 1 0 0 9"
+              stroke="#F59E0B"
+              stroke-width="3.4"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+          <span>COBRE<small>fintech de cobranças</small></span>
+        </div>
+        <div class="topbar-acoes">
+          <span class="saldo-pill"
+            >Recebido no mês <b class="num" id="pillMes">—</b></span
+          >
+          <button
+            type="button"
+            class="btn btn-fantasma"
+            data-testid="restaurar-demo"
+            id="btnRestaurar"
+            title="Restaurar dados da demonstração"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" />
+            </svg>
+            <span class="rotulo-btn">Restaurar demo</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-primario"
+            data-testid="novo-registro"
+            id="btnNovo"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span class="rotulo-btn">Nova cobrança</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="painel">
+        <!-- KPIs -->
+        <section class="kpis" aria-label="Indicadores do mês">
+          <div class="kpi">
+            <h3>
+              <i class="ponto" style="background: var(--ambar)"></i>A receber no
+              mês
+            </h3>
+            <div class="valor ambar" data-testid="kpi-total" id="kpiTotal">
+              —
+            </div>
+            <div class="sub" id="kpiTotalSub">—</div>
+          </div>
+          <div class="kpi">
+            <h3>
+              <i class="ponto" style="background: var(--neg)"></i>Inadimplência
+            </h3>
+            <div class="valor neg" id="kpiInad">—</div>
+            <div class="sub" id="kpiInadSub">—</div>
+          </div>
+          <div class="kpi">
+            <h3>
+              <i class="ponto" style="background: var(--pos)"></i>Recebido hoje
+              · D+0
+            </h3>
+            <div class="valor pos" id="kpiHoje">—</div>
+            <div class="sub" id="kpiHojeSub">—</div>
+          </div>
+          <div class="kpi">
+            <h3><i class="ponto" style="background: var(--pix)"></i>DSO</h3>
+            <div class="valor" id="kpiDso">—</div>
+            <div class="sub">prazo médio de recebimento</div>
+          </div>
+        </section>
+
+        <!-- Gráficos -->
+        <section class="grade-graficos" aria-label="Gráficos">
+          <div class="cartao">
+            <div class="cartao-cab">
+              <h2>Fluxo de caixa · 30 dias</h2>
+              <div class="legenda">
+                <span
+                  ><i style="background: var(--pix)"></i>Entradas líquidas</span
+                >
+                <span><i style="background: var(--ambar)"></i>A receber</span>
+              </div>
+            </div>
+            <div
+              class="grafico-wrap"
+              id="graficoFluxo"
+              role="img"
+              aria-label="Gráfico de área do fluxo de caixa dos últimos e próximos dias"
+            ></div>
+          </div>
+          <div class="coluna-lateral">
+            <div class="card-recuperacao" id="cardRecuperacao">
+              <h3>Régua de cobrança</h3>
+              <div class="valor num" id="valorRecuperado">—</div>
+              <p id="recuperadoDesc">recuperados pela régua este mês</p>
+            </div>
+            <div class="cartao">
+              <div class="cartao-cab"><h2>Por forma de pagamento</h2></div>
+              <div
+                class="grafico-wrap"
+                id="graficoDonut"
+                role="img"
+                aria-label="Gráfico de rosca com a distribuição do valor por forma de pagamento"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabela de cobranças -->
+        <section class="cartao" aria-label="Cobranças">
+          <div class="cartao-cab">
+            <h2>Cobranças</h2>
+            <span class="dica" id="contagemTabela">—</span>
+          </div>
+          <div class="filtros">
+            <div
+              class="chips"
+              role="group"
+              aria-label="Filtrar por status"
+              id="chipsStatus"
+            ></div>
+            <label class="vis-oculto" for="filtroForma"
+              >Filtrar por forma de pagamento</label
+            >
+            <select id="filtroForma">
+              <option value="">Todas as formas</option>
+              <option>PIX</option>
+              <option>Boleto</option>
+              <option>Cartão</option>
+              <option>Link</option>
+            </select>
+            <div class="busca-wrap">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#5E6A82"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4-4" />
+              </svg>
+              <input
+                type="search"
+                id="campoBusca"
+                data-testid="busca"
+                placeholder="Cliente, CNPJ ou txid…"
+                aria-label="Buscar cobrança"
+              />
+            </div>
+          </div>
+          <div class="tabela-scroll" style="margin-top: 14px">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Cliente</th>
+                  <th scope="col">Vencimento</th>
+                  <th scope="col">Forma</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="direita">Valor</th>
+                  <th scope="col" class="direita">
+                    <span class="vis-oculto">Ações</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="listaPrincipal" data-testid="lista-principal"></tbody>
+            </table>
+            <div class="vazio" id="estadoVazio" hidden>
+              <svg
+                width="72"
+                height="56"
+                viewBox="0 0 72 56"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect
+                  x="8"
+                  y="6"
+                  width="56"
+                  height="38"
+                  rx="6"
+                  stroke="#27395C"
+                  stroke-width="2"
+                />
+                <path d="M8 18h56" stroke="#27395C" stroke-width="2" />
+                <rect
+                  x="16"
+                  y="26"
+                  width="22"
+                  height="4"
+                  rx="2"
+                  fill="#1D2A42"
+                />
+                <rect
+                  x="16"
+                  y="34"
+                  width="14"
+                  height="4"
+                  rx="2"
+                  fill="#1D2A42"
+                />
+                <circle
+                  cx="54"
+                  cy="44"
+                  r="10"
+                  fill="#0B1220"
+                  stroke="#F59E0B"
+                  stroke-width="2"
+                />
+                <path
+                  d="m50.5 44 2.5 2.5 5-5"
+                  stroke="#F59E0B"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <b>Nenhuma cobrança encontrada</b>
+              Ajuste os filtros ou crie uma nova cobrança.
+            </div>
+          </div>
+          <div class="rodape-tabela">
+            <span id="somaFiltro">—</span>
+            <span>Tarifas: PIX e Boleto R$ 1,99 · Cartão 2,99% + R$ 0,49</span>
+          </div>
+        </section>
+      </main>
+
+      <!-- Drawer detalhe -->
+      <div class="drawer-fundo" id="drawerFundo" hidden></div>
+      <aside
+        class="drawer"
+        id="drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawerTitulo"
+        hidden
+      >
+        <div class="drawer-cab">
+          <h2 id="drawerTitulo">Detalhe da cobrança</h2>
+          <button
+            type="button"
+            class="btn-icone"
+            id="btnFecharDrawer"
+            aria-label="Fechar detalhe"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="drawer-corpo" id="drawerCorpo"></div>
+      </aside>
+
+      <!-- Modal criar/editar -->
+      <div class="modal-fundo" id="modalFundo" hidden>
+        <div
+          class="modal"
+          data-testid="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modalTitulo"
+        >
+          <div class="modal-cab">
+            <h2 id="modalTitulo">Nova cobrança</h2>
+            <button
+              type="button"
+              class="btn-icone"
+              id="btnFecharModal"
+              aria-label="Fechar formulário"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <form id="formRegistro" data-testid="form-registro" novalidate>
+            <div class="form-erro-geral" id="erroGeral" role="alert">
+              Preencha os campos obrigatórios para salvar a cobrança.
+            </div>
+            <div class="form-grade">
+              <div class="campo col-2">
+                <label for="f-cliente">Cliente · nome ou razão social *</label>
+                <input
+                  id="f-cliente"
+                  name="cliente"
+                  type="text"
+                  placeholder="Ex.: Padaria Pão da Vila ME"
+                />
+                <span class="erro-msg">Informe o nome do cliente.</span>
+              </div>
+              <div class="campo">
+                <label for="f-doc">CPF / CNPJ</label>
+                <input
+                  id="f-doc"
+                  name="doc"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="00.000.000/0001-00"
+                />
+              </div>
+              <div class="campo">
+                <label for="f-whats">WhatsApp</label>
+                <input
+                  id="f-whats"
+                  name="whats"
+                  type="tel"
+                  placeholder="(11) 98888-0000"
+                />
+              </div>
+              <div class="campo">
+                <label for="f-valor">Valor (R$) *</label>
+                <input
+                  id="f-valor"
+                  name="valor"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0,00"
+                />
+                <span class="erro-msg">Informe um valor maior que zero.</span>
+              </div>
+              <div class="campo">
+                <label for="f-venc">Vencimento *</label>
+                <input id="f-venc" name="venc" type="date" />
+                <span class="erro-msg">Informe a data de vencimento.</span>
+              </div>
+              <div class="campo">
+                <label for="f-parcela">Parcela</label>
+                <input
+                  id="f-parcela"
+                  name="parcela"
+                  type="text"
+                  placeholder="Ex.: 3/12"
+                />
+              </div>
+              <div class="campo">
+                <label for="f-forma">Forma de pagamento</label>
+                <select id="f-forma" name="forma">
+                  <option>PIX</option>
+                  <option>Boleto</option>
+                  <option>Cartão</option>
+                  <option>Link</option>
+                </select>
+              </div>
+              <div class="campo col-2">
+                <label for="f-status">Status</label>
+                <select id="f-status" name="status">
+                  <option>Pendente</option>
+                  <option>Recebida</option>
+                  <option>Vencida</option>
+                  <option>Estornada</option>
+                  <option>Negativada</option>
+                </select>
+              </div>
+            </div>
+            <p
+              style="font-size: 12px; color: var(--muted2); margin-bottom: 14px"
+            >
+              Multa de 2% + juros de 1% a.m. aplicados automaticamente após o
+              vencimento.
+            </p>
+            <div class="modal-acoes">
+              <button
+                type="button"
+                class="btn btn-fantasma"
+                id="btnCancelarModal"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                class="btn btn-primario"
+                data-testid="salvar-registro"
+              >
+                Salvar cobrança
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="banner-demo" role="note">
+      Demonstração funcional · dados fictícios · tudo roda no seu navegador ·
+      <a href="/conceitos">ANDRADE, Estúdio digital</a>
+    </footer>
+    <script>
+      "use strict";
+      /* ===== Determinismo p/ verificação ===== */
+      const E2E =
+        new URLSearchParams(location.search).has("e2e") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (E2E) document.documentElement.classList.add("sem-motion");
+
+      /* ===== Helpers ===== */
+      const $ = (s) => document.querySelector(s);
+      function esc(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      const moedaFmt = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+      const fmtBRL = (v) => moedaFmt.format(v);
+      const fmtCompacto = (v) =>
+        v >= 1000
+          ? "R$ " +
+            (v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) +
+            " mil"
+          : fmtBRL(v);
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function hash32(s) {
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++)
+          h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+        return h >>> 0;
+      }
+      const DIA = 86400000;
+      const HOJE = (() => {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        return d;
+      })();
+      const p2 = (n) => String(n).padStart(2, "0");
+      const iso = (d) =>
+        `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+      const deIso = (s) => {
+        const [a, m, d] = String(s).split("-").map(Number);
+        return new Date(a, m - 1, d);
+      };
+      const addDias = (d, n) => new Date(d.getTime() + n * DIA);
+      const fmtData = (s) => {
+        const d = deIso(s);
+        return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}`;
+      };
+      const ISO_HOJE = iso(HOJE);
+      const MES_ATUAL = ISO_HOJE.slice(0, 7);
+      const arred = (v) => Math.round(v * 100) / 100;
+
+      function tarifa(forma, valor) {
+        return forma === "Cartão" || forma === "Link"
+          ? arred(valor * 0.0299 + 0.49)
+          : 1.99;
+      }
+      function encargos(c, ateIso) {
+        const atraso = Math.max(
+          0,
+          Math.round((deIso(ateIso || ISO_HOJE) - deIso(c.venc)) / DIA),
+        );
+        if (atraso <= 0)
+          return { atraso: 0, multa: 0, juros: 0, total: c.valor };
+        const multa = arred(c.valor * 0.02);
+        const juros = arred((c.valor * 0.01 * atraso) / 30);
+        return { atraso, multa, juros, total: arred(c.valor + multa + juros) };
+      }
+
+      /* ===== Geradores fictícios (txid, linha digitável, payload PIX, QR) ===== */
+      function digitos(rnd, n) {
+        let s = "";
+        for (let i = 0; i < n; i++) s += Math.floor(rnd() * 10);
+        return s;
+      }
+      function gerarTxid(rnd, vencIso) {
+        const al = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+        let s = "";
+        for (let i = 0; i < 11; i++) s += al[Math.floor(rnd() * al.length)];
+        return "E32074986" + vencIso.replace(/-/g, "") + s;
+      }
+      function gerarLinha(rnd, valor) {
+        return [
+          "34191." + digitos(rnd, 5),
+          digitos(rnd, 5) + "." + digitos(rnd, 6),
+          digitos(rnd, 5) + "." + digitos(rnd, 6),
+          String(1 + Math.floor(rnd() * 9)),
+          digitos(rnd, 4) + String(Math.round(valor * 100)).padStart(10, "0"),
+        ].join(" ");
+      }
+      function gerarPayload(c) {
+        const v = c.valor.toFixed(2);
+        const chave = "pix.cobre.com.br/qr/v2/" + c.txid.toLowerCase();
+        const crc = (
+          hash32(c.txid + v)
+            .toString(16)
+            .toUpperCase() + "0000"
+        ).slice(0, 4);
+        return `00020101021226${String(chave.length + 22).padStart(2, "0")}0014BR.GOV.BCB.PIX25${String(chave.length).padStart(2, "0")}${chave}5204000053039865${String(v.length).padStart(2, "0")}${v}5802BR5914COBRE COBRANCA6009SAO PAULO62070503***6304${crc}`;
+      }
+      function qrSvg(txid) {
+        const rnd = mulberry32(hash32(txid));
+        const N = 25;
+        let r = "";
+        const finder = (x, y) =>
+          `<rect x="${x}" y="${y}" width="7" height="7" fill="#0B1220"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#0B1220"/>`;
+        const reservado = (x, y) =>
+          (x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8);
+        for (let y = 0; y < N; y++)
+          for (let x = 0; x < N; x++) {
+            if (reservado(x, y)) continue;
+            if (rnd() < 0.47)
+              r += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0B1220"/>`;
+          }
+        return `<svg viewBox="0 0 ${N} ${N}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR Code PIX fictício">${finder(0, 0)}${finder(N - 7, 0)}${finder(0, N - 7)}${r}</svg>`;
+      }
+
+      /* ===== Seed determinístico (~90 cobranças em 60 dias) ===== */
+      const CLIENTES_POOL = [
+        "Padaria Pão da Vila ME",
+        "Ótica Visão Clara LTDA",
+        "Studio Fit Academia",
+        "Mercadinho São Jorge",
+        "AutoPeças Rodrigues & Filhos",
+        "Clínica Sorrir Odonto",
+        "Pet Shop Amigo Fiel",
+        "Confeitaria Doce Mel",
+        "Barbearia Navalha de Ouro",
+        "Lava-Rápido Splash Car",
+        "Escola Pequeno Príncipe",
+        "Farmácia Bem Estar",
+        "Restaurante Sabor Caseiro",
+        "Trend Modas Comércio LTDA",
+        "Marcenaria Arte em Madeira",
+        "Gráfica Impressa Rápida",
+        "Distribuidora Água Pura",
+        "Salão Beleza Real",
+        "Hamburgueria Brasa Viva",
+        "Imobiliária Horizonte",
+        "Excel Assessoria Contábil",
+        "Transportadora Rota Sul",
+        "Floricultura Jardim Secreto",
+        "TechHelp Informática",
+        "Açaí do Ponto",
+        "Vidraçaria Cristal",
+        "Serralheria Ferro Forte",
+        "Buffet Festa Alegre",
+      ];
+      const FORMAS = [
+        "PIX",
+        "PIX",
+        "PIX",
+        "PIX",
+        "PIX",
+        "Boleto",
+        "Boleto",
+        "Cartão",
+        "Cartão",
+        "Link",
+      ];
+      const DDDS = [11, 11, 21, 31, 41, 47, 51, 62, 71, 85];
+      function criarSeed() {
+        const rnd = mulberry32(20260702);
+        const clientes = CLIENTES_POOL.map((n, i) => {
+          const pj = !/Açaí|Barbearia|Salão/.test(n) || i % 2 === 0;
+          const doc = pj
+            ? `${digitos(rnd, 2)}.${digitos(rnd, 3)}.${digitos(rnd, 3)}/0001-${digitos(rnd, 2)}`
+            : `${digitos(rnd, 3)}.${digitos(rnd, 3)}.${digitos(rnd, 3)}-${digitos(rnd, 2)}`;
+          return {
+            n,
+            doc,
+            w: `(${DDDS[Math.floor(rnd() * DDDS.length)]}) 9${digitos(rnd, 4)}-${digitos(rnd, 4)}`,
+          };
+        });
+        const cobrancas = [];
+        for (let i = 0; i < 90; i++) {
+          const cli = clientes[Math.floor(rnd() * clientes.length)];
+          const venc = iso(addDias(HOJE, -52 + Math.floor(rnd() * 61)));
+          const forma = FORMAS[Math.floor(rnd() * FORMAS.length)];
+          let valor = 89 + rnd() * rnd() * 4411;
+          valor = rnd() < 0.4 ? Math.round(valor / 10) * 10 : arred(valor);
+          if (valor < 89) valor = 89;
+          let parcela = "";
+          if (rnd() < 0.3) {
+            const n = [2, 3, 6, 10, 12][Math.floor(rnd() * 5)];
+            parcela = `${1 + Math.floor(rnd() * n)}/${n}`;
+          }
+          const criadaEm = iso(
+            addDias(deIso(venc), -(3 + Math.floor(rnd() * 18))),
+          );
+          const c = {
+            id: "cob-" + String(i + 1).padStart(3, "0"),
+            cliente: cli.n,
+            doc: cli.doc,
+            whats: cli.w,
+            valor,
+            venc,
+            parcela,
+            forma,
+            status: "Pendente",
+            txid: gerarTxid(rnd, venc),
+            linha: gerarLinha(rnd, valor),
+            criadaEm,
+            pagamento: null,
+            credito: null,
+            liquido: null,
+          };
+          const diasAteVenc = Math.round((deIso(venc) - HOJE) / DIA);
+          if (diasAteVenc > 0) {
+            if (rnd() < 0.07)
+              receberSeed(c, iso(addDias(HOJE, -Math.floor(rnd() * 3))), rnd);
+          } else {
+            const r = rnd();
+            if (r < 0.16) c.status = "Vencida";
+            else if (r < 0.185) c.status = "Estornada";
+            else if (r < 0.21) {
+              c.status = "Negativada";
+            } else {
+              let atraso = rnd() < 0.32 ? 1 + Math.floor(rnd() * 6) : 0;
+              let pag = addDias(deIso(venc), atraso);
+              if (pag > HOJE) pag = deIso(venc);
+              receberSeed(c, iso(pag), rnd);
+            }
+          }
+          cobrancas.push(c);
+        }
+        // Garantias p/ KPIs vivos: 3 recuperações da régua com crédito D+0 hoje
+        for (let k = 0; k < 3; k++) {
+          const c = cobrancas[k * 7 + 2];
+          c.forma = "PIX";
+          c.venc = iso(addDias(HOJE, -(3 + k * 2)));
+          c.criadaEm = iso(addDias(HOJE, -(14 + k * 3)));
+          c.status = "Pendente";
+          c.pagamento = null;
+          c.credito = null;
+          c.liquido = null;
+          receberSeed(c, ISO_HOJE, mulberry32(900 + k));
+        }
+        cobrancas.sort(
+          (a, b) => b.venc.localeCompare(a.venc) || a.id.localeCompare(b.id),
+        );
+        return { cobrancas, seq: 91 };
+      }
+      function receberSeed(c, pagIso, rnd) {
+        c.status = "Recebida";
+        c.pagamento = pagIso;
+        const dCred = c.forma === "PIX" ? 0 : 1;
+        let cred = addDias(deIso(pagIso), dCred);
+        if (cred > HOJE) cred = HOJE;
+        c.credito = iso(cred);
+        const enc = encargos(c, pagIso);
+        c.liquido = arred(enc.total - tarifa(c.forma, enc.total));
+      }
+
+      /* ===== Armazenamento resiliente ===== */
+      const STORE_KEY = "andrade:cobre-cobrancas:v1";
+      let _mem = null; // fallback p/ modo privado
+      function dadosValidos(o) {
+        return (
+          !!o &&
+          Array.isArray(o.cobrancas) &&
+          typeof o.seq === "number" &&
+          o.cobrancas.every(
+            (c) =>
+              c &&
+              typeof c.id === "string" &&
+              typeof c.cliente === "string" &&
+              typeof c.status === "string",
+          )
+        );
+      }
+      function carregarDados() {
+        try {
+          const bruto = localStorage.getItem(STORE_KEY);
+          if (bruto) {
+            const o = JSON.parse(bruto);
+            if (dadosValidos(o)) return o;
+          }
+        } catch {}
+        return _mem ?? criarSeed();
+      }
+      function salvarDados(d) {
+        _mem = d;
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(d));
+        } catch {}
+      }
+      function restaurarDemo() {
+        // limpa SÓ o próprio namespace
+        try {
+          localStorage.removeItem(STORE_KEY);
+        } catch {}
+        _mem = null;
+        estado = criarSeed();
+        salvarDados(estado);
+        renderTudo();
+        mostrarToast("Demonstração restaurada com os dados originais.", true);
+      }
+
+      let estado = carregarDados();
+      let filtroStatus = "",
+        filtroForma = "",
+        filtroBusca = "";
+      let editandoId = null,
+        drawerId = null,
+        focoAnterior = null;
+
+      /* ===== KPIs (sempre recomputados) ===== */
+      function renderKpis() {
+        const cs = estado.cobrancas;
+        const abertoMes = cs.filter(
+          (c) =>
+            (c.status === "Pendente" || c.status === "Vencida") &&
+            c.venc.slice(0, 7) === MES_ATUAL,
+        );
+        const totalMes = abertoMes.reduce((s, c) => s + c.valor, 0);
+        $("#kpiTotal").textContent = fmtBRL(totalMes);
+        $("#kpiTotalSub").textContent =
+          `${abertoMes.length} cobranças em aberto no mês`;
+
+        const vencidas = cs.filter((c) => c.status === "Vencida");
+        const emAberto = cs.filter(
+          (c) => c.status === "Pendente" || c.status === "Vencida",
+        );
+        const vVencido = vencidas.reduce((s, c) => s + c.valor, 0);
+        const vAberto = emAberto.reduce((s, c) => s + c.valor, 0);
+        const inad = vAberto > 0 ? (vVencido / vAberto) * 100 : 0;
+        $("#kpiInad").textContent =
+          inad.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+        $("#kpiInadSub").textContent =
+          `${fmtBRL(vVencido)} vencidos (${vencidas.length})`;
+
+        const hojeRec = cs.filter(
+          (c) => c.status === "Recebida" && c.credito === ISO_HOJE,
+        );
+        $("#kpiHoje").textContent = fmtBRL(
+          hojeRec.reduce((s, c) => s + (c.liquido || 0), 0),
+        );
+        $("#kpiHojeSub").textContent =
+          `${hojeRec.length} liquidações com crédito hoje`;
+
+        const recebidas = cs.filter(
+          (c) => c.status === "Recebida" && c.credito && c.criadaEm,
+        );
+        let dso = 0;
+        if (recebidas.length) {
+          const somaV = recebidas.reduce((s, c) => s + c.valor, 0);
+          dso =
+            recebidas.reduce(
+              (s, c) =>
+                s +
+                Math.max(
+                  0,
+                  Math.round((deIso(c.credito) - deIso(c.criadaEm)) / DIA),
+                ) *
+                  c.valor,
+              0,
+            ) / somaV;
+        }
+        $("#kpiDso").textContent = Math.round(dso) + " dias";
+
+        const recMes = cs.filter(
+          (c) =>
+            c.status === "Recebida" &&
+            c.credito &&
+            c.credito.slice(0, 7) === MES_ATUAL,
+        );
+        $("#pillMes").textContent = fmtBRL(
+          recMes.reduce((s, c) => s + (c.liquido || 0), 0),
+        );
+
+        const recup = cs.filter(
+          (c) =>
+            c.status === "Recebida" &&
+            c.pagamento &&
+            c.pagamento > c.venc &&
+            c.credito &&
+            c.credito.slice(0, 7) === MES_ATUAL,
+        );
+        $("#valorRecuperado").textContent = fmtBRL(
+          recup.reduce((s, c) => s + c.valor, 0),
+        );
+        $("#recuperadoDesc").textContent = recup.length
+          ? `Sua régua recuperou ${recup.length} cobranças vencidas este mês`
+          : "Nenhuma recuperação registrada este mês";
+      }
+
+      /* ===== Gráfico de área — fluxo de caixa 30 dias ===== */
+      function renderFluxo() {
+        const dias = [];
+        for (let i = -21; i <= 8; i++) dias.push(iso(addDias(HOJE, i)));
+        const entradas = dias.map((d) =>
+          estado.cobrancas
+            .filter((c) => c.status === "Recebida" && c.credito === d)
+            .reduce((s, c) => s + (c.liquido || 0), 0),
+        );
+        const areceber = dias.map((d) =>
+          estado.cobrancas
+            .filter(
+              (c) =>
+                (c.status === "Pendente" || c.status === "Vencida") &&
+                c.venc === d,
+            )
+            .reduce((s, c) => s + c.valor, 0),
+        );
+        const W = 640,
+          H = 250,
+          PL = 46,
+          PR = 10,
+          PT = 14,
+          PB = 30;
+        const max = Math.max(100, ...entradas, ...areceber) * 1.15;
+        const x = (i) => PL + (i * (W - PL - PR)) / (dias.length - 1);
+        const y = (v) => PT + (H - PT - PB) * (1 - v / max);
+        const linha = (arr) =>
+          arr
+            .map(
+              (v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`,
+            )
+            .join("");
+        const area = (arr) =>
+          `${linha(arr)}L${x(arr.length - 1).toFixed(1)},${H - PB}L${PL},${H - PB}Z`;
+        let grade = "",
+          rotY = "";
+        for (let g = 0; g <= 4; g++) {
+          const gv = (max * g) / 4,
+            gy = y(gv);
+          grade += `<line x1="${PL}" y1="${gy}" x2="${W - PR}" y2="${gy}" stroke="#1D2A42" stroke-width="1"/>`;
+          rotY += `<text x="${PL - 7}" y="${gy + 3.5}" text-anchor="end" font-size="9.5" fill="#5E6A82" font-family="Spline Sans Mono,monospace">${gv >= 1000 ? (gv / 1000).toFixed(1) + "k" : Math.round(gv)}</text>`;
+        }
+        let rotX = "";
+        for (let i = 0; i < dias.length; i += 7) {
+          rotX += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="9.5" fill="#5E6A82" font-family="Spline Sans Mono,monospace">${fmtData(dias[i])}</text>`;
+        }
+        const xHoje = x(21);
+        $("#graficoFluxo").innerHTML =
+          `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gEnt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".32"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gRec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F59E0B" stop-opacity=".3"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></linearGradient>
+    </defs>
+    ${grade}${rotY}${rotX}
+    <line x1="${xHoje}" y1="${PT}" x2="${xHoje}" y2="${H - PB}" stroke="#8B95A9" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>
+    <text x="${xHoje}" y="${PT - 3}" text-anchor="middle" font-size="9.5" fill="#8B95A9" font-family="Archivo,sans-serif" font-weight="600">hoje</text>
+    <path d="${area(areceber)}" fill="url(#gRec)"/>
+    <path d="${linha(areceber)}" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
+    <path d="${area(entradas)}" fill="url(#gEnt)"/>
+    <path d="${linha(entradas)}" fill="none" stroke="#2DD4BF" stroke-width="2.2" stroke-linejoin="round"/>
+  </svg>`;
+      }
+
+      /* ===== Donut por forma de pagamento ===== */
+      const CORES_FORMA = {
+        PIX: "#2DD4BF",
+        Boleto: "#F59E0B",
+        Cartão: "#7C9CF5",
+        Link: "#C084FC",
+      };
+      function renderDonut() {
+        const somas = { PIX: 0, Boleto: 0, Cartão: 0, Link: 0 };
+        estado.cobrancas.forEach((c) => {
+          if (somas[c.forma] !== undefined) somas[c.forma] += c.valor;
+        });
+        const total = Object.values(somas).reduce((a, b) => a + b, 0) || 1;
+        const R = 56,
+          C = 2 * Math.PI * R;
+        let off = 0,
+          segs = "",
+          legenda = "";
+        for (const [forma, v] of Object.entries(somas)) {
+          const frac = v / total,
+            dash = frac * C;
+          segs += `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${CORES_FORMA[forma]}" stroke-width="20"
+      stroke-dasharray="${Math.max(0, dash - 2).toFixed(2)} ${(C - dash + 2).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 80 80)"/>`;
+          off += dash;
+          legenda += `<span><i style="background:${CORES_FORMA[forma]}"></i>${forma} <b class="num" style="color:var(--texto)">${(frac * 100).toFixed(0)}%</b></span>`;
+        }
+        $("#graficoDonut").innerHTML =
+          `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <svg viewBox="0 0 160 160" width="150" height="150" style="flex:none" xmlns="http://www.w3.org/2000/svg">${segs}
+      <text x="80" y="76" text-anchor="middle" font-size="15" font-weight="600" fill="#E6EAF2" font-family="Spline Sans Mono,monospace">${fmtCompacto(total).replace("R$ ", "")}</text>
+      <text x="80" y="93" text-anchor="middle" font-size="9.5" fill="#8B95A9" font-family="Archivo,sans-serif">emitido · 60 dias</text>
+    </svg>
+    <div class="legenda" style="flex-direction:column;align-items:flex-start;gap:8px">${legenda}</div>
+  </div>`;
+      }
+      /* ===== Tabela / lista principal ===== */
+      const TAG_CLASSE = {
+        Pendente: "tag-pendente",
+        Recebida: "tag-recebida",
+        Vencida: "tag-vencida",
+        Estornada: "tag-estornada",
+        Negativada: "tag-negativada",
+      };
+      function iconeForma(f) {
+        const c = CORES_FORMA[f] || "#8B95A9";
+        if (f === "PIX")
+          return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" aria-hidden="true"><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="4" transform="rotate(45 12 12)"/></svg>`;
+        if (f === "Boleto")
+          return `<svg width="13" height="13" viewBox="0 0 24 24" stroke="${c}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M8 5v14M12 5v10M16 5v14M20 5v9"/></svg>`;
+        if (f === "Cartão")
+          return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/></svg>`;
+        return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l2.5-2.5a4 4 0 0 0-5.7-5.7l-1.3 1.3M14 10a4 4 0 0 0-6-.4l-2.5 2.5a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg>`;
+      }
+      function filtrar() {
+        const b = filtroBusca.trim().toLowerCase();
+        return estado.cobrancas.filter(
+          (c) =>
+            (!filtroStatus || c.status === filtroStatus) &&
+            (!filtroForma || c.forma === filtroForma) &&
+            (!b ||
+              c.cliente.toLowerCase().includes(b) ||
+              (c.doc || "").toLowerCase().includes(b) ||
+              c.txid.toLowerCase().includes(b)),
+        );
+      }
+      function renderLista() {
+        const itens = filtrar();
+        const tb = $("#listaPrincipal");
+        $("#estadoVazio").hidden = itens.length > 0;
+        $("#contagemTabela").textContent =
+          `${itens.length} de ${estado.cobrancas.length} cobranças`;
+        $("#somaFiltro").textContent =
+          `Total da seleção: ${fmtBRL(itens.reduce((s, c) => s + c.valor, 0))}`;
+        tb.innerHTML = itens
+          .map((c) => {
+            const aberta = c.status === "Pendente" || c.status === "Vencida";
+            const enc = c.status === "Vencida" ? encargos(c) : null;
+            return `<tr data-item data-id="${esc(c.id)}" tabindex="0" aria-label="Cobrança de ${esc(c.cliente)}, ${fmtBRL(c.valor)}, ${esc(c.status)}">
+      <td data-rotulo="Cliente" class="cliente-cel"><b>${esc(c.cliente)}</b><small>${esc(c.doc || "sem documento")}</small></td>
+      <td data-rotulo="Vencimento" class="num">${fmtData(c.venc)}${c.parcela ? ` <span style="color:var(--muted2)">· ${esc(c.parcela)}</span>` : ""}</td>
+      <td data-rotulo="Forma"><span class="forma-cel">${iconeForma(c.forma)}${esc(c.forma)}</span></td>
+      <td data-rotulo="Status"><span class="tag ${TAG_CLASSE[c.status] || "tag-estornada"}"><i></i>${esc(c.status)}${enc && enc.atraso ? ` · ${enc.atraso}d` : ""}</span></td>
+      <td data-rotulo="Valor" class="direita num">${fmtBRL(c.valor)}</td>
+      <td><div class="acoes-cel">
+        ${aberta ? `<button type="button" class="btn-icone receber" data-acao="receber" aria-label="Marcar como recebida" title="Marcar como recebida"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></button>` : ""}
+        <button type="button" class="btn-icone" data-testid="editar-item" data-acao="editar" aria-label="Editar cobrança" title="Editar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3zM13.5 6.5l3 3"/></svg></button>
+        <button type="button" class="btn-icone perigo" data-testid="excluir-item" data-acao="excluir" aria-label="Excluir cobrança" title="Excluir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button>
+      </div></td>
+    </tr>`;
+          })
+          .join("");
+      }
+
+      /* ===== Drawer de detalhe (componente-assinatura) ===== */
+      const REGUA_PASSOS = [
+        {
+          off: -3,
+          r: "D-3",
+          t: "Lembrete amigável",
+          d: "WhatsApp + e-mail com link de pagamento",
+        },
+        {
+          off: 0,
+          r: "D0",
+          t: "Cobrança do vencimento",
+          d: "PIX copia e cola reenviado no dia",
+        },
+        {
+          off: 1,
+          r: "D+1",
+          t: "Aviso de atraso",
+          d: "Multa de 2% aplicada ao valor",
+        },
+        {
+          off: 3,
+          r: "D+3",
+          t: "Segunda via com juros",
+          d: "Boleto atualizado · juros de 1% a.m.",
+        },
+        {
+          off: 7,
+          r: "D+7",
+          t: "Alerta de negativação",
+          d: "Última notificação antes do Serasa",
+        },
+      ];
+      function renderDrawer(c) {
+        const enc = encargos(c);
+        const aberta = c.status === "Pendente" || c.status === "Vencida";
+        const limite =
+          c.status === "Recebida" && c.pagamento ? c.pagamento : ISO_HOJE;
+        const regua = REGUA_PASSOS.map((p) => {
+          const data = iso(addDias(deIso(c.venc), p.off));
+          const disparado =
+            data <= limite &&
+            (c.status !== "Recebida" || (c.pagamento && data <= c.pagamento));
+          return `<li class="${disparado ? "disparado" : "futuro"}"><span class="no"></span>
+      <b>${esc(p.t)} <span class="quando">${p.r}</span></b>
+      <span class="desc">${esc(p.d)}</span>
+      <span class="data">${fmtData(data)} · ${disparado ? "disparado" : "agendado"}</span></li>`;
+        }).join("");
+        const blocos = c.linha
+          .split(" ")
+          .map((b) => `<span>${esc(b)}</span>`)
+          .join("");
+        $("#drawerCorpo").innerHTML = `
+    <div class="det-topo">
+      <div>
+        <div class="valor-grande">${fmtBRL(c.status === "Vencida" ? enc.total : c.valor)}</div>
+        ${c.status === "Vencida" ? `<div style="font-size:12px;color:var(--muted)">valor original ${fmtBRL(c.valor)}</div>` : ""}
+      </div>
+      <span class="tag ${TAG_CLASSE[c.status]}"><i></i>${esc(c.status)}</span>
+    </div>
+    <dl class="det-meta">
+      <div><dt>Cliente</dt><dd>${esc(c.cliente)}</dd></div>
+      <div><dt>CPF / CNPJ</dt><dd class="mono">${esc(c.doc || "—")}</dd></div>
+      <div><dt>WhatsApp</dt><dd class="mono">${esc(c.whats || "—")}</dd></div>
+      <div><dt>Vencimento</dt><dd class="mono">${fmtData(c.venc)}${c.parcela ? ` · parcela ${esc(c.parcela)}` : ""}</dd></div>
+      <div><dt>Forma</dt><dd><span class="forma-cel">${iconeForma(c.forma)}${esc(c.forma)}</span></dd></div>
+      <div><dt>Tarifa</dt><dd class="mono">${c.forma === "Cartão" || c.forma === "Link" ? "2,99% + R$ 0,49" : "R$ 1,99"}</dd></div>
+      <div style="grid-column:1/-1"><dt>txid</dt><dd class="mono">${esc(c.txid)}</dd></div>
+    </dl>
+    ${
+      c.status === "Recebida"
+        ? `<div class="liquidada"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pos)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-6"/></svg>
+      <span>Crédito de <b class="num">${fmtBRL(c.liquido || 0)}</b> líquidos em <b class="num">${c.credito ? fmtData(c.credito) : "—"}</b> (${c.forma === "PIX" ? "D+0" : "D+1"}).</span></div>`
+        : ""
+    }
+    ${
+      c.status === "Vencida"
+        ? `<div class="secao-det"><h3>Encargos por atraso · ${enc.atraso} dias</h3>
+      <div class="encargos">
+        <span class="rotulo">Valor original</span><span class="num">${fmtBRL(c.valor)}</span>
+        <span class="rotulo">Multa · 2%</span><span class="num" style="color:var(--neg)">+ ${fmtBRL(enc.multa)}</span>
+        <span class="rotulo">Juros · 1% a.m. pro rata</span><span class="num" style="color:var(--neg)">+ ${fmtBRL(enc.juros)}</span>
+        <span class="rotulo total">Valor atualizado</span><span class="num total">${fmtBRL(enc.total)}</span>
+      </div></div>`
+        : ""
+    }
+    ${
+      aberta
+        ? `<div class="secao-det"><h3><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--pix)" stroke-width="2" aria-hidden="true"><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="4" transform="rotate(45 12 12)"/></svg> Pagamento via PIX</h3>
+      <div class="pix-area">
+        <div class="qr-moldura">${qrSvg(c.txid)}</div>
+        <div>
+          <div class="pix-payload" id="pixPayload">${esc(gerarPayload(c))}</div>
+          <button type="button" class="btn btn-pix" id="btnCopiarPix">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            PIX copia e cola
+          </button>
+        </div>
+      </div></div>
+    <div class="secao-det"><h3>Linha digitável do boleto</h3><div class="linha-digitavel">${blocos}</div></div>`
+        : ""
+    }
+    ${c.status !== "Estornada" && c.status !== "Negativada" ? `<div class="secao-det"><h3>Régua de cobrança</h3><ul class="regua">${regua}</ul></div>` : ""}
+    <div class="det-acoes">
+      ${aberta ? `<button type="button" class="btn btn-receber" id="btnReceberDrawer">Marcar como recebida · líquido ${fmtBRL(arred(enc.total - tarifa(c.forma, enc.total)))}</button>` : ""}
+      <button type="button" class="btn btn-fantasma" id="btnEditarDrawer">Editar</button>
+      <button type="button" class="btn btn-fantasma" id="btnExcluirDrawer" style="color:var(--neg)">Excluir</button>
+    </div>`;
+        $("#drawerTitulo").textContent = `Cobrança · ${c.cliente}`;
+        const bPix = $("#btnCopiarPix");
+        if (bPix)
+          bPix.addEventListener("click", () =>
+            copiarTexto(gerarPayload(c), "PIX copia e cola copiado."),
+          );
+        const bRec = $("#btnReceberDrawer");
+        if (bRec)
+          bRec.addEventListener("click", () => {
+            marcarRecebida(c.id);
+            fecharDrawer();
+          });
+        $("#btnEditarDrawer").addEventListener("click", () => {
+          fecharDrawer();
+          abrirModal(c.id);
+        });
+        $("#btnExcluirDrawer").addEventListener("click", () => {
+          fecharDrawer();
+          excluir(c.id);
+        });
+      }
+      function abrirDrawer(id) {
+        const c = estado.cobrancas.find((x) => x.id === id);
+        if (!c) return;
+        drawerId = id;
+        focoAnterior = document.activeElement;
+        renderDrawer(c);
+        $("#drawerFundo").hidden = false;
+        $("#drawer").hidden = false;
+        requestAnimationFrame(() => {
+          $("#drawerFundo").classList.add("aberto");
+          $("#drawer").classList.add("aberto");
+        });
+        $("#btnFecharDrawer").focus();
+      }
+      function fecharDrawer() {
+        if (drawerId === null) return;
+        drawerId = null;
+        $("#drawerFundo").classList.remove("aberto");
+        $("#drawer").classList.remove("aberto");
+        const fim = () => {
+          $("#drawerFundo").hidden = true;
+          $("#drawer").hidden = true;
+        };
+        E2E ? fim() : setTimeout(fim, 260);
+        if (focoAnterior && focoAnterior.isConnected) focoAnterior.focus();
+      }
+
+      /* ===== Ações ===== */
+      function copiarTexto(txt, msg) {
+        const ok = () => mostrarToast(msg, true);
+        if (navigator.clipboard && navigator.clipboard.writeText)
+          navigator.clipboard
+            .writeText(txt)
+            .then(ok, () => copiarFallback(txt, ok));
+        else copiarFallback(txt, ok);
+      }
+      function copiarFallback(txt, ok) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          ok();
+        } catch {}
+        ta.remove();
+      }
+      function marcarRecebida(id) {
+        const c = estado.cobrancas.find((x) => x.id === id);
+        if (!c || (c.status !== "Pendente" && c.status !== "Vencida")) return;
+        const enc = encargos(c);
+        c.status = "Recebida";
+        c.pagamento = ISO_HOJE;
+        c.credito = c.forma === "PIX" ? ISO_HOJE : iso(addDias(HOJE, 1));
+        c.liquido = arred(enc.total - tarifa(c.forma, enc.total));
+        salvarDados(estado);
+        renderTudo();
+        mostrarToast(
+          `Baixa registrada: ${fmtBRL(c.liquido)} líquidos com crédito ${c.forma === "PIX" ? "hoje (D+0)" : "em D+1"}.`,
+          true,
+        );
+      }
+      function excluir(id) {
+        const i = estado.cobrancas.findIndex((x) => x.id === id);
+        if (i < 0) return;
+        const [c] = estado.cobrancas.splice(i, 1);
+        salvarDados(estado);
+        renderTudo();
+        mostrarToast(`Cobrança de ${c.cliente} excluída.`, true);
+      }
+      let toastTimer = null;
+      function mostrarToast(msg, ok) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.className = "toast visivel" + (ok ? " ok" : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("visivel"), 2600);
+      }
+
+      /* ===== Modal criar/editar ===== */
+      function abrirModal(id) {
+        editandoId = id || null;
+        focoAnterior = document.activeElement;
+        const f = $("#formRegistro");
+        f.reset();
+        $("#erroGeral").classList.remove("visivel");
+        f.querySelectorAll(".campo.invalido").forEach((el) =>
+          el.classList.remove("invalido"),
+        );
+        if (editandoId) {
+          const c = estado.cobrancas.find((x) => x.id === editandoId);
+          if (!c) return;
+          $("#modalTitulo").textContent = "Editar cobrança";
+          $("#f-cliente").value = c.cliente;
+          $("#f-doc").value = c.doc || "";
+          $("#f-whats").value = c.whats || "";
+          $("#f-valor").value = c.valor;
+          $("#f-venc").value = c.venc;
+          $("#f-parcela").value = c.parcela || "";
+          $("#f-forma").value = c.forma;
+          $("#f-status").value = c.status;
+        } else {
+          $("#modalTitulo").textContent = "Nova cobrança";
+          $("#f-venc").value = ISO_HOJE;
+          $("#f-forma").value = "PIX";
+          $("#f-status").value = "Pendente";
+        }
+        $("#modalFundo").hidden = false;
+        requestAnimationFrame(() => $("#modalFundo").classList.add("aberto"));
+        $("#f-cliente").focus();
+      }
+      function fecharModal() {
+        if ($("#modalFundo").hidden) return;
+        $("#modalFundo").classList.remove("aberto");
+        const fim = () => {
+          $("#modalFundo").hidden = true;
+        };
+        E2E ? fim() : setTimeout(fim, 200);
+        if (focoAnterior && focoAnterior.isConnected) focoAnterior.focus();
+      }
+      function validarCampo(id, cond) {
+        const campo = $(id).closest(".campo");
+        campo.classList.toggle("invalido", !cond);
+        return cond;
+      }
+      function salvarRegistro(ev) {
+        ev.preventDefault();
+        const cliente = $("#f-cliente").value.trim();
+        const valor = parseFloat($("#f-valor").value);
+        const venc = $("#f-venc").value;
+        const vCliente = validarCampo("#f-cliente", cliente.length > 0);
+        const vValor = validarCampo(
+          "#f-valor",
+          Number.isFinite(valor) && valor > 0,
+        );
+        const vVenc = validarCampo("#f-venc", /^\d{4}-\d{2}-\d{2}$/.test(venc));
+        if (!vCliente || !vValor || !vVenc) {
+          $("#erroGeral").classList.add("visivel");
+          (!vCliente
+            ? $("#f-cliente")
+            : !vValor
+              ? $("#f-valor")
+              : $("#f-venc")
+          ).focus();
+          return;
+        }
+        $("#erroGeral").classList.remove("visivel");
+        const dados = {
+          cliente,
+          valor: arred(valor),
+          venc,
+          doc: $("#f-doc").value.trim(),
+          whats: $("#f-whats").value.trim(),
+          parcela: $("#f-parcela").value.trim(),
+          forma: $("#f-forma").value,
+          status: $("#f-status").value,
+        };
+        if (editandoId) {
+          const c = estado.cobrancas.find((x) => x.id === editandoId);
+          if (!c) return;
+          const eraRecebida = c.status === "Recebida";
+          Object.assign(c, dados);
+          if (c.status !== "Recebida") {
+            c.pagamento = null;
+            c.credito = null;
+            c.liquido = null;
+          } else if (!eraRecebida) baixaHoje(c);
+          mostrarToast(`Cobrança de ${c.cliente} atualizada.`, true);
+        } else {
+          const rnd = mulberry32(hash32("nova" + estado.seq + venc));
+          const c = Object.assign(
+            {
+              id: "cob-" + String(estado.seq++).padStart(3, "0"),
+              txid: gerarTxid(rnd, venc),
+              linha: gerarLinha(rnd, dados.valor),
+              criadaEm: ISO_HOJE,
+              pagamento: null,
+              credito: null,
+              liquido: null,
+            },
+            dados,
+          );
+          if (c.status === "Recebida") baixaHoje(c);
+          estado.cobrancas.unshift(c);
+          mostrarToast(
+            `Cobrança de ${fmtBRL(c.valor)} criada para ${c.cliente}.`,
+            true,
+          );
+        }
+        salvarDados(estado);
+        renderTudo();
+        fecharModal();
+      }
+      function baixaHoje(c) {
+        c.pagamento = ISO_HOJE;
+        c.credito = c.forma === "PIX" ? ISO_HOJE : iso(addDias(HOJE, 1));
+        c.liquido = arred(c.valor - tarifa(c.forma, c.valor));
+      }
+
+      /* ===== Filtros ===== */
+      const STATUS_CHIPS = [
+        "",
+        "Pendente",
+        "Recebida",
+        "Vencida",
+        "Estornada",
+        "Negativada",
+      ];
+      function renderChips() {
+        $("#chipsStatus").innerHTML = STATUS_CHIPS.map(
+          (s) =>
+            `<button type="button" class="chip" data-status="${s}" aria-pressed="${filtroStatus === s}">${s || "Todas"}</button>`,
+        ).join("");
+      }
+      function renderTudo() {
+        renderKpis();
+        renderFluxo();
+        renderDonut();
+        renderChips();
+        renderLista();
+      }
+
+      /* ===== Eventos ===== */
+      $("#btnEntrar").addEventListener("click", () => {
+        $("#telaLogin").hidden = true;
+        $("#app").hidden = false;
+        renderTudo();
+      });
+      $("#btnNovo").addEventListener("click", () => abrirModal(null));
+      $("#btnRestaurar").addEventListener("click", restaurarDemo);
+      $("#formRegistro").addEventListener("submit", salvarRegistro);
+      $("#btnFecharModal").addEventListener("click", fecharModal);
+      $("#btnCancelarModal").addEventListener("click", fecharModal);
+      $("#modalFundo").addEventListener("click", (ev) => {
+        if (ev.target === $("#modalFundo")) fecharModal();
+      });
+      $("#btnFecharDrawer").addEventListener("click", fecharDrawer);
+      $("#drawerFundo").addEventListener("click", fecharDrawer);
+      $("#campoBusca").addEventListener("input", (ev) => {
+        filtroBusca = ev.target.value;
+        renderLista();
+      });
+      $("#filtroForma").addEventListener("change", (ev) => {
+        filtroForma = ev.target.value;
+        renderLista();
+      });
+      $("#chipsStatus").addEventListener("click", (ev) => {
+        const chip = ev.target.closest(".chip");
+        if (!chip) return;
+        filtroStatus = chip.dataset.status;
+        renderChips();
+        renderLista();
+      });
+      $("#listaPrincipal").addEventListener("click", (ev) => {
+        const linha = ev.target.closest("tr[data-item]");
+        if (!linha) return;
+        const id = linha.dataset.id;
+        const botao = ev.target.closest("button[data-acao]");
+        if (botao) {
+          if (botao.dataset.acao === "editar") abrirModal(id);
+          else if (botao.dataset.acao === "excluir") excluir(id);
+          else if (botao.dataset.acao === "receber") marcarRecebida(id);
+          return;
+        }
+        abrirDrawer(id);
+      });
+      $("#listaPrincipal").addEventListener("keydown", (ev) => {
+        if (ev.key !== "Enter") return;
+        const linha = ev.target.closest("tr[data-item]");
+        if (linha && ev.target === linha) abrirDrawer(linha.dataset.id);
+      });
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key !== "Escape") return;
+        if (!$("#modalFundo").hidden) fecharModal();
+        else if (drawerId !== null) fecharDrawer();
+      });
+
+      /* Init: login sempre visível; app pré-renderizado por trás */
+      renderTudo();
+    </script>
+  </body>
+</html>

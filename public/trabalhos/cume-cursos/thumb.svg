@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Mockup CUME — plataforma de cursos">
+  <rect width="800" height="500" fill="#FAF9FC"/>
+  <!-- topbar -->
+  <rect width="800" height="64" fill="#17131F"/>
+  <circle cx="40" cy="32" r="12" fill="#7C3AED"/>
+  <rect x="62" y="25" width="88" height="14" rx="5" fill="#EDE7FB"/>
+  <rect x="560" y="20" width="100" height="24" rx="12" fill="#2A2233"/>
+  <rect x="672" y="20" width="96" height="24" rx="12" fill="#7C3AED"/>
+  <!-- coluna esquerda: card de curso grande com capa em gradiente + barra de progresso -->
+  <defs>
+    <linearGradient id="capa" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#B79CF2"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="96" width="300" height="368" rx="16" fill="#FFFFFF" stroke="#E6DFF4"/>
+  <rect x="48" y="112" width="268" height="150" rx="10" fill="url(#capa)"/>
+  <rect x="64" y="210" width="150" height="16" rx="6" fill="#FFFFFF" opacity=".85"/>
+  <rect x="64" y="234" width="96" height="11" rx="5" fill="#FFFFFF" opacity=".6"/>
+  <rect x="48" y="286" width="180" height="15" rx="6" fill="#2A2233"/>
+  <!-- barra "concluiu 68%" -->
+  <rect x="48" y="322" width="268" height="12" rx="6" fill="#EDE7FB"/>
+  <rect x="48" y="322" width="182" height="12" rx="6" fill="#16A34A"/>
+  <rect x="48" y="346" width="70" height="10" rx="5" fill="#16A34A" opacity=".7"/>
+  <!-- modulos accordion -->
+  <rect x="48" y="378" width="268" height="30" rx="8" fill="#F4F0FB"/>
+  <rect x="48" y="416" width="268" height="30" rx="8" fill="#F4F0FB"/>
+  <circle cx="298" cy="431" r="7" fill="none" stroke="#9A86C0" stroke-width="2"/>
+  <rect x="291" y="428" width="14" height="10" rx="2" fill="#9A86C0"/>
+  <!-- coluna direita: painel do produtor (tabela de alunos) -->
+  <rect x="356" y="96" width="412" height="368" rx="16" fill="#FFFFFF" stroke="#E6DFF4"/>
+  <rect x="376" y="118" width="150" height="15" rx="6" fill="#2A2233"/>
+  <rect x="640" y="112" width="110" height="26" rx="13" fill="#EDE7FB"/>
+  <!-- linhas da tabela -->
+  <g fill="#F4F0FB">
+    <rect x="376" y="160" width="372" height="40" rx="8"/>
+    <rect x="376" y="208" width="372" height="40" rx="8"/>
+    <rect x="376" y="256" width="372" height="40" rx="8"/>
+    <rect x="376" y="304" width="372" height="40" rx="8"/>
+    <rect x="376" y="352" width="372" height="40" rx="8"/>
+  </g>
+  <g fill="#C9BBE6">
+    <circle cx="398" cy="180" r="10"/><circle cx="398" cy="228" r="10"/><circle cx="398" cy="276" r="10"/><circle cx="398" cy="324" r="10"/><circle cx="398" cy="372" r="10"/>
+  </g>
+  <g fill="#B7A8DA">
+    <rect x="420" y="174" width="120" height="12" rx="5"/><rect x="420" y="222" width="150" height="12" rx="5"/>
+    <rect x="420" y="270" width="104" height="12" rx="5"/><rect x="420" y="318" width="138" height="12" rx="5"/><rect x="420" y="366" width="118" height="12" rx="5"/>
+  </g>
+  <!-- selos: em risco (vermelho) e ativo (verde) -->
+  <rect x="668" y="172" width="60" height="16" rx="8" fill="#16A34A" opacity=".9"/>
+  <rect x="668" y="220" width="60" height="16" rx="8" fill="#DC2626" opacity=".9"/>
+  <rect x="668" y="268" width="60" height="16" rx="8" fill="#16A34A" opacity=".9"/>
+  <rect x="668" y="316" width="60" height="16" rx="8" fill="#16A34A" opacity=".9"/>
+  <rect x="668" y="364" width="60" height="16" rx="8" fill="#DC2626" opacity=".9"/>
+</svg>

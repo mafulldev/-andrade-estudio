@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Mockup do sistema FAROL: mapa de rota com paradas e lista de entregas">
+  <rect width="800" height="500" fill="#101826"/>
+
+  <!-- topbar -->
+  <rect width="800" height="52" fill="#0D1420"/>
+  <path d="M28 14 L38 40 H18 Z" fill="#22D3EE"/>
+  <circle cx="28" cy="17" r="4" fill="#FBBF24"/>
+  <text x="52" y="34" font-family="Space Grotesk,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#E5EAF5">FAROL</text>
+  <rect x="150" y="16" width="120" height="22" rx="11" fill="none" stroke="#22D3EE" stroke-opacity=".45"/>
+  <rect x="160" y="24" width="100" height="6" rx="3" fill="#22D3EE" opacity=".7"/>
+  <rect x="600" y="14" width="90" height="26" rx="8" fill="#22D3EE"/>
+  <rect x="700" y="14" width="72" height="26" rx="8" fill="none" stroke="#243352"/>
+
+  <!-- KPI row -->
+  <g>
+    <rect x="20" y="66" width="180" height="62" rx="10" fill="#151F33" stroke="#243352"/>
+    <rect x="20" y="66" width="4" height="62" rx="2" fill="#22D3EE"/>
+    <rect x="36" y="80" width="70" height="7" rx="3.5" fill="#8A94AD" opacity=".55"/>
+    <rect x="36" y="96" width="96" height="16" rx="4" fill="#E5EAF5"/>
+    <rect x="212" y="66" width="180" height="62" rx="10" fill="#151F33" stroke="#243352"/>
+    <rect x="212" y="66" width="4" height="62" rx="2" fill="#34D399"/>
+    <rect x="228" y="80" width="70" height="7" rx="3.5" fill="#8A94AD" opacity=".55"/>
+    <rect x="228" y="96" width="60" height="16" rx="4" fill="#34D399"/>
+    <rect x="404" y="66" width="180" height="62" rx="10" fill="#151F33" stroke="#243352"/>
+    <rect x="404" y="66" width="4" height="62" rx="2" fill="#FBBF24"/>
+    <rect x="420" y="80" width="70" height="7" rx="3.5" fill="#8A94AD" opacity=".55"/>
+    <rect x="420" y="96" width="48" height="16" rx="4" fill="#FBBF24"/>
+    <rect x="596" y="66" width="184" height="62" rx="10" fill="#151F33" stroke="#243352"/>
+    <rect x="596" y="66" width="4" height="62" rx="2" fill="#818CF8"/>
+    <rect x="612" y="80" width="70" height="7" rx="3.5" fill="#8A94AD" opacity=".55"/>
+    <rect x="612" y="96" width="84" height="16" rx="4" fill="#E5EAF5"/>
+  </g>
+
+  <!-- mapa (60%) -->
+  <g>
+    <rect x="20" y="142" width="470" height="338" rx="12" fill="#0D1420" stroke="#243352"/>
+    <clipPath id="cm"><rect x="20" y="142" width="470" height="338" rx="12"/></clipPath>
+    <g clip-path="url(#cm)" stroke="#1D2940" fill="none">
+      <path stroke-width="3" d="M80 142V480M150 142V480M220 142V480M290 142V480M360 142V480M430 142V480"/>
+      <path stroke-width="3" d="M20 190H490M20 250H490M20 310H490M20 370H490M20 430H490"/>
+      <path stroke-width="6" opacity=".8" d="M20 452 L200 452 Q230 452 246 428 L330 300 Q342 282 366 282 L490 282"/>
+    </g>
+    <g clip-path="url(#cm)">
+      <polyline points="60,440 150,440 150,370 240,370 240,290 330,290 330,400 420,400 420,250 330,250 330,190 460,190" fill="none" stroke="#22D3EE" stroke-width="10" opacity=".12" stroke-linejoin="round"/>
+      <polyline points="60,440 150,440 150,370 240,370 240,290 330,290 330,400 420,400 420,250 330,250 330,190 460,190" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="48" y="428" width="24" height="24" rx="6" fill="#22D3EE"/>
+      <circle cx="150" cy="440" r="11" fill="#34D399" stroke="#0D1420" stroke-width="3"/>
+      <circle cx="150" cy="370" r="11" fill="#34D399" stroke="#0D1420" stroke-width="3"/>
+      <circle cx="240" cy="370" r="11" fill="#34D399" stroke="#0D1420" stroke-width="3"/>
+      <circle cx="240" cy="290" r="11" fill="#F87171" stroke="#0D1420" stroke-width="3"/>
+      <circle cx="330" cy="290" r="11" fill="#FBBF24" stroke="#0D1420" stroke-width="3"/>
+      <circle cx="330" cy="400" r="16" fill="#FBBF24" opacity=".3"/>
+      <circle cx="330" cy="400" r="11" fill="#FBBF24" stroke="#0D1420" stroke-width="3"/>
+      <circle cx="420" cy="400" r="11" fill="#FBBF24" stroke="#0D1420" stroke-width="3"/>
+      <circle cx="420" cy="250" r="11" fill="#FBBF24" stroke="#0D1420" stroke-width="3"/>
+      <circle cx="330" cy="250" r="11" fill="#FBBF24" stroke="#0D1420" stroke-width="3"/>
+      <circle cx="460" cy="190" r="11" fill="#FBBF24" stroke="#0D1420" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- lista de paradas -->
+  <g>
+    <rect x="504" y="142" width="276" height="76" rx="10" fill="#151F33" stroke="#243352"/>
+    <circle cx="526" cy="166" r="10" fill="#34D399"/>
+    <rect x="546" y="158" width="120" height="8" rx="4" fill="#E5EAF5" opacity=".9"/>
+    <rect x="546" y="174" width="180" height="7" rx="3.5" fill="#8A94AD" opacity=".5"/>
+    <rect x="520" y="192" width="66" height="14" rx="7" fill="#34D399" opacity=".18"/>
+    <rect x="596" y="192" width="66" height="14" rx="7" fill="#243352"/>
+
+    <rect x="504" y="230" width="276" height="76" rx="10" fill="#151F33" stroke="#22D3EE" stroke-opacity=".8"/>
+    <circle cx="526" cy="254" r="10" fill="#FBBF24"/>
+    <rect x="546" y="246" width="132" height="8" rx="4" fill="#E5EAF5" opacity=".9"/>
+    <rect x="546" y="262" width="168" height="7" rx="3.5" fill="#8A94AD" opacity=".5"/>
+    <rect x="520" y="280" width="66" height="14" rx="7" fill="#FBBF24" opacity=".18"/>
+    <rect x="596" y="280" width="66" height="14" rx="7" fill="#243352"/>
+
+    <rect x="504" y="318" width="276" height="76" rx="10" fill="#151F33" stroke="#243352"/>
+    <circle cx="526" cy="342" r="10" fill="#F87171"/>
+    <rect x="546" y="334" width="110" height="8" rx="4" fill="#E5EAF5" opacity=".9"/>
+    <rect x="546" y="350" width="176" height="7" rx="3.5" fill="#8A94AD" opacity=".5"/>
+    <rect x="520" y="368" width="66" height="14" rx="7" fill="#F87171" opacity=".18"/>
+    <rect x="596" y="368" width="90" height="14" rx="7" fill="#243352"/>
+
+    <rect x="504" y="406" width="276" height="74" rx="10" fill="#151F33" stroke="#243352"/>
+    <circle cx="526" cy="430" r="10" fill="#FBBF24"/>
+    <rect x="546" y="422" width="126" height="8" rx="4" fill="#E5EAF5" opacity=".9"/>
+    <rect x="546" y="438" width="160" height="7" rx="3.5" fill="#8A94AD" opacity=".5"/>
+    <rect x="520" y="456" width="66" height="14" rx="7" fill="#FBBF24" opacity=".18"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Mockup do painel COBRE — fintech de cobranças">
+  <rect width="800" height="500" fill="#0B1220"/>
+  <!-- topbar -->
+  <rect x="0" y="0" width="800" height="52" fill="#0B1220"/>
+  <line x1="0" y1="52" x2="800" y2="52" stroke="#1D2A42" stroke-width="2"/>
+  <circle cx="38" cy="26" r="13" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="55 27" stroke-linecap="round" transform="rotate(40 38 26)"/>
+  <rect x="62" y="18" width="86" height="16" rx="4" fill="#E6EAF2" opacity=".9"/>
+  <rect x="560" y="14" width="104" height="24" rx="12" fill="none" stroke="#1D2A42" stroke-width="2"/>
+  <rect x="676" y="12" width="96" height="28" rx="8" fill="#F59E0B"/>
+  <!-- KPIs -->
+  <g>
+    <rect x="24" y="72" width="176" height="86" rx="12" fill="#111A2C" stroke="#1D2A42"/>
+    <rect x="40" y="90" width="72" height="9" rx="4" fill="#8B95A9" opacity=".55"/>
+    <rect x="40" y="112" width="110" height="18" rx="5" fill="#F59E0B"/>
+    <rect x="208" y="72" width="176" height="86" rx="12" fill="#111A2C" stroke="#1D2A42"/>
+    <rect x="224" y="90" width="72" height="9" rx="4" fill="#8B95A9" opacity=".55"/>
+    <rect x="224" y="112" width="82" height="18" rx="5" fill="#F87171"/>
+    <rect x="392" y="72" width="176" height="86" rx="12" fill="#111A2C" stroke="#1D2A42"/>
+    <rect x="408" y="90" width="72" height="9" rx="4" fill="#8B95A9" opacity=".55"/>
+    <rect x="408" y="112" width="98" height="18" rx="5" fill="#34D399"/>
+    <rect x="576" y="72" width="200" height="86" rx="12" fill="#111A2C" stroke="#1D2A42"/>
+    <rect x="592" y="90" width="72" height="9" rx="4" fill="#8B95A9" opacity=".55"/>
+    <rect x="592" y="112" width="66" height="18" rx="5" fill="#E6EAF2"/>
+  </g>
+  <!-- gráfico de fluxo grande -->
+  <rect x="24" y="174" width="500" height="196" rx="12" fill="#111A2C" stroke="#1D2A42"/>
+  <rect x="44" y="192" width="140" height="10" rx="4" fill="#E6EAF2" opacity=".85"/>
+  <g stroke="#1D2A42" stroke-width="1.5">
+    <line x1="44" y1="238" x2="504" y2="238"/><line x1="44" y1="278" x2="504" y2="278"/><line x1="44" y1="318" x2="504" y2="318"/>
+  </g>
+  <path d="M44 330 L104 300 L164 316 L224 274 L284 292 L344 252 L404 268 L444 240 L504 254 L504 350 L44 350 Z" fill="#F59E0B" opacity=".22"/>
+  <path d="M44 330 L104 300 L164 316 L224 274 L284 292 L344 252 L404 268 L444 240 L504 254" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M44 342 L104 322 L164 330 L224 298 L284 310 L344 282 L404 296 L444 266 L504 284 L504 350 L44 350 Z" fill="#2DD4BF" opacity=".28"/>
+  <path d="M44 342 L104 322 L164 330 L224 298 L284 310 L344 282 L404 296 L444 266 L504 284" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="384" y1="200" x2="384" y2="350" stroke="#8B95A9" stroke-width="2" stroke-dasharray="5 6" opacity=".5"/>
+  <!-- coluna lateral: card recuperação + donut -->
+  <rect x="540" y="174" width="236" height="88" rx="12" fill="#132036" stroke="#27395C"/>
+  <rect x="558" y="192" width="96" height="9" rx="4" fill="#34D399" opacity=".8"/>
+  <rect x="558" y="212" width="130" height="18" rx="5" fill="#E6EAF2"/>
+  <rect x="558" y="240" width="150" height="8" rx="4" fill="#8B95A9" opacity=".45"/>
+  <rect x="540" y="274" width="236" height="96" rx="12" fill="#111A2C" stroke="#1D2A42"/>
+  <g transform="translate(596 322)">
+    <circle r="30" fill="none" stroke="#2DD4BF" stroke-width="13" stroke-dasharray="94 95" transform="rotate(-90)"/>
+    <circle r="30" fill="none" stroke="#F59E0B" stroke-width="13" stroke-dasharray="47 142" stroke-dashoffset="-94" transform="rotate(-90)"/>
+    <circle r="30" fill="none" stroke="#7C9CF5" stroke-width="13" stroke-dasharray="28 161" stroke-dashoffset="-141" transform="rotate(-90)"/>
+    <circle r="30" fill="none" stroke="#C084FC" stroke-width="13" stroke-dasharray="19 170" stroke-dashoffset="-169" transform="rotate(-90)"/>
+  </g>
+  <g>
+    <rect x="648" y="298" width="70" height="8" rx="4" fill="#8B95A9" opacity=".6"/>
+    <rect x="648" y="314" width="86" height="8" rx="4" fill="#8B95A9" opacity=".45"/>
+    <rect x="648" y="330" width="60" height="8" rx="4" fill="#8B95A9" opacity=".45"/>
+    <rect x="648" y="346" width="76" height="8" rx="4" fill="#8B95A9" opacity=".3"/>
+  </g>
+  <!-- tabela de cobranças -->
+  <rect x="24" y="386" width="752" height="114" rx="12" fill="#111A2C" stroke="#1D2A42"/>
+  <rect x="44" y="402" width="52" height="16" rx="8" fill="#F59E0B"/>
+  <rect x="104" y="402" width="52" height="16" rx="8" fill="none" stroke="#1D2A42" stroke-width="2"/>
+  <rect x="164" y="402" width="52" height="16" rx="8" fill="none" stroke="#1D2A42" stroke-width="2"/>
+  <rect x="616" y="402" width="140" height="16" rx="8" fill="#0E1626" stroke="#1D2A42"/>
+  <g>
+    <line x1="44" y1="432" x2="756" y2="432" stroke="#1D2A42" stroke-width="1.5"/>
+    <rect x="44" y="442" width="120" height="9" rx="4" fill="#E6EAF2" opacity=".8"/>
+    <rect x="300" y="442" width="46" height="9" rx="4" fill="#8B95A9" opacity=".5"/>
+    <rect x="420" y="440" width="64" height="13" rx="6" fill="#34D399" opacity=".28"/>
+    <rect x="660" y="442" width="70" height="9" rx="4" fill="#2DD4BF"/>
+    <line x1="44" y1="462" x2="756" y2="462" stroke="#1D2A42" stroke-width="1.5"/>
+    <rect x="44" y="472" width="104" height="9" rx="4" fill="#E6EAF2" opacity=".8"/>
+    <rect x="300" y="472" width="46" height="9" rx="4" fill="#8B95A9" opacity=".5"/>
+    <rect x="420" y="470" width="64" height="13" rx="6" fill="#F87171" opacity=".3"/>
+    <rect x="660" y="472" width="70" height="9" rx="4" fill="#F59E0B"/>
+  </g>
+</svg>
