@@ -16,6 +16,15 @@ export type Conceito = {
 
 export const CONCEITOS: Conceito[] = [
   {
+    slug: "iris-atendimento",
+    nome: "ÍRIS",
+    nicho: "Atendimento e suporte",
+    desc: "Central de tickets com triagem automática: intenção, confiança e resposta sugerida. Modo de IA real opcional, rodando no seu navegador.",
+    stack: "JS puro · BM25 · IA opcional no navegador",
+    img: "/trabalhos/iris-atendimento/thumb.svg",
+    tipo: "sistema",
+  },
+  {
     slug: "cobre-cobrancas",
     nome: "COBRE",
     nicho: "Fintech e cobranças",

@@ -1303,3 +1303,27 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* faixa dos sistemas: fecho do capítulo Projetos apontando pros estudos */
+.faixaSistemas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: clamp(34px, 5vh, 56px);
+  padding: clamp(18px, 2.6vh, 26px) clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+}
+
+.faixaSistemasTexto {
+  max-width: 56ch;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.faixaSistemasTexto strong {
+  color: var(--ink);
+  font-weight: 600;
+}

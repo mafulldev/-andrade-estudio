@@ -400,6 +400,16 @@ export default function Home() {
         <CenaProjetoReal className={`${s.cap} ${s.secao}`}>
           <div className={s.miolo}>
             <ProjetoReal />
+            {/* faixa dos sistemas: além dos modelos, as demos funcionais */}
+            <aside className={s.faixaSistemas}>
+              <p className={s.faixaSistemasTexto}>
+                Além dos modelos: <strong>11 sistemas funcionais</strong> no
+                portfólio, com estudo de caso por vertical. CRM, estoque,
+                cobranças, logística, clínica e mais. Entre e use, direto no
+                navegador.
+              </p>
+              <BotaoLinha href="/conceitos">Ver os sistemas</BotaoLinha>
+            </aside>
           </div>
         </CenaProjetoReal>
 

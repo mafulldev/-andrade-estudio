@@ -18,6 +18,91 @@ export type Estudo = {
 };
 
 export const ESTUDOS: Record<string, Estudo> = {
+  "iris-atendimento": {
+    slug: "iris-atendimento",
+    tituloSeo: "Central de atendimento com IA sob medida",
+    descricaoSeo:
+      "ÍRIS: estudo funcional de central de tickets com triagem automática. Intenção, confiança e resposta sugerida em modo determinístico, e IA real opcional rodando 100% no navegador. Use a demonstração.",
+    problema: {
+      titulo: "Toda mensagem igual, respondida do zero, por uma pessoa só.",
+      paragrafos: [
+        "Metade do suporte de uma PME é a mesma pergunta com outras palavras: segunda via, onde está meu pedido, como troco de plano. Cada uma respondida à mão custa minutos, e no WhatsApp a fila não espera.",
+        "Triagem automática resolve a metade repetitiva: classifica a intenção da mensagem, mede a confiança e sugere a resposta pronta. Acima do limiar, o operador só confirma; abaixo, escala para humano. É assim que centrais modernas dobram a capacidade sem dobrar o time.",
+      ],
+    },
+    provas: [
+      {
+        rotulo: "Triagem com intenção e confiança",
+        texto:
+          "Cada ticket chega classificado: intenção detectada, confiança em porcentagem e os três artigos mais próximos da base. Abaixo de 40%, escala para humano.",
+      },
+      {
+        rotulo: "Resposta sugerida de verdade",
+        texto:
+          "O melhor artigo da base vira resposta pronta no composer com um clique. O envio simula a conversa e marca a primeira resposta.",
+      },
+      {
+        rotulo: "Dois modos, rotulados com honestidade",
+        texto:
+          "O padrão é um ranqueador determinístico (BM25), nunca chamado de IA. O modo de IA real é opcional: baixa um modelo aberto de 23 MB que roda 100% no seu aparelho, sem enviar nada a servidor.",
+      },
+      {
+        rotulo: "Fila de operação completa",
+        texto:
+          "Tickets por status, canal e prioridade, com WhatsApp dominante como no Brasil real, KPIs de primeira resposta e taxa de resolução.",
+      },
+      {
+        rotulo: "Fallback que não te deixa na mão",
+        texto:
+          "Sem rede ou com o download falhando, o sistema volta em silêncio ao modo determinístico. A demonstração inteira funciona offline.",
+      },
+    ],
+    decisoes: [
+      {
+        titulo: "IA como opt-in consentido",
+        texto:
+          "Nada baixa sem clique: o botão declara o tamanho e onde roda. É a única exceção ao padrão de zero dependência externa dos 11 sistemas, documentada no próprio código.",
+      },
+      {
+        titulo: "Determinístico por padrão",
+        texto:
+          "Mesma mensagem, mesma intenção, mesma confiança, sempre. Isso torna a triagem testável por código, e honesta: ranqueamento clássico não é vendido como mágica.",
+      },
+      {
+        titulo: "Um arquivo, dados no navegador",
+        texto:
+          "Single-file HTML com estado no armazenamento local, recuperação de corrupção e botão de restaurar, como os outros dez sistemas.",
+      },
+    ],
+    numeros: [
+      {
+        rotulo: "tickets fictícios no seed",
+        valor: "70",
+        medidoEm: "2026-07-02",
+      },
+      {
+        rotulo: "artigos na base de conhecimento",
+        valor: "30",
+        medidoEm: "2026-07-02",
+      },
+      {
+        rotulo: "scripts externos sem consentimento",
+        valor: "0",
+        medidoEm: "2026-07-02",
+      },
+      {
+        rotulo: "largura mínima sem estouro",
+        valor: "375 px",
+        medidoEm: "2026-07-02",
+      },
+    ],
+    prefill: {
+      segmento: "startup",
+      objetivo: "sistema",
+      func: ["integracoes", "admin"],
+    },
+  },
+
   "cobre-cobrancas": {
     slug: "cobre-cobrancas",
     tituloSeo: "Sistema de cobranças sob medida com PIX e boleto",

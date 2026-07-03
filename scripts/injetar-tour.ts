@@ -13,6 +13,44 @@ type Passo = { sel: string; titulo: string; texto: string };
 const RAIZ = join(__dirname, "..");
 
 const PASSOS: Record<string, Passo[]> = {
+  "iris-atendimento": [
+    {
+      sel: '[data-testid="kpi-total"]',
+      titulo: "Tickets abertos",
+      texto:
+        "Recalculado a cada ticket criado, respondido ou resolvido, junto com 1a resposta e taxa de resolucao.",
+    },
+    {
+      sel: '[data-testid="lista-principal"]',
+      titulo: "A fila de atendimento",
+      texto:
+        "Tickets por status, canal e prioridade, com WhatsApp dominante como no Brasil real.",
+    },
+    {
+      sel: '[data-testid="triagem-intencao"]',
+      titulo: "Triagem automatica",
+      texto:
+        "Intencao detectada, confianca em porcentagem e os 3 artigos mais proximos. Abaixo de 40%, escala para humano. Deterministica: mesma mensagem, mesmo resultado.",
+    },
+    {
+      sel: '[data-testid="chat-input"]',
+      titulo: "Resposta sugerida",
+      texto:
+        "O melhor artigo vira resposta pronta com um clique em Usar resposta; o envio entra na conversa.",
+    },
+    {
+      sel: '[data-testid="ia-optin"]',
+      titulo: "IA real, se voce quiser",
+      texto:
+        "Opcional e consentida: baixa ~23 MB e roda 100% no seu aparelho, sem enviar nada a servidor. Sem rede, volta ao modo deterministico sozinho.",
+    },
+    {
+      sel: '[data-testid="restaurar-demo"]',
+      titulo: "Sem medo de mexer",
+      texto:
+        "Isto devolve a demonstracao ao estado original, com os 70 tickets do seed.",
+    },
+  ],
   "vetor-analytics": [
     {
       sel: '[data-testid="kpi-total"]',
