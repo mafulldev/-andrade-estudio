@@ -1,4 +1,4 @@
-# ANDRADE, Estúdio digital
+# ANDRADE, Estudio digital
 
 Plataforma completa do estúdio de Matheus de Andrade: site institucional
 imersivo, Diagnóstico com motor de orçamento determinístico, captação e
