@@ -8,7 +8,8 @@
     "prebuild": "tsx scripts/selftest.ts",
     "build": "next build",
     "start": "next start",
-    "selftest": "tsx scripts/selftest.ts"
+    "selftest": "tsx scripts/selftest.ts",
+    "tour:injetar": "tsx scripts/injetar-tour.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

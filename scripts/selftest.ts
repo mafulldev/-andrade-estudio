@@ -364,10 +364,47 @@ console.log("\nVerificações estáticas da casa:");
   checa("Estudos de caso coerentes com galeria e motor", problemas);
 }
 
+// E11 · Tour guiado nas demos-sistema: bloco entre marcadores, guarda e2e
+// (sob ?e2e=1 o tour nem existe, preservando o smoke) e todo seletor dos
+// passos existe no próprio arquivo (pega typo antes do deploy)
+{
+  const problemas: string[] = [];
+  const sistemas = CONCEITOS.filter((c) => c.tipo === "sistema").map(
+    (c) => c.slug,
+  );
+  for (const slug of sistemas) {
+    const arq = join(RAIZ, "public", "trabalhos", slug, "index.html");
+    if (!existsSync(arq)) continue; // ausência de arquivo é assunto do E9
+    const html = readFileSync(arq, "utf8");
+    if (!html.includes("<!-- tour:inicio -->")) {
+      problemas.push(`${slug}: sem bloco do tour`);
+      continue;
+    }
+    if (!html.includes("TOUR_PASSOS"))
+      problemas.push(`${slug}: sem TOUR_PASSOS`);
+    if (!html.includes('q.has("e2e")'))
+      problemas.push(`${slug}: tour sem guarda e2e`);
+    const bloco = html.slice(
+      html.indexOf("<!-- tour:inicio -->"),
+      html.indexOf("<!-- tour:fim -->"),
+    );
+    for (const m of bloco.matchAll(/"sel":"((?:[^"\\]|\\.)*)"/g)) {
+      const sel = m[1].replace(/\\"/g, '"');
+      const ok = sel.startsWith("#")
+        ? html.includes(`id="${sel.slice(1)}"`)
+        : /^\[data-testid="([^"]+)"\]$/.test(sel)
+          ? html.includes(`data-testid="${sel.slice(14, -2)}"`)
+          : true;
+      if (!ok) problemas.push(`${slug}: passo aponta pra "${sel}" inexistente`);
+    }
+  }
+  checa("Tour das demos com guarda e2e e seletores válidos", problemas);
+}
+
 if (falhasEstaticas > 0) {
   console.log(
     `\n${falhasEstaticas} verificação(ões) estática(s) em FAIL. Nada é entregue com FAIL.`,
   );
   process.exit(1);
 }
-console.log("Estático: 10 de 10 em PASS.");
+console.log("Estático: 11 de 11 em PASS.");
