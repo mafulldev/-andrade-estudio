@@ -287,10 +287,11 @@ console.log("\nVerificações estáticas da casa:");
 }
 
 // E9 · Galeria de conceitos: todo card aponta para arquivo que existe
-// (protege contra slug sem site publicado e thumbnail local quebrada)
+// (protege contra slug sem site publicado e thumbnail local quebrada;
+// a fonte do array é lib/conceitos.ts, compartilhada com /conceitos/[slug])
 {
   const problemas: string[] = [];
-  const galeria = ler(join(RAIZ, "app", "conceitos", "page.tsx"));
+  const galeria = ler(join(RAIZ, "lib", "conceitos.ts"));
   const slugs = [...galeria.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
   if (slugs.length === 0) problemas.push("nenhum slug encontrado na galeria");
   for (const s of slugs) {
