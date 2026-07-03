@@ -13,6 +13,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
+import { useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Header from "@/components/Header";
@@ -25,6 +26,7 @@ import {
   IcoSetaDireita,
 } from "@/components/Icones";
 import { trackEvento } from "@/lib/eventos";
+import { ESTUDOS } from "@/lib/estudos";
 import {
   avaliar,
   DISCLAIMER,
@@ -322,6 +324,25 @@ export default function Consultor() {
       "color: oklch(0.8 0.11 88); font-family: monospace;",
     );
   }, []);
+
+  // prefill vindo das páginas de estudo (?vertical=<slug>): preenche
+  // segmento, objetivo e func (nunca prazo/investimento, que são do
+  // cliente) e pula para "Para quando?". Só em efeito pós-montagem
+  // (nunca no estado inicial) para não divergir da hidratação; slug fora
+  // da whitelist de ESTUDOS é ignorado em silêncio.
+  const vertical = useSearchParams().get("vertical");
+  useEffect(() => {
+    const estudo = vertical ? ESTUDOS[vertical] : undefined;
+    if (!estudo) return;
+    setRespostas({
+      segmento: estudo.prefill.segmento,
+      objetivo: estudo.prefill.objetivo,
+      func: [...estudo.prefill.func],
+    });
+    setEtapa(3);
+    trackEvento("diagnostico_prefill", { vertical });
+    mostrarToast("Briefing pré-preenchido a partir do estudo. Revise e siga.");
+  }, [vertical]);
 
   // abertura própria de 1.2s, no padrão useGSAP com cleanup automático
   useGSAP(

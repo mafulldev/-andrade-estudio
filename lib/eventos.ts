@@ -12,6 +12,7 @@ export const TIPOS_EVENTO = [
   "link_copiado",
   "demo_view",
   "demo_quero_click",
+  "diagnostico_prefill",
 ] as const;
 
 export type TipoEvento = (typeof TIPOS_EVENTO)[number];

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Consultor from "@/components/diagnostico/Consultor";
 
@@ -28,7 +29,11 @@ export default function PaginaDiagnostico() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Consultor />
+      {/* Suspense obrigatório: o Consultor lê useSearchParams (prefill
+          ?vertical= vindo das páginas de estudo) e sem boundary o build cai */}
+      <Suspense fallback={null}>
+        <Consultor />
+      </Suspense>
     </>
   );
 }
