@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     rota("/", 1),
     rota("/diagnostico", 0.9),
+    rota("/pedido", 0.8),
     rota("/conceitos", 0.7),
     ...Object.keys(ESTUDOS).map((slug) => rota(`/conceitos/${slug}`, 0.6)),
     rota("/demos/brasa", 0.6),

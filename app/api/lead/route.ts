@@ -10,7 +10,11 @@ import { avaliar, type Funcionalidade, type Respostas } from "@/lib/motor";
 import { pontuar } from "@/lib/scoring";
 import { supabaseAdmin } from "@/lib/supabase";
 import { validarTurnstile } from "@/lib/turnstile";
-import { enviarEstimativaLead, enviarNotificacaoInterna } from "@/lib/emails";
+import {
+  enviarConfirmacaoPedido,
+  enviarEstimativaLead,
+  enviarNotificacaoInterna,
+} from "@/lib/emails";
 import { notificarTelegram } from "@/lib/telegram";
 import { checarLimite } from "@/lib/ratelimit";
 import {
@@ -56,6 +60,49 @@ const INVESTIMENTOS = new Set([
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TEMPO_MINIMO_MS = 4000;
+
+// Pedido self-service de modelo: briefing expresso que vira as notas do
+// lead no mini-CRM. A whitelist trava nos 5 modelos publicados.
+const MODELOS_PEDIDO = new Set(["brasa", "vitta", "foro", "prumo", "solar"]);
+
+type Briefing = {
+  modelo: string;
+  nomeNegocio: string;
+  slogan: string | null;
+  descricao: string | null;
+  email: string | null;
+};
+
+function validarBriefing(bruto: unknown): Briefing | null {
+  if (typeof bruto !== "object" || bruto === null) return null;
+  const b = bruto as Record<string, unknown>;
+  const modelo =
+    typeof b.modelo === "string" && MODELOS_PEDIDO.has(b.modelo)
+      ? b.modelo
+      : null;
+  const nomeNegocio = texto(b.nomeNegocio, 120);
+  if (!modelo || !nomeNegocio) return null;
+  const email = texto(b.email, 200);
+  if (email && !EMAIL_RE.test(email)) return null;
+  return {
+    modelo,
+    nomeNegocio,
+    slogan: texto(b.slogan, 160),
+    descricao: texto(b.descricao, 600),
+    email,
+  };
+}
+
+function notasDoPedido(b: Briefing): string {
+  const linhas = [
+    `PEDIDO DE MODELO: ${b.modelo.toUpperCase()}`,
+    `Negócio: ${b.nomeNegocio}`,
+  ];
+  if (b.slogan) linhas.push(`Slogan: ${b.slogan}`);
+  if (b.descricao) linhas.push(`Descrição: ${b.descricao}`);
+  if (b.email) linhas.push(`E-mail p/ confirmação: ${b.email}`);
+  return linhas.join("\n");
+}
 
 function erroJson(status: number, mensagem: string) {
   return NextResponse.json({ ok: false, erro: mensagem }, { status });
@@ -155,6 +202,18 @@ async function acaoCriar(req: NextRequest, c: Record<string, unknown>) {
   const humano = await validarTurnstile(token, ip);
   if (!humano) return erroJson(403, "Verificação anti-spam falhou.");
 
+  // pedido de modelo: briefing validado vira as notas do lead; origem
+  // "pedido-<modelo>" exige briefing coerente e contato de WhatsApp
+  const origem = texto(c.origem, 60) ?? "diagnostico";
+  const ehPedido = origem.startsWith("pedido");
+  const briefing = ehPedido ? validarBriefing(c.briefing) : null;
+  if (ehPedido) {
+    if (!briefing) return erroJson(400, "Briefing do pedido inválido.");
+    if (!contato || contatoTipo !== "whatsapp") {
+      return erroJson(400, "Pedido de modelo exige contato de WhatsApp.");
+    }
+  }
+
   // o motor roda no servidor: o cliente nunca dita números
   const aval = avaliar(respostas);
   const { score, temperatura } = pontuar(respostas, aval.caminho, !!contato);
@@ -184,7 +243,8 @@ async function acaoCriar(req: NextRequest, c: Record<string, unknown>) {
         score,
         temperatura,
         consentimento,
-        origem: texto(c.origem, 60) ?? "diagnostico",
+        origem,
+        ...(briefing ? { notas: notasDoPedido(briefing) } : {}),
       })
       .select("id, numero, created_at")
       .single();
@@ -222,12 +282,28 @@ async function acaoCriar(req: NextRequest, c: Record<string, unknown>) {
   const tarefas: Promise<void>[] = [
     enviarNotificacaoInterna(resumoInterno),
     notificarTelegram(
-      `Novo lead ${temperatura.toUpperCase()}${numero ? ` (Nº ${numero})` : ""}\n` +
-        `${nome ?? "Anônimo"} · ${ROTULO_SEGMENTO[respostas.segmento]}\n` +
-        `${faixaPorExtenso(aval.faixaMin, aval.faixaMax)} · score ${score}` +
-        (contato ? `\nContato: ${contato} (${contatoTipo})` : ""),
+      briefing
+        ? `NOVO PEDIDO de modelo (Nº ${numero ?? "?"})\n` +
+            `${briefing.modelo.toUpperCase()} para "${briefing.nomeNegocio}"\n` +
+            `${nome ?? "Anônimo"} · WhatsApp: ${contato}\n` +
+            `Próximo passo: confirmar detalhes e enviar o PIX do sinal.`
+        : `Novo lead ${temperatura.toUpperCase()}${numero ? ` (Nº ${numero})` : ""}\n` +
+            `${nome ?? "Anônimo"} · ${ROTULO_SEGMENTO[respostas.segmento]}\n` +
+            `${faixaPorExtenso(aval.faixaMin, aval.faixaMax)} · score ${score}` +
+            (contato ? `\nContato: ${contato} (${contatoTipo})` : ""),
     ),
   ];
+  if (briefing?.email) {
+    tarefas.push(
+      enviarConfirmacaoPedido({
+        para: briefing.email,
+        nome,
+        numero,
+        modelo: briefing.modelo.toUpperCase(),
+        nomeNegocio: briefing.nomeNegocio,
+      }),
+    );
+  }
   if (contato && contatoTipo === "email") {
     tarefas.push(
       enviarEstimativaLead({

@@ -95,6 +95,62 @@ export async function enviarEstimativaLead(d: DadosEstimativa): Promise<void> {
   if (error) console.log("[emails] falha na estimativa:", error.message);
 }
 
+// entrada de usuário nunca entra crua no HTML do e-mail
+function escaparHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export type DadosPedido = {
+  para: string;
+  nome?: string | null;
+  numero: number | null;
+  modelo: string;
+  nomeNegocio: string;
+};
+
+// Confirmação do pedido de modelo: o cliente escolheu um dos cinco modelos
+// e preencheu o briefing expresso. Próximos passos honestos: confirmação no
+// WhatsApp (com o PIX do sinal) e prévia em 1 dia útil após a confirmação.
+export async function enviarConfirmacaoPedido(d: DadosPedido): Promise<void> {
+  const cliente = resend();
+  if (!cliente) return;
+
+  const titulo = d.numero
+    ? `Pedido recebido, Nº ${d.numero}: modelo ${d.modelo}`
+    : `Pedido recebido: modelo ${d.modelo}`;
+  const primeiroNome = d.nome ? escaparHtml(d.nome.split(" ")[0]) : null;
+  const saudacao = primeiroNome ? `Olá, ${primeiroNome}.` : "Olá.";
+  const negocio = escaparHtml(d.nomeNegocio);
+
+  const html = moldura(`
+    <h1 style="${estiloTitulo}">${titulo}</h1>
+    <p style="${estiloTexto}">${saudacao} Seu pedido do modelo <strong>${d.modelo}</strong> para <strong>${negocio}</strong> chegou aqui no estúdio. O que acontece agora:</p>
+    <div style="${estiloDestaque}">
+      1. Eu te chamo no seu WhatsApp em horário comercial para confirmar os
+      detalhes e enviar os dados do sinal (PIX).<br><br>
+      2. Com o sinal e o conteúdo confirmados, você recebe a <strong>prévia
+      navegável em até 1 dia útil</strong>.<br><br>
+      3. Uma rodada de ajustes inclusa e o site é publicado, com o código e o
+      domínio no seu nome.
+    </div>
+    <p style="${estiloTexto}">Nada é cobrado antes da nossa conversa. Se preferir adiantar, é só responder este e-mail ou chamar no WhatsApp.</p>
+  `);
+
+  const { error } = await cliente.emails.send({
+    from: REMETENTE,
+    replyTo: process.env.ADMIN_EMAIL,
+    to: d.para,
+    subject: titulo,
+    html,
+  });
+  if (error)
+    console.log("[emails] falha na confirmação de pedido:", error.message);
+}
+
 export type DadosFollowUp = {
   para: string;
   nome?: string | null;
