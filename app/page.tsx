@@ -733,6 +733,8 @@ export default function Home() {
                   Projetos
                 </a>
                 <Link href="/diagnostico">Diagnóstico</Link>
+                <Link href="/pedido">Pedir um modelo</Link>
+                <Link href="/conceitos">Conceitos</Link>
                 <a href="#cap-investimento" data-rolar="#cap-investimento">
                   Investimento
                 </a>

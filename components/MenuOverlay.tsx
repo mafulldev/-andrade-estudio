@@ -25,6 +25,7 @@ const ITENS: { num: string; rotulo: string; hash?: string; href?: string }[] = [
   { num: "07", rotulo: "Investimento", hash: "#cap-investimento" },
   { num: "08", rotulo: "Contato", hash: "#cap-final" },
   { num: "09", rotulo: "Conceitos", href: "/conceitos" },
+  { num: "10", rotulo: "Pedir um modelo", href: "/pedido" },
 ];
 
 const EMAIL = "ma.fulldev@gmail.com";

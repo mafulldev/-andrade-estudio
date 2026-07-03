@@ -53,6 +53,18 @@ const COMANDOS: Comando[] = [
     rota: "/diagnostico",
   },
   {
+    id: "pedido",
+    grupo: "Navegar",
+    rotulo: "Pedir um modelo, site em 1 dia útil",
+    rota: "/pedido",
+  },
+  {
+    id: "conceitos",
+    grupo: "Navegar",
+    rotulo: "Conceitos, sistemas e estudos",
+    rota: "/conceitos",
+  },
+  {
     id: "estudio",
     grupo: "Navegar",
     rotulo: "O estúdio",
