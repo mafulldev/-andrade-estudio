@@ -50,10 +50,34 @@
   gap: clamp(14px, 1.6vw, 24px);
 }
 
+.item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* link irmão do card: abre o HTML da demo sem passar pelo estudo */
+.linkDemo {
+  align-self: start;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-soft);
+  transition: color 0.4s var(--ease);
+}
+
+.linkDemo:hover,
+.linkDemo:focus-visible {
+  color: var(--ink);
+}
+
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
+  flex: 1;
   height: 100%;
   overflow: hidden;
   border: 1px solid var(--line-soft);

@@ -6,6 +6,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { avaliar, type Respostas } from "../lib/motor";
+import { CONCEITOS } from "../lib/conceitos";
+import { ESTUDOS } from "../lib/estudos";
 
 let falhas = 0;
 
@@ -305,10 +307,67 @@ console.log("\nVerificações estáticas da casa:");
   checa("Galeria de conceitos aponta para arquivos existentes", problemas);
 }
 
+// E10 · Estudos de caso: bijeção sistemas↔estudos, prefill com literais
+// válidos do motor e todo número datado (import real, não regex; o tsx
+// transpila sem type-check, então a validação de runtime é a garantia)
+{
+  const problemas: string[] = [];
+  const sistemas = CONCEITOS.filter((c) => c.tipo === "sistema").map(
+    (c) => c.slug,
+  );
+  const estudos = Object.keys(ESTUDOS);
+  for (const s of sistemas) {
+    if (!estudos.includes(s)) problemas.push(`sistema "${s}" sem estudo`);
+  }
+  for (const e of estudos) {
+    if (!sistemas.includes(e)) problemas.push(`estudo "${e}" sem sistema`);
+    if (ESTUDOS[e].slug !== e)
+      problemas.push(`estudo "${e}" com slug divergente`);
+  }
+  const SEGMENTOS = [
+    "restaurante",
+    "saude",
+    "advocacia",
+    "servicos",
+    "imobiliario",
+    "loja",
+    "startup",
+    "outro",
+  ];
+  const OBJETIVOS = [
+    "vender",
+    "contatos",
+    "presenca",
+    "agendamentos",
+    "sistema",
+  ];
+  const FUNCS = [
+    "pagamentos",
+    "agendamento",
+    "membros",
+    "blogSeo",
+    "multiIdioma",
+    "integracoes",
+    "admin",
+  ];
+  for (const e of Object.values(ESTUDOS)) {
+    if (!SEGMENTOS.includes(e.prefill.segmento))
+      problemas.push(`${e.slug}: segmento "${e.prefill.segmento}" inválido`);
+    if (!OBJETIVOS.includes(e.prefill.objetivo))
+      problemas.push(`${e.slug}: objetivo "${e.prefill.objetivo}" inválido`);
+    for (const f of e.prefill.func)
+      if (!FUNCS.includes(f)) problemas.push(`${e.slug}: func "${f}" inválida`);
+    for (const n of e.numeros)
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(n.medidoEm))
+        problemas.push(`${e.slug}: número "${n.rotulo}" sem medidoEm datado`);
+  }
+  checa("Estudos de caso coerentes com galeria e motor", problemas);
+}
+
 if (falhasEstaticas > 0) {
   console.log(
     `\n${falhasEstaticas} verificação(ões) estática(s) em FAIL. Nada é entregue com FAIL.`,
   );
   process.exit(1);
 }
-console.log("Estático: 9 de 9 em PASS.");
+console.log("Estático: 10 de 10 em PASS.");

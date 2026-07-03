@@ -1,0 +1,212 @@
+/* Página de estudo de caso de um sistema demonstrativo, no sistema SOLACE.
+   Espelha a galeria (hairlines, serif, tokens OKLCH), com grid de números
+   no espírito dos FATOS da home e thumb autoral como abertura visual. */
+
+.pagina {
+  min-height: 100svh;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--respiro) var(--margem);
+}
+
+.cabeca {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  max-width: var(--medida);
+  margin-bottom: clamp(34px, 5vh, 60px);
+}
+
+.cabeca .monograma {
+  margin-bottom: 14px;
+}
+
+.trilha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.trilha a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-soft);
+  transition: color 0.4s var(--ease);
+}
+
+.trilha a:hover,
+.trilha a:focus-visible {
+  color: var(--ink);
+}
+
+.titulo {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  max-width: 18ch;
+}
+
+.tagHonesta {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.figura {
+  margin: 0 0 clamp(40px, 7vh, 80px);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.figura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.85) contrast(1.02);
+}
+
+.secao {
+  max-width: var(--medida);
+  margin-bottom: clamp(44px, 7vh, 88px);
+}
+
+.secao .eyebrow {
+  margin-bottom: 18px;
+}
+
+.secaoTitulo {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  margin-bottom: 16px;
+}
+
+.paragrafo {
+  margin-top: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.provas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.prova {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.prova:first-child {
+  border-top: 1px solid var(--line-soft);
+}
+
+.prova svg {
+  margin-top: 3px;
+  color: var(--warm);
+}
+
+.provaRotulo {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.provaTexto {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.decisoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+
+.decisao {
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  padding: 20px;
+}
+
+.decisaoTitulo {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.decisaoTexto {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.92rem;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+
+.numero {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.numeroValor {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1;
+}
+
+.numeroRotulo {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.numeroData {
+  margin-top: 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(18px, 3vw, 34px);
+  padding: clamp(26px, 4vh, 44px) 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: clamp(40px, 6vh, 72px);
+}
+
+.ctaNota {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}

@@ -16,9 +16,14 @@ export const metadata: Metadata = {
 
 function CartaoConceito({ c }: { c: Conceito }) {
   const sistema = c.tipo === "sistema";
+  // sistema: o card leva ao ESTUDO (/conceitos/<slug>); a demo direta vira
+  // link irmão abaixo (nunca âncora aninhada). site: direto pro HTML.
+  const destino = sistema
+    ? `/conceitos/${c.slug}`
+    : `/trabalhos/${c.slug}/index.html`;
   return (
-    <li>
-      <a className={s.card} href={`/trabalhos/${c.slug}/index.html`}>
+    <li className={s.item}>
+      <a className={s.card} href={destino}>
         <span className={s.thumbWrap}>
           {c.img.endsWith(".svg") ? (
             /* thumb.svg autoral dos sistemas: <img> comum, fora do otimizador */
@@ -48,7 +53,7 @@ function CartaoConceito({ c }: { c: Conceito }) {
           <p className={s.desc}>{c.desc}</p>
           <span className={s.stack}>{c.stack}</span>
           <span className={s.ver} aria-hidden="true">
-            {sistema ? "Usar a demonstração" : "Ver ao vivo"}
+            {sistema ? "Ver o estudo e a demo" : "Ver ao vivo"}
             <svg
               viewBox="0 0 24 24"
               width="13"
@@ -66,6 +71,15 @@ function CartaoConceito({ c }: { c: Conceito }) {
           </span>
         </span>
       </a>
+      {sistema && (
+        <a
+          className={s.linkDemo}
+          href={`/trabalhos/${c.slug}/index.html`}
+          aria-label={`Abrir a demonstração de ${c.nome} direto`}
+        >
+          Abrir a demo direto
+        </a>
+      )}
     </li>
   );
 }
