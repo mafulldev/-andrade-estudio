@@ -456,7 +456,6 @@ export default function Home() {
                 </p>
                 <BotaoLinha
                   href="https://pareo.andradestudio.dev.br"
-                  externo
                   cursor="ABRIR"
                 >
                   Ver o PÁREO no ar
