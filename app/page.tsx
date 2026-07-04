@@ -440,7 +440,7 @@ export default function Home() {
               </div>
               <div className={s.pareoCorpo}>
                 <span className={`label ${s.pareoSelo}`}>
-                  Produto próprio · em construção
+                  Produto próprio · no ar
                 </span>
                 <h3 className={s.pareoTitulo}>
                   PÁREO. O edital, lido antes de você abrir o PDF.
@@ -452,9 +452,15 @@ export default function Home() {
                   pública por edital, direto dos dados oficiais.
                 </p>
                 <p className={`mudo ${s.pareoNota}`}>
-                  Em desenvolvimento aberto no estúdio. Santa Catarina primeiro,
-                  o Brasil na sequência.
+                  No ar com Santa Catarina; o Brasil na sequência.
                 </p>
+                <BotaoLinha
+                  href="https://pareo.andradestudio.dev.br"
+                  externo
+                  cursor="ABRIR"
+                >
+                  Ver o PÁREO no ar
+                </BotaoLinha>
               </div>
             </aside>
             {/* faixa dos sistemas: além dos modelos, as demos funcionais */}
