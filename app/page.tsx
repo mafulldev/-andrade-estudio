@@ -400,68 +400,6 @@ export default function Home() {
         <CenaProjetoReal className={`${s.cap} ${s.secao}`}>
           <div className={s.miolo}>
             <ProjetoReal />
-            {/* PÁREO: segundo produto autoral, em construção. A arte é uma
-                gazeta hairline (réguas + carimbo), tokens da casa. */}
-            <aside className={s.pareo} aria-label="PÁREO, produto próprio">
-              <div className={s.pareoArte} aria-hidden="true">
-                <svg
-                  viewBox="0 0 300 170"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                >
-                  <line x1="10" y1="18" x2="290" y2="18" />
-                  <line x1="10" y1="24" x2="290" y2="24" />
-                  <line x1="10" y1="52" x2="180" y2="52" />
-                  <line x1="10" y1="66" x2="230" y2="66" />
-                  <line x1="10" y1="80" x2="160" y2="80" />
-                  <line x1="10" y1="108" x2="290" y2="108" />
-                  <line x1="10" y1="122" x2="200" y2="122" />
-                  <line x1="10" y1="136" x2="250" y2="136" />
-                  <rect
-                    x="206"
-                    y="42"
-                    width="76"
-                    height="50"
-                    rx="4"
-                    className={s.pareoCarimbo}
-                    transform="rotate(-7 244 67)"
-                  />
-                  <text
-                    x="244"
-                    y="72"
-                    textAnchor="middle"
-                    className={s.pareoCarimboTexto}
-                    transform="rotate(-7 244 67)"
-                  >
-                    NO PÁREO
-                  </text>
-                </svg>
-              </div>
-              <div className={s.pareoCorpo}>
-                <span className={`label ${s.pareoSelo}`}>
-                  Produto próprio · no ar
-                </span>
-                <h3 className={s.pareoTitulo}>
-                  PÁREO. O edital, lido antes de você abrir o PDF.
-                </h3>
-                <p className={s.pareoTexto}>
-                  Um agente que acompanha o PNCP todos os dias, cruza cada
-                  licitação com o CNPJ do cliente e entrega o dossiê de decisão:
-                  exigências, riscos e prazos, citando a página. Uma página
-                  pública por edital, direto dos dados oficiais.
-                </p>
-                <p className={`mudo ${s.pareoNota}`}>
-                  No ar com Santa Catarina; o Brasil na sequência.
-                </p>
-                <BotaoLinha
-                  href="https://pareo.andradestudio.dev.br"
-                  cursor="ABRIR"
-                >
-                  Ver o PÁREO no ar
-                </BotaoLinha>
-              </div>
-            </aside>
             {/* faixa dos sistemas: além dos modelos, as demos funcionais */}
             <aside className={s.faixaSistemas}>
               <p className={s.faixaSistemasTexto}>
