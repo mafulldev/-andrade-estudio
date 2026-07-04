@@ -54,6 +54,20 @@ const SECOES: { titulo: string; corpo: string[] }[] = [
     ],
   },
   {
+    titulo: "Transferência internacional",
+    corpo: [
+      "O banco de dados fica no Brasil (Supabase, região de São Paulo). Ainda assim, alguns operadores processam dados em servidores fora do país, majoritariamente nos Estados Unidos: Vercel (hospedagem), Resend (e-mail) e Cloudflare (Turnstile).",
+      "A salvaguarda dessas transferências são as cláusulas de proteção de dados nos contratos com cada operador, na linha exigida pela LGPD e pelas resoluções da ANPD sobre transferência internacional.",
+    ],
+  },
+  {
+    titulo: "Cookies",
+    corpo: [
+      "O site usa apenas cookies estritamente necessários: um que guarda a sua preferência de tema (claro ou escuro) e, quando alguém acessa o painel interno do estúdio, o cookie de sessão do login. Nenhum cookie de rastreamento, de publicidade ou de analytics de terceiros é usado.",
+      "Como não há cookie não essencial, não existe banner de consentimento para aceitar. Você pode apagar os cookies a qualquer momento nas configurações do seu navegador.",
+    ],
+  },
+  {
     titulo: "Seus direitos e o canal de exclusão",
     corpo: [
       "Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, sem justificativa, escrevendo para o e-mail do estúdio. O pedido é atendido em até 7 dias úteis.",
@@ -84,8 +98,8 @@ export default function PaginaPrivacidade() {
             Política de privacidade.
           </h1>
           <p className="mudo">
-            Em vigor desde junho de 2026. Escrita para ser lida, não para
-            assustar.
+            Versão 2, em vigor desde julho de 2026. Escrita para ser lida, não
+            para assustar.
           </p>
         </div>
 
@@ -134,6 +148,11 @@ export default function PaginaPrivacidade() {
           </h2>
           <p className="mudo" style={{ fontSize: 15.5 }}>
             Matheus de Andrade, ANDRADE Estúdio digital. Sumaré, SP.
+          </p>
+          <p className="mudo" style={{ fontSize: 15.5 }}>
+            Como agente de tratamento de pequeno porte (Resolução ANPD nº
+            2/2022), o estúdio está dispensado de indicar um encarregado formal,
+            mas mantém este canal direto para qualquer questão sobre seus dados.
           </p>
           <a
             href={`mailto:${EMAIL}`}
