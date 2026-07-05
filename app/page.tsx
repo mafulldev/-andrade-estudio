@@ -4,6 +4,7 @@
 // pelo Maestro. Caps 04 a 06 e a coda estão em fluxo editorial provisório
 // (coreografias completas chegam na etapa 3). Conteúdo 100% honesto.
 
+import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Figura from "@/components/Figura";
@@ -40,6 +41,16 @@ import Magnetico from "@/components/Magnetico";
 import AssinaturaAndrade from "@/components/AssinaturaAndrade";
 import { IcoSetaDiagonal, IcoSetaDireita } from "@/components/Icones";
 import s from "./page.module.css";
+
+// Description própria da home (mais específica que a genérica do layout).
+// NOTA: por ora a metadata do site é emitida no body (não no <head>) porque o
+// layout usa <head> manual dentro de um layout async — o React 19 iça no
+// cliente, então Google/JS enxergam, mas scrapers sem JS não. Corrigir isso é
+// um refactor do head/tema com risco de FOUC (follow-up com verificação visual).
+export const metadata: Metadata = {
+  description:
+    "Estúdio digital de Matheus de Andrade: sites e plataformas sob assinatura, do briefing ao deploy, com orçamento instantâneo pelo diagnóstico. Sumaré, SP, remoto para o Brasil inteiro.",
+};
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const WHATSAPP = "https://wa.me/5519971460099";
@@ -507,7 +518,12 @@ export default function Home() {
             <div className={s.fatos}>
               {FATOS.map((f) => (
                 <div className={s.fato} key={f.rotulo} data-fato>
-                  <span className={s.fatoNumero} data-fato-numero>
+                  <span
+                    className={s.fatoNumero}
+                    data-fato-numero
+                    role="img"
+                    aria-label={`${f.numero}${f.sufixo}`}
+                  >
                     {f.numero}
                     {f.sufixo}
                   </span>

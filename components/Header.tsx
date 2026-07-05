@@ -15,8 +15,12 @@ export default function Header() {
   return (
     <>
       <header className="cab">
-        <Link href="/" className="cab-wordmark" aria-label="ANDRADE, voltar ao início">
-          A N D R A D E
+        <Link
+          href="/"
+          className="cab-wordmark"
+          aria-label="ANDRADE, voltar ao início"
+        >
+          ANDRADE
         </Link>
         <div className="cab-acoes">
           <ToggleTema />

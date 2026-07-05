@@ -40,20 +40,34 @@ export default function Cena05Estudio({
               const numero = fato.querySelector("[data-fato-numero]");
               const rotulo = fato.querySelector("[data-fato-rotulo]");
               if (numero) {
-                odometro(numero, { trigger: fato, start: "top 80%", once: true }, { delay: (i % 3) * 0.07 });
+                odometro(
+                  numero,
+                  { trigger: fato, start: "top 80%", once: true },
+                  { delay: (i % 3) * 0.07 },
+                );
               }
               if (rotulo) {
-                scramble(rotulo, { trigger: fato, start: "top 80%", once: true }, { delay: 0.2 + (i % 3) * 0.07 });
+                scramble(
+                  rotulo,
+                  { trigger: fato, start: "top 80%", once: true },
+                  { delay: 0.2 + (i % 3) * 0.07 },
+                );
               }
             });
 
             // princípios: palavra a palavra no scrub
             q("[data-principio] blockquote").forEach((quote) => {
-              const split = new SplitText(quote, { type: "words" });
+              // aria: "none" — sem isso o SplitText põe aria-label no
+              // <blockquote> (atributo proibido nele); as palavras seguem
+              // legíveis para leitor de tela sem o label proibido.
+              const split = new SplitText(quote, {
+                type: "words",
+                aria: "none",
+              });
               splits.push(split);
               gsap.fromTo(
                 split.words,
-                { opacity: 0.12 },
+                { opacity: 0.5 },
                 {
                   opacity: 1,
                   ease: "none",
@@ -78,7 +92,11 @@ export default function Cena05Estudio({
                   drawSVG: "100%",
                   duration: 0.85,
                   ease: "andrade",
-                  scrollTrigger: { trigger: rubrica, start: "top 80%", once: true },
+                  scrollTrigger: {
+                    trigger: rubrica,
+                    start: "top 80%",
+                    once: true,
+                  },
                 },
               );
             }
@@ -98,7 +116,11 @@ export default function Cena05Estudio({
                     y: 0,
                     duration: 0.85,
                     ease: "andrade",
-                    scrollTrigger: { trigger: alvo, start: "top 85%", once: true },
+                    scrollTrigger: {
+                      trigger: alvo,
+                      start: "top 85%",
+                      once: true,
+                    },
                   },
                 );
               });
