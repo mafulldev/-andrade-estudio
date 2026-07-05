@@ -9,6 +9,7 @@ const EMAIL = "ma.fulldev@gmail.com";
 export default function RodapeLegal() {
   return (
     <footer
+      aria-label="Identificação legal"
       style={{
         borderTop: "1px solid var(--hairline)",
         margin: "clamp(48px, 8vh, 96px) auto 0",

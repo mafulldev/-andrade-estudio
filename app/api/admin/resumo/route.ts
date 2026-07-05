@@ -8,7 +8,10 @@ import { supabaseAdmin } from "@/lib/supabase";
 export async function GET(req: NextRequest) {
   const auth = await autenticarAdmin(req);
   if (!auth.ok) {
-    return NextResponse.json({ ok: false, erro: auth.mensagem }, { status: auth.status });
+    return NextResponse.json(
+      { ok: false, erro: auth.mensagem },
+      { status: auth.status },
+    );
   }
   const sb = supabaseAdmin()!;
   const desde = new Date(Date.now() - 30 * 86400000).toISOString();
@@ -19,7 +22,10 @@ export async function GET(req: NextRequest) {
     .gte("created_at", desde)
     .limit(2000);
   if (error) {
-    return NextResponse.json({ ok: false, erro: "Falha ao consultar leads." }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, erro: "Falha ao consultar leads." },
+      { status: 500 },
+    );
   }
 
   const contarEvento = async (tipo: string) => {
@@ -37,7 +43,30 @@ export async function GET(req: NextRequest) {
     contarEvento("whatsapp_click"),
   ]);
 
-  const porTemperatura: Record<string, number> = { quente: 0, morno: 0, frio: 0 };
+  // funil por pergunta: quantos completaram cada uma das 5 perguntas (evento
+  // etapa_concluida com meta.etapa 1..5; a 6a etapa, identificacao, vira o
+  // resultado_gerado ja contado acima). Mostra ONDE o diagnostico perde gente.
+  const contarEtapa = async (n: number) => {
+    const { count } = await sb
+      .from("eventos")
+      .select("id", { count: "exact", head: true })
+      .eq("tipo", "etapa_concluida")
+      .eq("meta->>etapa", String(n))
+      .gte("created_at", desde);
+    return count ?? 0;
+  };
+  const funilEtapas = await Promise.all(
+    [1, 2, 3, 4, 5].map(async (etapa) => ({
+      etapa,
+      count: await contarEtapa(etapa),
+    })),
+  );
+
+  const porTemperatura: Record<string, number> = {
+    quente: 0,
+    morno: 0,
+    frio: 0,
+  };
   const porSegmento: Record<string, number> = {};
   const porStatus: Record<string, number> = {};
   let identificados = 0;
@@ -60,5 +89,6 @@ export async function GET(req: NextRequest) {
     porSegmento,
     porStatus,
     funil: { iniciaram, concluiram, whatsapp },
+    funilEtapas,
   });
 }

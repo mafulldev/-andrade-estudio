@@ -15,6 +15,7 @@ type Resumo = {
   porSegmento: Record<string, number>;
   porStatus: Record<string, number>;
   funil: { iniciaram: number; concluiram: number; whatsapp: number };
+  funilEtapas: { etapa: number; count: number }[];
 };
 
 function Linha({
@@ -31,7 +32,11 @@ function Linha({
       <span className="label">{rotulo}</span>
       {proporcao !== undefined ? (
         <span className={s.barraProporcao}>
-          <span style={{ transform: `scaleX(${Math.min(Math.max(proporcao, 0), 1)})` }} />
+          <span
+            style={{
+              transform: `scaleX(${Math.min(Math.max(proporcao, 0), 1)})`,
+            }}
+          />
         </span>
       ) : (
         <span />
@@ -74,7 +79,10 @@ export default function PaginaDashboard() {
 
         {resumo && (
           <>
-            <section className={`${s.bloco} ${s.blocoCartao}`} aria-label="Totais">
+            <section
+              className={`${s.bloco} ${s.blocoCartao}`}
+              aria-label="Totais"
+            >
               <span className="label">Totais</span>
               <div>
                 <Linha rotulo="Leads no período" valor={resumo.totais.leads} />
@@ -90,7 +98,10 @@ export default function PaginaDashboard() {
               </div>
             </section>
 
-            <section className={`${s.bloco} ${s.blocoCartao}`} aria-label="Temperatura">
+            <section
+              className={`${s.bloco} ${s.blocoCartao}`}
+              aria-label="Temperatura"
+            >
               <span className="label">Por temperatura</span>
               <div>
                 {(["quente", "morno", "frio"] as const).map((t) => (
@@ -108,7 +119,10 @@ export default function PaginaDashboard() {
               </div>
             </section>
 
-            <section className={`${s.bloco} ${s.blocoCartao}`} aria-label="Nichos">
+            <section
+              className={`${s.bloco} ${s.blocoCartao}`}
+              aria-label="Nichos"
+            >
               <span className="label">Por nicho</span>
               <div>
                 {Object.entries(resumo.porSegmento)
@@ -121,7 +135,9 @@ export default function PaginaDashboard() {
                         "Não informado"
                       }
                       valor={n}
-                      proporcao={resumo.totais.leads ? n / resumo.totais.leads : 0}
+                      proporcao={
+                        resumo.totais.leads ? n / resumo.totais.leads : 0
+                      }
                     />
                   ))}
                 {Object.keys(resumo.porSegmento).length === 0 && (
@@ -130,10 +146,17 @@ export default function PaginaDashboard() {
               </div>
             </section>
 
-            <section className={`${s.bloco} ${s.blocoCartao}`} aria-label="Funil">
+            <section
+              className={`${s.bloco} ${s.blocoCartao}`}
+              aria-label="Funil"
+            >
               <span className="label">Funil do diagnóstico</span>
               <div>
-                <Linha rotulo="Iniciaram" valor={f?.iniciaram ?? 0} proporcao={base ? 1 : 0} />
+                <Linha
+                  rotulo="Iniciaram"
+                  valor={f?.iniciaram ?? 0}
+                  proporcao={base ? 1 : 0}
+                />
                 <Linha
                   rotulo="Concluíram"
                   valor={f?.concluiram ?? 0}
@@ -144,6 +167,23 @@ export default function PaginaDashboard() {
                   valor={f?.whatsapp ?? 0}
                   proporcao={base ? (f?.whatsapp ?? 0) / base : 0}
                 />
+              </div>
+            </section>
+
+            <section
+              className={`${s.bloco} ${s.blocoCartao}`}
+              aria-label="Funil por pergunta"
+            >
+              <span className="label">Onde o diagnóstico perde gente</span>
+              <div>
+                {resumo.funilEtapas.map((e) => (
+                  <Linha
+                    key={e.etapa}
+                    rotulo={`Pergunta ${e.etapa} concluída`}
+                    valor={e.count}
+                    proporcao={base ? e.count / base : 0}
+                  />
+                ))}
               </div>
             </section>
           </>
