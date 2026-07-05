@@ -788,8 +788,8 @@ export default function Home() {
             </div>
             <div className={s.rodapeBase}>
               <span className="label">
-                © 2026 ANDRADE, Estúdio digital. Projetado, construído e
-                automatizado pelo próprio estúdio.
+                © 2026 ANDRADE, Estúdio digital · Matheus de Andrade · Sumaré,
+                SP · {EMAIL}
               </span>
               <span className={s.rodapeAtalho} aria-hidden="true">
                 Ctrl K abre a navegação rápida

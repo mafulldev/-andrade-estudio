@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Consultor from "@/components/diagnostico/Consultor";
+import RodapeLegal from "@/components/RodapeLegal";
 
 export const metadata: Metadata = {
   title: "Diagnóstico",
@@ -34,6 +35,7 @@ export default function PaginaDiagnostico() {
       <Suspense fallback={null}>
         <Consultor />
       </Suspense>
+      <RodapeLegal />
     </>
   );
 }

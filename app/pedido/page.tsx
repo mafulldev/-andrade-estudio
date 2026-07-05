@@ -7,6 +7,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import FormPedido from "@/components/pedido/FormPedido";
+import RodapeLegal from "@/components/RodapeLegal";
 
 export const metadata: Metadata = {
   title: "Pedir um modelo",
@@ -17,8 +18,11 @@ export const metadata: Metadata = {
 export default function PaginaPedido() {
   return (
     /* Suspense obrigatório: o form lê useSearchParams (?modelo=<slug>) */
-    <Suspense fallback={null}>
-      <FormPedido />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <FormPedido />
+      </Suspense>
+      <RodapeLegal />
+    </>
   );
 }
