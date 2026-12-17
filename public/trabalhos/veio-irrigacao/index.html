@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VEIO Irrigação · Catálogo de recompra para lojas agropecuárias</title>
+  <meta name="description" content="Distribuidor de peças de irrigação com catálogo de recompra para lojistas: busca por código, identificação da peça pelo diâmetro, listas por fazenda e conferência de especificação. Demonstração de site pela ANDRADE.">
+  <meta name="theme-color" content="#0F4C81">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#catalogo">Pular para o catálogo</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="VEIO Irrigação, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 8 11 8 16a8 8 0 0 1-16 0c0-5 3-9 8-16z" fill="#0F4C81"/><path d="M4 26h24" stroke="#C4561E" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>VEIO</b><small>irrigação · distribuidor</small>
+      </a>
+      <p class="loja" data-loja></p>
+      <button type="button" class="btn btn--sm sacola-btn" data-abrir-sacola aria-controls="sacola">Pedido <span class="bolinha" data-n>0</span></button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero__in">
+        <p class="sobre">Área do lojista · Holambra, Sumaré e região</p>
+        <h1>Peças de irrigação para revenda, com o pedido conferido antes de sair.</h1>
+        <form class="busca" data-busca role="search">
+          <label class="sr" for="q">Buscar por código ou nome da peça</label>
+          <input id="q" name="q" placeholder="Código (VE-CN16-IN) ou nome: tê 20 mm, registro…" autocomplete="off">
+          <button type="button" class="btn btn--terra" data-identificar>Não sei o código</button>
+        </form>
+        <ul class="fatos">
+          <li><b>27 peças</b><span>com código, pacote e estoque à vista</span></li>
+          <li><b>Pedido até 15h</b><span>sai no mesmo dia para a sua loja</span></li>
+          <li><b>Conferência técnica</b><span>antes de separar, quando o diâmetro não bate</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="listas" aria-labelledby="t-listas">
+      <div class="wrap">
+        <div class="secao__topo"><div><p class="sobre">Listas por fazenda</p><h2 id="t-listas">Repita o pedido de cada cliente com um toque.</h2></div><p class="dica">Cada lista guarda a última compra e os diâmetros já usados naquela propriedade.</p></div>
+        <ul class="listas" data-listas></ul>
+      </div>
+    </section>
+
+    <section class="secao" id="catalogo" aria-labelledby="t-cat">
+      <div class="wrap">
+        <div class="secao__topo"><div><p class="sobre">Catálogo</p><h2 id="t-cat">Tudo o que a VEIO distribui, com pacote e estoque.</h2></div><p class="dica" data-resultado aria-live="polite"></p></div>
+        <div class="cats" data-cats role="group" aria-label="Filtrar por categoria"></div>
+        <ul class="grade" data-grade></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>VEIO Irrigação</b> · Avenida das Hortênsias, Distrito Industrial, Holambra · venda só para lojistas cadastrados</p>
+      <p>Distribuidor fictício. Site de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <aside class="sacola" id="sacola" data-sacola aria-labelledby="t-sacola" hidden>
+    <div class="sacola__topo"><h2 id="t-sacola">Pedido da loja</h2><button type="button" class="fechar" data-fechar-sacola aria-label="Fechar o pedido">×</button></div>
+    <div class="sacola__corpo">
+      <label class="campo"><span>Para qual cliente ou fazenda?</span><select data-lista-sel></select></label>
+      <ul class="itens" data-itens></ul>
+      <div class="avisos" data-avisos aria-live="polite"></div>
+      <label class="campo"><span>Observação para o separador (opcional)</span><input data-obs maxlength="160" placeholder="Ex.: mandar junto com a nota de ontem"></label>
+    </div>
+    <div class="sacola__rodape">
+      <p class="total"><span>Total</span><b data-total>R$ 0,00</b></p>
+      <button type="button" class="btn btn--largo" data-enviar disabled>Enviar pedido</button>
+      <button type="button" class="link" data-salvar-lista>Salvar como lista nova</button>
+    </div>
+    <div class="feito" data-feito hidden tabindex="-1">
+      <p class="mono" data-feito-cod></p>
+      <h3 data-feito-tit></h3>
+      <p data-feito-txt></p>
+      <div class="feito__acoes"><a class="btn" href="painel.html" data-feito-link>Ver no painel</a><button type="button" class="btn btn--ghost" data-novo>Novo pedido</button></div>
+    </div>
+  </aside>
+  <div class="veu" data-veu hidden></div>
+
+  <dialog class="ident" id="ident" aria-labelledby="ident-tit">
+    <div class="ident__painel">
+      <div class="ident__topo"><div><p class="mono" data-ident-passo></p><h2 id="ident-tit" data-ident-tit>Que peça é?</h2></div><button type="button" class="fechar" data-fechar-ident aria-label="Fechar">×</button></div>
+      <div class="ident__corpo" data-ident-corpo></div>
+      <div class="ident__rodape"><button type="button" class="btn btn--ghost btn--sm" data-ident-voltar hidden>Voltar</button></div>
+    </div>
+  </dialog>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="painel.html">Painel do distribuidor</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

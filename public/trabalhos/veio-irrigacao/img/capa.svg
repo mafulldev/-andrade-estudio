@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F2F4F6"/>
+  <rect width="800" height="230" fill="#0F4C81"/>
+  <circle cx="720" cy="40" r="180" fill="#fff" opacity=".07"/>
+  <rect x="80" y="70" width="460" height="22" rx="4" fill="#fff"/>
+  <rect x="80" y="104" width="360" height="22" rx="4" fill="#fff" opacity=".85"/>
+  <rect x="80" y="150" width="640" height="52" rx="10" fill="#fff"/>
+  <rect x="560" y="158" width="150" height="36" rx="7" fill="#C4561E"/>
+  <g>
+    <rect x="80" y="260" width="200" height="290" rx="12" fill="#fff" stroke="#D7DEE5"/>
+    <rect x="80" y="260" width="200" height="130" rx="12" fill="#E3EDF7"/>
+    <path d="M110 330h140M180 330v-46" stroke="#0F4C81" stroke-width="12" stroke-linecap="round"/>
+    <rect x="300" y="260" width="200" height="290" rx="12" fill="#fff" stroke="#D7DEE5"/>
+    <rect x="300" y="260" width="200" height="130" rx="12" fill="#E3EDF7"/>
+    <path d="M330 340h140" stroke="#0F4C81" stroke-width="12" stroke-linecap="round"/><rect x="380" y="322" width="40" height="36" rx="6" fill="#0F4C81"/><path d="M400 322v-26h30" stroke="#C4561E" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <rect x="520" y="260" width="200" height="290" rx="12" fill="#fff" stroke="#D7DEE5"/>
+    <rect x="520" y="260" width="200" height="130" rx="12" fill="#E3EDF7"/>
+    <ellipse cx="620" cy="325" rx="62" ry="38" fill="none" stroke="#0F4C81" stroke-width="12"/>
+    <g fill="#14202B" opacity=".7"><rect x="100" y="410" width="120" height="12" rx="4"/><rect x="320" y="410" width="140" height="12" rx="4"/><rect x="540" y="410" width="110" height="12" rx="4"/></g>
+    <g fill="#14202B"><rect x="100" y="440" width="70" height="22" rx="4"/><rect x="320" y="440" width="70" height="22" rx="4"/><rect x="540" y="440" width="70" height="22" rx="4"/></g>
+    <g fill="#0F4C81"><rect x="100" y="490" width="160" height="36" rx="7"/><rect x="320" y="490" width="160" height="36" rx="7"/><rect x="540" y="490" width="160" height="36" rx="7"/></g>
+  </g>
+</svg>

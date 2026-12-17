@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da equipe · FAROL Energia Solar (demonstração)</title>
+  <meta name="theme-color" content="#12263A">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <div class="faixa-demo">
+    <p><b>Painel da equipe · demonstração.</b> Empresas e contatos fictícios. Nenhuma mensagem é enviada.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="pn-topo">
+    <a class="logo logo--claro" href="painel.html" aria-label="FAROL, painel">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="6" fill="#F2B705"/><path d="M16 2v3M16 21v3M5 13H2M30 13h-3M8 5l2 2M24 5l-2 2" stroke="#F2B705" stroke-width="2" stroke-linecap="round"/><path d="M4 30l4-6h16l4 6z" fill="#fff"/></svg>
+      <b>FAROL</b><small>painel da equipe</small>
+    </a>
+  </header>
+
+  <main class="pn-main">
+    <p class="tarifa-alerta" data-tarifa-alerta hidden></p>
+    <section class="pn-numeros" data-numeros aria-label="Números"></section>
+    <div class="pn-duas">
+      <section class="pn-bloco" aria-labelledby="t-leads">
+        <div class="pn-bloco__topo"><h2 id="t-leads">Simulações recebidas</h2></div>
+        <nav class="abas" data-abas aria-label="Filtrar"></nav>
+        <ul class="leads" data-leads></ul>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-lead" data-det-bloco>
+        <div class="pn-bloco__topo"><h2 id="t-lead" data-det-tit>Lead</h2><p data-det-sub></p></div>
+        <div data-det></div>
+      </section>
+    </div>
+    <div class="pn-duas pn-duas--igual">
+      <section class="pn-bloco" aria-labelledby="t-agenda">
+        <div class="pn-bloco__topo"><h2 id="t-agenda">Visitas técnicas</h2><p>Próximos dias</p></div>
+        <ol class="agenda" data-agenda></ol>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-tar">
+        <div class="pn-bloco__topo"><h2 id="t-tar">Tarifa da distribuidora</h2><p>Usada na calculadora do site</p></div>
+        <form class="tarifa" data-tarifa>
+          <label class="campo"><span>R$ por kWh, com impostos</span><input name="valor" type="number" step="0.01" min="0.3" max="3" required></label>
+          <label class="campo"><span>Data de referência</span><input name="ref" type="date" required></label>
+          <button class="btn">Salvar tarifa</button>
+        </form>
+        <ol class="hist" data-tarifa-hist></ol>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

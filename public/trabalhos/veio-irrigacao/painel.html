@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do distribuidor · VEIO Irrigação (demonstração)</title>
+  <meta name="theme-color" content="#0F4C81">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <div class="faixa-demo">
+    <p><b>Painel do distribuidor · demonstração.</b> Lojas, pedidos e estoque fictícios. Nada é enviado.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o catálogo do lojista</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="pn-topo">
+    <a class="logo logo--claro" href="painel.html" aria-label="VEIO, painel">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 8 11 8 16a8 8 0 0 1-16 0c0-5 3-9 8-16z" fill="#fff"/><path d="M4 26h24" stroke="#FFB48A" stroke-width="3" stroke-linecap="round"/></svg>
+      <b>VEIO</b><small>painel do distribuidor</small>
+    </a>
+  </header>
+
+  <main class="pn-main">
+    <section class="pn-numeros" data-numeros aria-label="Números"></section>
+    <div class="pn-duas">
+      <section class="pn-bloco" aria-labelledby="t-ped">
+        <div class="pn-bloco__topo"><h2 id="t-ped">Pedidos</h2></div>
+        <nav class="abas" data-abas aria-label="Filtrar pedidos"></nav>
+        <ul class="peds" data-peds></ul>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-det" data-det-bloco>
+        <div class="pn-bloco__topo"><h2 id="t-det" data-det-tit>Pedido</h2><p data-det-sub></p></div>
+        <div data-det></div>
+      </section>
+    </div>
+    <section class="pn-bloco" aria-labelledby="t-est">
+      <div class="pn-bloco__topo"><h2 id="t-est">Estoque</h2><p>Ajuste após a contagem. O catálogo do lojista mostra na hora.</p></div>
+      <div class="tabela-wrap"><table class="tabela" data-estoque></table></div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

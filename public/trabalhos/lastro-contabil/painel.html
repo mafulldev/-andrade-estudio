@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do escritório · LASTRO Contabilidade (demonstração)</title>
+  <meta name="theme-color" content="#16382B">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <div class="faixa-demo">
+    <p><b>Painel do escritório · demonstração.</b> Empresas e arquivos fictícios. Nenhuma mensagem é enviada.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver a página do escritório</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="pn-topo">
+    <a class="logo logo--claro" href="painel.html" aria-label="LASTRO, painel">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="18" width="24" height="10" rx="2" fill="#fff"/><rect x="8" y="10" width="16" height="7" rx="2" fill="#7FB89E"/><rect x="12" y="3" width="8" height="6" rx="2" fill="#E3A23B"/></svg>
+      <b>LASTRO</b><small>painel do escritório</small>
+    </a>
+    <button type="button" class="btn btn--sm btn--claro" data-isolamento>Testar separação entre empresas</button>
+  </header>
+
+  <main class="pn-main">
+    <section class="pn-numeros" data-numeros aria-label="Números do mês"></section>
+
+    <section class="pn-bloco" aria-labelledby="t-mapa">
+      <div class="pn-bloco__topo"><h2 id="t-mapa">Pendências por competência</h2><p>Clique numa célula para conferir os documentos</p></div>
+      <div class="matriz-wrap"><table class="matriz" data-matriz></table></div>
+    </section>
+
+    <div class="pn-duas">
+      <section class="pn-bloco" aria-labelledby="t-conf" data-conf-bloco>
+        <div class="pn-bloco__topo"><h2 id="t-conf" data-conf-tit>Conferência</h2><p data-conf-sub></p></div>
+        <ul class="docs docs--conf" data-conf></ul>
+        <div class="cobranca" data-cobranca hidden>
+          <p class="cobranca__tit"><b>Cobrança pronta</b> · copie e mande pelo canal que a empresa usa</p>
+          <textarea data-cobranca-txt rows="7" readonly aria-label="Texto da cobrança"></textarea>
+          <button type="button" class="btn btn--sm" data-copiar>Copiar cobrança</button>
+        </div>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-aud">
+        <div class="pn-bloco__topo"><h2 id="t-aud">Trilha de auditoria</h2>
+          <label class="filtro"><span class="sr">Empresa</span><select data-filtro><option value="">Todas as empresas</option></select></label>
+        </div>
+        <ol class="trilha" data-trilha></ol>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="ficha" id="recusa" aria-labelledby="recusa-tit">
+    <form class="ficha__painel" method="dialog" data-recusa>
+      <div class="ficha__topo"><div><h2 id="recusa-tit">Recusar documento</h2><p data-recusa-doc></p></div><button type="button" class="ficha__fechar" data-fechar aria-label="Fechar">×</button></div>
+      <div class="ficha__corpo">
+        <label class="campo"><span>O que a empresa precisa corrigir</span><input name="motivo" maxlength="200" placeholder="Ex.: extrato sem a segunda quinzena"></label>
+        <p class="erro" data-recusa-erro hidden>Escreva o motivo: ele aparece para a empresa.</p>
+      </div>
+      <div class="ficha__acoes"><button type="submit" class="btn">Recusar e avisar no portal</button><button type="button" class="btn btn--ghost" data-fechar>Cancelar</button></div>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

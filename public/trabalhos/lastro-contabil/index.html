@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LASTRO Contabilidade · Portal de documentos para pequenas empresas · Sumaré</title>
+  <meta name="description" content="Escritório contábil em Sumaré com portal de documentos por mês: a empresa vê o que falta, envia pelo portal e acompanha a conferência. Demonstração de site pela ANDRADE.">
+  <meta name="theme-color" content="#16382B">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#acesso">Pular para o acesso ao portal</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="LASTRO Contabilidade, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="18" width="24" height="10" rx="2" fill="#16382B"/><rect x="8" y="10" width="16" height="7" rx="2" fill="#2F6B52"/><rect x="12" y="3" width="8" height="6" rx="2" fill="#E3A23B"/></svg>
+        <b>LASTRO</b><small>contabilidade</small>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#como">Como funciona</a><a href="#documentos">O que pedimos</a><a href="#seguranca">Segurança</a><a href="#duvidas">Dúvidas</a></nav>
+      <a class="btn btn--sm" href="#acesso">Entrar no portal</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Escritório contábil · Sumaré e região</p>
+          <h1>Contabilidade para pequenas empresas, com o mês inteiro numa lista só.</h1>
+          <p class="lead">Todo mês a sua empresa vê no portal o que falta mandar, envia os arquivos ali mesmo e acompanha a conferência. Sem cobrança por mensagem, sem documento perdido no meio da conversa.</p>
+          <ul class="fatos">
+            <li><b>Dia 10</b><span>prazo dos documentos do mês anterior</span></li>
+            <li><b>1 dia útil</b><span>para a equipe conferir cada envio</span></li>
+            <li><b>Só a sua empresa</b><span>cada código abre apenas os próprios dados</span></li>
+          </ul>
+        </div>
+
+        <form class="acesso" id="acesso" data-acesso novalidate aria-labelledby="t-acesso">
+          <h2 id="t-acesso">Portal do cliente</h2>
+          <p class="dica">Entre com o código da empresa que o escritório enviou.</p>
+          <label class="campo"><span>Código da empresa</span><input name="codigo" autocomplete="off" autocapitalize="characters" placeholder="EX.: TRIGO-2041" spellcheck="false"></label>
+          <p class="erro" data-erro hidden>Código não encontrado. Confira as letras e o número.</p>
+          <button type="submit" class="btn btn--largo">Entrar no portal</button>
+          <div class="demo-acesso">
+            <p><b>Demonstração:</b> entre como uma das empresas fictícias.</p>
+            <div class="demo-acesso__lista" data-demo-empresas></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="como" aria-labelledby="t-como">
+      <div class="wrap">
+        <p class="sobre">Como funciona</p>
+        <h2 id="t-como">Três passos por mês, e o fechamento sai no prazo.</h2>
+        <ol class="como">
+          <li><span class="como__n">01</span><h3>A lista do mês abre sozinha</h3><p>No primeiro dia útil, o portal mostra os documentos que o regime da sua empresa exige naquele mês.</p></li>
+          <li><span class="como__n">02</span><h3>Você envia item por item</h3><p>Cada documento tem o seu lugar. Se não houve movimento, é só marcar. O prazo aparece em cada mês.</p></li>
+          <li><span class="como__n">03</span><h3>A equipe confere e responde</h3><p>Cada envio é aceito ou volta com o motivo escrito. Você sabe na hora o que falta corrigir.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao" id="documentos" aria-labelledby="t-docs">
+      <div class="wrap">
+        <p class="sobre">O que pedimos</p>
+        <h2 id="t-docs">A lista muda conforme o regime da empresa.</h2>
+        <div class="regimes" data-regimes></div>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="seguranca" aria-labelledby="t-seg">
+      <div class="wrap seg">
+        <div>
+          <p class="sobre">Segurança</p>
+          <h2 id="t-seg">Documento fiscal não pode cair na empresa errada.</h2>
+        </div>
+        <ul class="seg__lista">
+          <li><b>Separação por empresa.</b> O portal consulta só a empresa do código usado. O escritório roda um teste de separação a cada mudança.</li>
+          <li><b>Trilha de auditoria.</b> Cada envio, aceite, recusa e cobrança fica registrado com data e hora, e a empresa vê a própria trilha.</li>
+          <li><b>Envio privado.</b> Os arquivos vão para um armazenamento sem link público. Nesta demonstração, nenhum arquivo sai do seu navegador.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="duvidas" aria-labelledby="t-duv">
+      <div class="wrap duvidas">
+        <div><p class="sobre">Dúvidas</p><h2 id="t-duv">Perguntas de quem está chegando.</h2></div>
+        <div class="faq">
+          <details><summary>Perdi o código da empresa. E agora?</summary><p>Peça um novo ao escritório. O código antigo deixa de funcionar na hora em que o novo é gerado.</p></details>
+          <details><summary>Posso mandar tudo num arquivo só?</summary><p>Pode, mas cada item da lista fica aberto até receber o seu documento. Separar acelera a conferência.</p></details>
+          <details><summary>Não tive nota de compra no mês.</summary><p>Marque "sem movimento" no item. A equipe confere e o item fecha sem precisar de arquivo.</p></details>
+          <details><summary>Quem mais da empresa pode entrar?</summary><p>No portal real, cada pessoa tem o seu acesso e a trilha mostra quem enviou o quê.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>LASTRO Contabilidade</b> · Rua das Paineiras, Centro, Sumaré · seg a sex, 8h às 17h30</p>
+      <p>Escritório fictício. Site de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="painel.html">Painel do escritório</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

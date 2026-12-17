@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAROL Energia Solar · Calculadora de energia solar para galpões · Sumaré e região</title>
+  <meta name="description" content="Integradora de energia solar para galpões e indústrias: calcule a potência, a economia e o retorno com faixa e memória de cálculo, e peça a visita técnica. Demonstração de site pela ANDRADE.">
+  <meta name="theme-color" content="#12263A">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#calculadora">Pular para a calculadora</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="FAROL Energia Solar, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="6" fill="#F2B705"/><path d="M16 2v3M16 21v3M5 13H2M30 13h-3M8 5l2 2M24 5l-2 2" stroke="#F2B705" stroke-width="2" stroke-linecap="round"/><path d="M4 30l4-6h16l4 6z" fill="#12263A"/></svg>
+        <b>FAROL</b><small>energia solar para galpões</small>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#calculadora">Calculadora</a><a href="#conta">Como calculamos</a><a href="#duvidas">Dúvidas</a></nav>
+      <a class="btn btn--sm" href="#calculadora">Calcular meu galpão</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero__in">
+        <p class="sobre">Integradora solar · Sumaré, Hortolândia, Americana e região</p>
+        <h1>Energia solar para galpões, com a conta aberta antes da visita.</h1>
+        <p class="lead">Informe o consumo ou o valor da conta e o tamanho do telhado. A calculadora mostra potência, painéis, economia e retorno em faixa, com cada número explicado. Sem promessa de economia garantida: a proposta só sai depois da visita técnica.</p>
+        <ul class="fatos">
+          <li><b>A partir de 1.000 kWh/mês</b><span>galpões, câmaras frias, usinagem, gráficas</span></li>
+          <li><b>Visita técnica grátis</b><span>estrutura do telhado e quadro elétrico conferidos</span></li>
+          <li><b>8 cidades</b><span>equipe própria de instalação na região</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao" id="calculadora" aria-labelledby="t-calc">
+      <div class="wrap calc">
+        <form class="calc__form" data-calc novalidate>
+          <h2 id="t-calc">Calcule o seu galpão</h2>
+          <fieldset class="modo"><legend>O que você tem em mãos?</legend>
+            <label><input type="radio" name="modo" value="consumo" checked> Consumo em kWh</label>
+            <label><input type="radio" name="modo" value="conta"> Valor da conta em R$</label>
+          </fieldset>
+          <label class="campo" data-campo-consumo><span>Consumo médio por mês (kWh)</span><input name="consumo" type="number" inputmode="numeric" min="100" step="10" value="4500" aria-describedby="d-consumo"><small id="d-consumo" class="dica">Na conta, no quadro "histórico de consumo". Use a média dos 12 meses.</small></label>
+          <label class="campo" data-campo-conta hidden><span>Valor médio da conta (R$)</span><input name="conta" type="number" inputmode="numeric" min="100" step="10" value="5200"></label>
+          <label class="campo"><span>Área livre do telhado (m²)</span><input name="area" type="number" inputmode="numeric" min="20" step="10" value="800" aria-describedby="d-area"><small id="d-area" class="dica">Comprimento × largura da água que pega sol. Descontamos 28% para corredores e sombras.</small></label>
+          <label class="campo"><span>Tipo de telhado</span><select name="telhado"></select></label>
+          <label class="campo"><span>Cidade do galpão</span><select name="cidade"></select></label>
+          <p class="erro" data-calc-erro hidden></p>
+          <button class="btn btn--sol btn--largo">Calcular potência e economia</button>
+          <p class="dica" data-tarifa-info></p>
+        </form>
+
+        <div class="calc__res" data-res aria-live="polite">
+          <div class="res__vazio" data-res-vazio><p>Preencha ao lado e calcule. O resultado aparece aqui, com faixa e memória de cálculo.</p></div>
+          <div data-res-conteudo hidden>
+            <p class="sobre">Estimativa para o seu galpão</p>
+            <div class="res__topo">
+              <div class="res__kwp"><b data-r-kwp></b><span>kWp de potência</span></div>
+              <div class="res__painel" data-r-painel aria-hidden="true"></div>
+            </div>
+            <dl class="res__dados">
+              <div><dt>Painéis de 580 Wp</dt><dd data-r-paineis></dd></div>
+              <div><dt>Área de telhado usada</dt><dd data-r-area></dd></div>
+              <div><dt>Geração por mês</dt><dd data-r-ger></dd></div>
+              <div><dt>Do consumo coberto</dt><dd data-r-cobre></dd></div>
+            </dl>
+            <p class="alerta" data-r-alerta hidden></p>
+            <div class="res__dinheiro">
+              <div><p>Economia por mês</p><b data-r-eco></b></div>
+              <div><p>Investimento</p><b data-r-inv></b></div>
+              <div><p>Retorno</p><b data-r-pb></b></div>
+            </div>
+            <table class="cenarios" data-r-cen></table>
+            <details class="memoria"><summary>Memória de cálculo</summary><ol data-r-mem></ol></details>
+            <p class="garantia">Estimativa com as premissas abaixo, não é garantia de economia. Sombra, inclinação, estrutura e o seu histórico real mudam o número final. A proposta sai depois da visita técnica.</p>
+            <div class="res__acoes"><a class="btn btn--ghost" href="premissas.html" target="_blank" rel="noopener" data-premissas>Premissas para imprimir ou salvar em PDF</a></div>
+
+            <form class="lead" data-lead novalidate>
+              <h3>Quero a visita técnica</h3>
+              <p class="dica">Um engenheiro confere o telhado e o quadro e devolve a proposta com o número final.</p>
+              <div class="lead__grid">
+                <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required></label>
+                <label class="campo"><span>Empresa</span><input name="empresa" autocomplete="organization" required></label>
+                <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+                <label class="campo"><span>WhatsApp</span><input name="whats" inputmode="tel" autocomplete="tel" placeholder="(19) 9____-____" required></label>
+              </div>
+              <label class="aceite"><input type="checkbox" name="aceite" required> Aceito que a FAROL use estes dados só para responder sobre esta simulação.</label>
+              <p class="erro" data-lead-erro hidden></p>
+              <button class="btn btn--largo">Enviar e pedir a visita</button>
+            </form>
+            <div class="lead-feito" data-lead-feito hidden tabindex="-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="conta" aria-labelledby="t-conta">
+      <div class="wrap conta">
+        <div><p class="sobre">Como calculamos</p><h2 id="t-conta">Cada número com a sua origem.</h2><p class="lead">A calculadora usa as mesmas premissas da proposta. Mudou a tarifa da distribuidora? A data de referência aparece junto do valor.</p></div>
+        <dl class="premissas" data-premissas-lista></dl>
+      </div>
+    </section>
+
+    <section class="secao" id="duvidas" aria-labelledby="t-duv">
+      <div class="wrap duvidas">
+        <div><p class="sobre">Dúvidas</p><h2 id="t-duv">Antes de pedir a visita.</h2></div>
+        <div class="faq">
+          <details><summary>Por que o resultado vem em faixa?</summary><p>Porque calor, sujeira, cabos e a regra de compensação da rede mudam a geração e a economia. Mostrar um número só seria prometer o que ninguém controla.</p></details>
+          <details><summary>Meu telhado é de fibrocimento. Dá?</summary><p>Na maioria das vezes, sim, com estrutura de apoio. A visita confere se as terças aguentam o peso. A calculadora já soma 6% de estrutura.</p></details>
+          <details><summary>E se o telhado não comporta todo o consumo?</summary><p>A calculadora limita os painéis à área útil e mostra quanto do consumo fica coberto. Abaixo de 60% costumamos sugerir solo ou outro telhado.</p></details>
+          <details><summary>Atendem fora da região?</summary><p>A equipe de instalação é própria e fica em Sumaré. Fora das 8 cidades indicamos um parceiro de confiança.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>FAROL Energia Solar</b> · Rua dos Girassóis, Jardim Ipiranga, Sumaré · contato@farol.example</p>
+      <p>Empresa fictícia. Site de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="painel.html">Painel da equipe</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

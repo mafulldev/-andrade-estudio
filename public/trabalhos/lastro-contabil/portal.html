@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal do cliente · LASTRO Contabilidade (demonstração)</title>
+  <meta name="theme-color" content="#16382B">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <div class="faixa-demo">
+    <p><b>Portal do cliente · demonstração.</b> Empresa e arquivos fictícios. Os arquivos escolhidos não saem do seu navegador.</p>
+    <div class="faixa-demo__links"><a href="painel.html">Ver o painel do escritório</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="pn-topo">
+    <a class="logo logo--claro" href="index.html" aria-label="LASTRO, página do escritório">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="18" width="24" height="10" rx="2" fill="#fff"/><rect x="8" y="10" width="16" height="7" rx="2" fill="#7FB89E"/><rect x="12" y="3" width="8" height="6" rx="2" fill="#E3A23B"/></svg>
+      <b>LASTRO</b><small>portal do cliente</small>
+    </a>
+    <div class="pn-quem" data-quem></div>
+    <button type="button" class="btn btn--sm btn--claro" data-sair>Sair</button>
+  </header>
+
+  <main class="pn-main pn-main--estreito" data-portal>
+    <nav class="abas" data-comps aria-label="Mês de competência"></nav>
+    <section class="pn-bloco" aria-labelledby="t-mes">
+      <div class="pn-bloco__topo"><h1 id="t-mes" data-mes-tit></h1><p data-mes-sub></p></div>
+      <div class="barra" aria-hidden="true"><span data-barra></span></div>
+      <ul class="docs" data-docs></ul>
+    </section>
+    <section class="pn-bloco" aria-labelledby="t-trilha">
+      <div class="pn-bloco__topo"><h2 id="t-trilha">Histórico da empresa</h2><p>Tudo o que a empresa e o escritório fizeram aqui</p></div>
+      <ol class="trilha" data-trilha></ol>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>
