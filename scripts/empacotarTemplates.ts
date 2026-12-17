@@ -73,8 +73,6 @@ function pacoteSistema(origem: string, nome: string): Arquivos {
 
 // ---------- premium (sites conceito, HTML puro de página única) ----------
 
-const INGLES = new Set(["the-silent-vault", "the-longevity-sanctuary", "the-invisible-engine", "precision-smile-atelier"]);
-
 function pacotePremium(origem: string, nome: string): Arquivos {
   const dir = join(RAIZ, "public", "trabalhos", origem);
   const arquivos: Arquivos = new Map();
@@ -87,10 +85,7 @@ function pacotePremium(origem: string, nome: string): Arquivos {
       arquivos.set(rel, texto(rel === "index.html" ? limparHtml(t, true) : t));
     } else arquivos.set(rel, bruto);
   }
-  const idioma = INGLES.has(origem)
-    ? "\n**Idioma:** os textos de exemplo estão em inglês. Troque todos pelos seus,\nem português ou no idioma do seu público, e mude `lang=\"en\"` para\n`lang=\"pt-BR\"` na primeira linha do `index.html` se o site for em português.\n"
-    : "";
-  const guia = readFileSync(join(GUIAS, "GUIA-PREMIUM.md"), "utf8").replaceAll("{{NOME}}", nome).replace("{{IDIOMA}}", idioma);
+  const guia = readFileSync(join(GUIAS, "GUIA-PREMIUM.md"), "utf8").replaceAll("{{NOME}}", nome);
   arquivos.set("GUIA.md", texto(guia));
   return arquivos;
 }

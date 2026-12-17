@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Precision Smile Atelier — Where Science Meets Artistry</title>
-<meta name="description" content="Precision Smile Atelier — a premium dentistry practice for implants and cosmetic dentistry. Digital planning, guided implants and same-day crowns engineered with the precision of an atelier." />
+<title>Precision Smile Atelier · Onde a ciência encontra a arte</title>
+<meta name="description" content="Precision Smile Atelier: odontologia de alto padrão em implantes e estética dental. Planejamento digital, implantes guiados e coroas no mesmo dia, feitos com a precisão de um ateliê." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -147,6 +147,7 @@
   .hero-stats{display:flex;gap:38px;flex-wrap:wrap;padding-top:30px;border-top:1px solid var(--line);}
   .hero-stats .stat b{font-family:var(--display);font-size:2rem;font-weight:600;display:block;letter-spacing:-.02em;}
   .hero-stats .stat span{font-size:.78rem;color:var(--grey);letter-spacing:.04em;}
+  .hero-stats .stat b .count{font-size:inherit;color:inherit;letter-spacing:inherit;}
 
   .hero-media{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow-lg);}
   .hero-media img{width:100%;height:100%;object-fit:cover;}
@@ -449,6 +450,9 @@
     .confid-media .cm.tall{grid-row:span 1;}
     .confid-media .cm:not(.tall){aspect-ratio:1/1;}
     .trustmarks{grid-template-columns:1fr;}
+    .trio>*{min-width:0;}
+    .trio .panel{padding:26px 20px;}
+    .cmp th,.cmp td{padding:12px 5px;}
   }
 </style>
 </head>
@@ -459,38 +463,38 @@
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="Precision Smile Atelier home">
+    <a class="brand" href="#top" aria-label="Início do Precision Smile Atelier">
       <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <circle cx="20" cy="20" r="19" stroke="#C9A96A" stroke-width="1"/>
         <path d="M13 13c2-2.4 5-2.4 7 0 2-2.4 5-2.4 7 0 1.6 1.9 1.2 5-.3 9-1 2.7-1.6 5-2.4 5-1 0-1.1-2.6-1.6-4.4-.4-1.4-.9-2-1.7-2s-1.3.6-1.7 2c-.5 1.8-.6 4.4-1.6 4.4-.8 0-1.4-2.3-2.4-5-1.5-4-1.9-7.1-.3-9Z" fill="#071E3D" stroke="#071E3D"/>
         <path d="M13 13c2-2.4 5-2.4 7 0 2-2.4 5-2.4 7 0" stroke="#C9A96A" stroke-width="1" fill="none"/>
       </svg>
-      <span class="brand-txt"><b>PRECISION SMILE ATELIER</b><span>Implants &amp; Cosmetic Dentistry</span></span>
+      <span class="brand-txt"><b>PRECISION SMILE ATELIER</b><span>Implantes e estética dental</span></span>
     </a>
-    <nav class="nav-menu" aria-label="Primary">
-      <a href="#technology">Technology</a>
-      <a href="#treatments">Treatments</a>
-      <a href="#results">Results</a>
-      <a href="#testimonials">Reviews</a>
-      <a href="#specialists">Specialists</a>
-      <a href="#faq">FAQ</a>
+    <nav class="nav-menu" aria-label="Principal">
+      <a href="#technology">Tecnologia</a>
+      <a href="#treatments">Tratamentos</a>
+      <a href="#results">Resultados</a>
+      <a href="#testimonials">Depoimentos</a>
+      <a href="#specialists">Especialistas</a>
+      <a href="#faq">Dúvidas</a>
     </nav>
     <div class="nav-cta">
-      <a href="#book" class="btn btn-primary"><span class="btn-text">Book Assessment</span>
+      <a href="#book" class="btn btn-primary"><span class="btn-text">Agendar avaliação</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
     </div>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <a href="#technology">Technology</a>
-  <a href="#treatments">Treatments</a>
-  <a href="#results">Results</a>
-  <a href="#specialists">Specialists</a>
-  <a href="#faq">FAQ</a>
-  <a href="#book" class="btn btn-gold">Book Digital Assessment</a>
+  <a href="#technology">Tecnologia</a>
+  <a href="#treatments">Tratamentos</a>
+  <a href="#results">Resultados</a>
+  <a href="#specialists">Especialistas</a>
+  <a href="#faq">Dúvidas</a>
+  <a href="#book" class="btn btn-gold">Agendar avaliação digital</a>
 </div>
 
 <main id="top">
@@ -504,34 +508,34 @@
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy reveal">
-      <span class="eyebrow hero-tag">The Atelier of Precision Dentistry</span>
-      <h1>Where Science<br>Meets <span class="serif">Artistry.</span></h1>
-      <p class="hero-sub">Implants, veneers and full-mouth restoration engineered with digital precision and finished by hand — the craft of a workshop, the rigour of an operating theatre.</p>
+      <span class="eyebrow hero-tag">O ateliê da odontologia de precisão</span>
+      <h1>Onde a ciência<br>encontra <span class="serif">a arte.</span></h1>
+      <p class="hero-sub">Implantes, lentes de contato dental e reabilitação completa planejados com precisão digital e finalizados à mão: o cuidado de um ateliê, o rigor de um centro cirúrgico.</p>
       <div class="hero-ctas">
-        <a href="#book" class="btn btn-primary">Book Digital Assessment
+        <a href="#book" class="btn btn-primary">Agendar avaliação digital
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#treatments" class="btn btn-ghost">See Treatment Options</a>
+        <a href="#treatments" class="btn btn-ghost">Ver opções de tratamento</a>
       </div>
       <div class="hero-trust">
-        <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3l8 3v6c0 5-3.4 7.7-8 9-4.6-1.3-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg>GDC-registered specialists</span>
+        <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3l8 3v6c0 5-3.4 7.7-8 9-4.6-1.3-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg>Especialistas registrados no CRO</span>
         <span class="sep" aria-hidden="true"></span>
-        <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg>10-year implant warranty</span>
+        <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg>Garantia de 10 anos nos implantes</span>
         <span class="sep" aria-hidden="true"></span>
-        <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>0% interest financing</span>
+        <span class="ht"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Parcelamento sem juros</span>
       </div>
       <div class="hero-stats" data-stagger>
-        <div class="stat"><b><span class="count" data-to="12">0</span>k+</b><span>Smiles restored</span></div>
-        <div class="stat"><b><span class="count" data-to="98">0</span>%</b><span>5-star reviews</span></div>
-        <div class="stat"><b><span class="count" data-to="22">0</span>+</b><span>Years of practice</span></div>
-        <div class="stat"><b><span class="count" data-to="10">0</span>yr</b><span>Implant warranty</span></div>
+        <div class="stat"><b><span class="count" data-to="12">0</span>k+</b><span>Sorrisos refeitos</span></div>
+        <div class="stat"><b><span class="count" data-to="98">0</span>%</b><span>Notas 5 estrelas</span></div>
+        <div class="stat"><b><span class="count" data-to="22">0</span>+</b><span>Anos de prática</span></div>
+        <div class="stat"><b><span class="count" data-to="10">0</span> anos</b><span>De garantia</span></div>
       </div>
     </div>
 
     <div class="hero-media reveal">
       <img src="/trabalhos/precision-smile-atelier/img/photo-1606811841689-23dfddce3e95-w1200-549371.jpg"
-           alt="Close-up of a radiant, healthy smile" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-      <div class="img-fallback smile"><span class="fb-label">Precision · Smile Study 01</span></div>
+           alt="Close de um sorriso saudável e radiante" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <div class="img-fallback smile"><span class="fb-label">Precisão · Estudo de sorriso 01</span></div>
       <svg class="hero-guides" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
         <line x1="50" y1="0" x2="50" y2="125" class="gpath"/>
         <line x1="0" y1="78" x2="100" y2="78" class="gpath"/>
@@ -542,21 +546,21 @@
       </svg>
       <div class="hero-float">
         <span class="dot" aria-hidden="true"></span>
-        <span><b>Digital Smile Design</b><span class="mono">SCAN · ALIGNED · 0.02MM</span></span>
+        <span><b>Planejamento digital do sorriso</b><span class="mono">ESCANEADO · ALINHADO · 0,02 MM</span></span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ SOCIAL PROOF / RECOGNITION STRIP ============ -->
-<section class="proof-strip reveal" aria-label="Accreditations and recognition">
+<section class="proof-strip reveal" aria-label="Credenciamentos e reconhecimentos">
   <div class="wrap">
-    <span class="pl-label">Accredited &amp; recognised by</span>
-    <span class="wm">General <span class="serif">Dental</span> Council</span>
-    <span class="wm">Academy of <span class="serif">Esthetic</span> Dentistry</span>
-    <span class="wm">ITI <span class="serif">Implant</span> Network</span>
+    <span class="pl-label">Credenciado e reconhecido por</span>
+    <span class="wm">Conselho <span class="serif">Regional de</span> Odontologia</span>
+    <span class="wm">Academia de <span class="serif">Odontologia</span> Estética</span>
+    <span class="wm">ITI <span class="serif">Rede de</span> Implantes</span>
     <span class="wm">Invisalign <span class="serif">Diamond</span></span>
-    <span class="wm">Digital <span class="serif">Dentistry</span> Society</span>
+    <span class="wm">Sociedade <span class="serif">Estética</span> Digital</span>
   </div>
 </section>
 
@@ -564,45 +568,45 @@
 <section class="section" id="technology">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">The Technologies</span>
-      <h2>An operating theatre, calibrated like a laboratory.</h2>
-      <p>Every restoration begins as data. We measure, simulate and rehearse the outcome before a single instrument touches enamel.</p>
+      <span class="eyebrow">As tecnologias</span>
+      <h2>Um centro cirúrgico calibrado como um laboratório.</h2>
+      <p>Toda restauração começa como dado. Medimos, simulamos e ensaiamos o resultado antes de qualquer instrumento tocar o esmalte.</p>
     </div>
 
     <div class="trio">
       <article class="panel panel-blue reveal">
-        <span class="p-eyebrow">Core Stack</span>
-        <h3>The Technologies</h3>
+        <span class="p-eyebrow">Base tecnológica</span>
+        <h3>As tecnologias</h3>
         <ul class="check-list">
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Intraoral 3D Scanner</b><small>Sub-millimetre digital impressions in minutes — no putty trays.</small></span></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Digital Treatment Planning</b><small>Your case modelled in 3D and approved before we begin.</small></span></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Guided Implant Surgery</b><small>Surgical guides place implants to a planned axis and depth.</small></span></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Same-Day Ceramic Crowns</b><small>Milled chairside and seated in a single appointment.</small></span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Scanner intraoral 3D</b><small>Moldagem digital submilimétrica em minutos, sem massa de moldagem.</small></span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Planejamento digital do tratamento</b><small>Seu caso modelado em 3D e aprovado antes de começarmos.</small></span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Cirurgia de implante guiada</b><small>Guias cirúrgicos posicionam os implantes no eixo e na profundidade planejados.</small></span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Coroas de cerâmica no mesmo dia</b><small>Fresadas no consultório e instaladas numa única consulta.</small></span></li>
         </ul>
       </article>
 
       <article class="panel reveal">
-        <span class="p-eyebrow">Treatment Comparison</span>
-        <h3>Atelier vs. Traditional</h3>
+        <span class="p-eyebrow">Comparação de tratamento</span>
+        <h3>Ateliê x tradicional</h3>
         <table class="cmp">
-          <thead><tr><th>Step</th><th>Atelier</th><th>Traditional</th></tr></thead>
+          <thead><tr><th>Etapa</th><th>Ateliê</th><th>Tradicional</th></tr></thead>
           <tbody>
-            <tr><td>Impressions</td><td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg> Digital scan</td><td class="traditional">Putty trays</td></tr>
-            <tr><td>Implant placement</td><td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg> Guided</td><td class="traditional">Freehand</td></tr>
-            <tr><td>Crown delivery</td><td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg> Same day</td><td class="traditional">2–3 weeks</td></tr>
-            <tr><td>Preview outcome</td><td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg> 3D mockup</td><td class="traditional">None</td></tr>
+            <tr><td>Moldagem</td><td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg> Escaneamento digital</td><td class="traditional">Massa de moldagem</td></tr>
+            <tr><td>Colocação do implante</td><td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg> Guiada</td><td class="traditional">À mão livre</td></tr>
+            <tr><td>Entrega da coroa</td><td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg> No mesmo dia</td><td class="traditional">2 a 3 semanas</td></tr>
+            <tr><td>Prévia do resultado</td><td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg> Simulação em 3D</td><td class="traditional">Nenhuma</td></tr>
           </tbody>
         </table>
       </article>
 
       <article class="panel info-card reveal">
-        <span class="p-eyebrow">Highlight</span>
-        <div class="big"><span class="count" data-to="0">0</span>.02mm</div>
-        <p>The tolerance to which our guided implant axis is planned and verified.</p>
+        <span class="p-eyebrow">Destaque</span>
+        <div class="big"><span class="count" data-to="0">0</span>,02 mm</div>
+        <p>A tolerância com que o eixo do implante guiado é planejado e conferido.</p>
         <div class="divider"></div>
-        <div class="big"><span class="count" data-to="1">0</span> visit</div>
-        <p>From digital scan to a seated, hand-finished ceramic crown.</p>
-        <a href="#results" class="btn btn-ghost" style="margin-top:22px;">Plan My Smile</a>
+        <div class="big"><span class="count" data-to="1">0</span> consulta</div>
+        <p>Do escaneamento digital à coroa de cerâmica instalada e finalizada à mão.</p>
+        <a href="#results" class="btn btn-ghost" style="margin-top:22px;">Planejar meu sorriso</a>
       </article>
     </div>
   </div>
@@ -612,16 +616,16 @@
 <section class="section" id="treatments" style="padding-top:0;">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Digital Planning</span>
-      <h2>We rehearse your smile before we create it.</h2>
-      <p>A live scan becomes a working model. You see the plan, approve the plan, then watch it executed to the millimetre.</p>
+      <span class="eyebrow">Planejamento digital</span>
+      <h2>Ensaiamos o seu sorriso antes de criá-lo.</h2>
+      <p>Um escaneamento ao vivo vira um modelo de trabalho. Você vê o plano, aprova o plano e acompanha a execução milímetro a milímetro.</p>
     </div>
 
     <div class="plan-grid">
       <article class="scan-card reveal">
-        <span class="p-eyebrow">Live Scan · Maxillary Arch</span>
+        <span class="p-eyebrow">Escaneamento ao vivo · Arcada superior</span>
         <div class="scan-stage">
-          <svg class="arch-svg" id="archSvg" viewBox="0 0 600 230" aria-label="Animated 3D dental arch scan">
+          <svg class="arch-svg" id="archSvg" viewBox="0 0 600 230" aria-label="Escaneamento animado em 3D da arcada dentária">
             <!-- background grid -->
             <g id="archGrid"></g>
             <!-- teeth generated by JS -->
@@ -630,26 +634,26 @@
             <line class="scanline" id="scanLine" x1="40" y1="10" x2="40" y2="220"/>
           </svg>
           <div class="scan-readout">
-            <span id="scanStatus">SCANNING…</span>
+            <span id="scanStatus">ESCANEANDO…</span>
             <span id="scanPct">0%</span>
           </div>
         </div>
         <ul class="check-list">
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Full-arch capture</b><small>32 surfaces aligned into one digital model.</small></span></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Bite &amp; occlusion mapping</b><small>Force distribution analysed before restoration.</small></span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Captura da arcada completa</b><small>32 superfícies alinhadas num único modelo digital.</small></span></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Mordida e mapa de oclusão</b><small>Distribuição de forças analisada antes da restauração.</small></span></li>
         </ul>
       </article>
 
       <article class="timeline-card reveal">
-        <span class="p-eyebrow" style="color:var(--gold)">Patient Timeline</span>
-        <h3 style="font-size:1.4rem;">From scan to review.</h3>
+        <span class="p-eyebrow" style="color:var(--gold)">Jornada do paciente</span>
+        <h3 style="font-size:1.4rem;">Do escaneamento ao retorno.</h3>
         <div class="timeline" id="timeline">
           <div class="tl-line"></div><div class="tl-fill"></div>
-          <div class="tl-step"><span class="num">01</span><div><b>Scan</b><small>3D intraoral capture and facial photography.</small></div></div>
-          <div class="tl-step"><span class="num">02</span><div><b>Plan</b><small>Digital smile design you review and approve.</small></div></div>
-          <div class="tl-step"><span class="num">03</span><div><b>Place</b><small>Guided, minimally invasive implant surgery.</small></div></div>
-          <div class="tl-step"><span class="num">04</span><div><b>Restore</b><small>Hand-finished ceramics seated and refined.</small></div></div>
-          <div class="tl-step"><span class="num">05</span><div><b>Review</b><small>Follow-up, calibration and lifetime care plan.</small></div></div>
+          <div class="tl-step"><span class="num">01</span><div><b>Escanear</b><small>Captura intraoral em 3D e fotos do rosto.</small></div></div>
+          <div class="tl-step"><span class="num">02</span><div><b>Planejar</b><small>Planejamento digital do sorriso, que você revisa e aprova.</small></div></div>
+          <div class="tl-step"><span class="num">03</span><div><b>Implantar</b><small>Cirurgia de implante guiada e minimamente invasiva.</small></div></div>
+          <div class="tl-step"><span class="num">04</span><div><b>Restaurar</b><small>Cerâmicas finalizadas à mão, instaladas e ajustadas.</small></div></div>
+          <div class="tl-step"><span class="num">05</span><div><b>Retorno</b><small>Acompanhamento, ajustes e plano de cuidado para a vida toda.</small></div></div>
         </div>
       </article>
     </div>
@@ -660,47 +664,47 @@
 <section class="section" id="results" style="padding-top:0;">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Transformation Studies</span>
-      <h2>Drag to reveal the difference.</h2>
-      <p>Real outcomes from the atelier. Slide each study to compare the day-one record against the finished result.</p>
+      <span class="eyebrow">Estudos de transformação</span>
+      <h2>Arraste para ver a diferença.</h2>
+      <p>Resultados reais do ateliê. Deslize cada estudo para comparar o registro do primeiro dia com o resultado final.</p>
     </div>
 
     <div class="ba-row" data-stagger>
       <article class="ba-card">
         <div class="ba-frame" data-ba>
-          <img src="/trabalhos/precision-smile-atelier/img/photo-1606811841689-23dfddce3e95-w900-26fd42.jpg" alt="Before — patient smile study" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('fb-on');this.remove();" />
-          <img class="ba-after" src="/trabalhos/precision-smile-atelier/img/photo-1588776814546-1ffcf47267a5-w900-6e99ff.jpg" alt="After — restored smile" loading="lazy" decoding="async" onerror="this.remove();" />
-          <span class="ba-tag before">Before</span><span class="ba-tag after">After</span>
+          <img src="/trabalhos/precision-smile-atelier/img/photo-1606811841689-23dfddce3e95-w900-26fd42.jpg" alt="Antes: estudo do sorriso do paciente" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('fb-on');this.remove();" />
+          <img class="ba-after" src="/trabalhos/precision-smile-atelier/img/photo-1588776814546-1ffcf47267a5-w900-6e99ff.jpg" alt="Depois: sorriso restaurado" loading="lazy" decoding="async" onerror="this.remove();" />
+          <span class="ba-tag before">Antes</span><span class="ba-tag after">Depois</span>
           <div class="ba-divider"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></svg></span></div>
         </div>
-        <div class="ba-meta"><b>Full Veneer Restoration</b><small>10 units · porcelain · 2 visits</small></div>
+        <div class="ba-meta"><b>Lentes de contato dental completas</b><small>10 elementos · porcelana · 2 consultas</small></div>
       </article>
       <article class="ba-card">
         <div class="ba-frame" data-ba>
-          <img src="/trabalhos/precision-smile-atelier/img/photo-1609840114035-3c981b782dfe-w900-010d07.jpg" alt="Before — patient smile study" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('fb-on');this.remove();" />
-          <img class="ba-after" src="/trabalhos/precision-smile-atelier/img/photo-1503676260728-1c00da094a0b-w900-a10e22.jpg" alt="After — restored smile" loading="lazy" decoding="async" onerror="this.remove();" />
-          <span class="ba-tag before">Before</span><span class="ba-tag after">After</span>
+          <img src="/trabalhos/precision-smile-atelier/img/photo-1609840114035-3c981b782dfe-w900-010d07.jpg" alt="Antes: estudo do sorriso do paciente" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('fb-on');this.remove();" />
+          <img class="ba-after" src="/trabalhos/precision-smile-atelier/img/photo-1503676260728-1c00da094a0b-w900-a10e22.jpg" alt="Depois: sorriso restaurado" loading="lazy" decoding="async" onerror="this.remove();" />
+          <span class="ba-tag before">Antes</span><span class="ba-tag after">Depois</span>
           <div class="ba-divider"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></svg></span></div>
         </div>
-        <div class="ba-meta"><b>Single Implant &amp; Crown</b><small>Guided · same-day temporary</small></div>
+        <div class="ba-meta"><b>Implante unitário e coroa</b><small>Guiado · provisório no mesmo dia</small></div>
       </article>
       <article class="ba-card">
         <div class="ba-frame" data-ba>
-          <img src="/trabalhos/precision-smile-atelier/img/photo-1607990281513-2c110a25bd8c-w900-14ebf5.jpg" alt="Before — patient smile study" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('fb-on');this.remove();" />
-          <img class="ba-after" src="/trabalhos/precision-smile-atelier/img/photo-1620916566398-39f1143ab7be-w900-192080.jpg" alt="After — restored smile" loading="lazy" decoding="async" onerror="this.remove();" />
-          <span class="ba-tag before">Before</span><span class="ba-tag after">After</span>
+          <img src="/trabalhos/precision-smile-atelier/img/photo-1607990281513-2c110a25bd8c-w900-14ebf5.jpg" alt="Antes: estudo do sorriso do paciente" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('fb-on');this.remove();" />
+          <img class="ba-after" src="/trabalhos/precision-smile-atelier/img/photo-1620916566398-39f1143ab7be-w900-192080.jpg" alt="Depois: sorriso restaurado" loading="lazy" decoding="async" onerror="this.remove();" />
+          <span class="ba-tag before">Antes</span><span class="ba-tag after">Depois</span>
           <div class="ba-divider"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></svg></span></div>
         </div>
-        <div class="ba-meta"><b>Whitening &amp; Alignment</b><small>Clear aligners · 6 months</small></div>
+        <div class="ba-meta"><b>Clareamento e alinhamento</b><small>Alinhadores transparentes · 6 meses</small></div>
       </article>
       <article class="ba-card">
         <div class="ba-frame" data-ba>
-          <img src="/trabalhos/precision-smile-atelier/img/photo-1598256989800-fe5f95da9787-w900-9ad207.jpg" alt="Before — patient smile study" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('fb-on');this.remove();" />
-          <img class="ba-after" src="/trabalhos/precision-smile-atelier/img/photo-1610216705422-caa3fcb6d158-w900-fb7a17.jpg" alt="After — restored smile" loading="lazy" decoding="async" onerror="this.remove();" />
-          <span class="ba-tag before">Before</span><span class="ba-tag after">After</span>
+          <img src="/trabalhos/precision-smile-atelier/img/photo-1598256989800-fe5f95da9787-w900-9ad207.jpg" alt="Antes: estudo do sorriso do paciente" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('fb-on');this.remove();" />
+          <img class="ba-after" src="/trabalhos/precision-smile-atelier/img/photo-1610216705422-caa3fcb6d158-w900-fb7a17.jpg" alt="Depois: sorriso restaurado" loading="lazy" decoding="async" onerror="this.remove();" />
+          <span class="ba-tag before">Antes</span><span class="ba-tag after">Depois</span>
           <div class="ba-divider"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></svg></span></div>
         </div>
-        <div class="ba-meta"><b>Full-Mouth Reconstruction</b><small>Implant-supported · 12 months</small></div>
+        <div class="ba-meta"><b>Reabilitação oral completa</b><small>Sobre implantes · 12 meses</small></div>
       </article>
     </div>
   </div>
@@ -712,30 +716,30 @@
     <div class="confid-media reveal" data-stagger>
       <div class="cm tall">
         <img src="/trabalhos/precision-smile-atelier/img/photo-1573496359142-b8d87734a5a2-w1100-f1e4c9.jpg"
-             alt="Confident patient smiling after treatment" loading="lazy" decoding="async" width="1100" height="1400"
+             alt="Paciente confiante sorrindo depois do tratamento" loading="lazy" decoding="async" width="1100" height="1400"
              onerror="this.style.display='none';" />
       </div>
       <div class="cm">
         <img src="/trabalhos/precision-smile-atelier/img/photo-1494790108377-be9c29b29330-w1100-207d20.jpg"
-             alt="Patient with a natural, healthy smile" loading="lazy" decoding="async" width="1100" height="825"
+             alt="Paciente com um sorriso natural e saudável" loading="lazy" decoding="async" width="1100" height="825"
              onerror="this.style.display='none';" />
       </div>
       <div class="cm">
         <img src="/trabalhos/precision-smile-atelier/img/photo-1629909613654-28e377c37b09-w1100-2a516d.jpg"
-             alt="Calm, modern treatment suite at the atelier" loading="lazy" decoding="async" width="1100" height="825"
+             alt="Sala de tratamento calma e moderna no ateliê" loading="lazy" decoding="async" width="1100" height="825"
              onerror="this.style.display='none';" />
       </div>
     </div>
     <div class="confid-copy reveal">
-      <span class="ribbon">The Confidence Dividend</span>
-      <h2>A smile you forget you're wearing.</h2>
-      <p>Beyond the engineering, the real outcome is quieter: you stop covering your mouth, you lead the meeting, you say yes to the photo. Precision is the method — confidence is the result.</p>
+      <span class="ribbon">O ganho em confiança</span>
+      <h2>Um sorriso que você esquece que está usando.</h2>
+      <p>Além da técnica, o resultado real é mais discreto: você para de cobrir a boca, conduz a reunião, aceita sair na foto. A precisão é o método; a confiança é o resultado.</p>
       <ul class="confid-list">
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span>Natural translucency matched to your face, not a template.</li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span>Comfortable, sedation-supported visits — calm by design.</li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span>Results engineered to last, backed in writing.</li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span>Translucidez natural ajustada ao seu rosto, não a um modelo pronto.</li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span>Consultas confortáveis, com sedação se precisar: calma desde o planejamento.</li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span>Resultados feitos para durar, com garantia por escrito.</li>
       </ul>
-      <a href="#book" class="btn btn-primary">Book Digital Assessment
+      <a href="#book" class="btn btn-primary">Agendar avaliação digital
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -746,51 +750,51 @@
 <section class="section" id="testimonials" style="padding-top:0;">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Patient Words</span>
-      <h2>The smile is the science. The relief is the point.</h2>
-      <p>A few of the people who walked in nervous and walked out grinning.</p>
+      <span class="eyebrow">Palavras dos pacientes</span>
+      <h2>O sorriso é a ciência. O alívio é o que importa.</h2>
+      <p>Algumas das pessoas que chegaram nervosas e saíram sorrindo.</p>
     </div>
     <div class="tst-row" data-stagger>
       <article class="tst-card">
-        <div class="tst-stars" aria-label="5 out of 5 stars">
+        <div class="tst-stars" aria-label="5 de 5 estrelas">
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
         </div>
-        <blockquote>"I saw my new smile on screen before they touched a thing. No guessing, no surprises — just the exact result they'd promised."</blockquote>
+        <blockquote>“Vi meu sorriso novo na tela antes de mexerem em qualquer coisa. Sem adivinhação, sem surpresas: exatamente o resultado prometido.”</blockquote>
         <div class="tst-who">
-          <span class="av"><img src="/trabalhos/precision-smile-atelier/img/photo-1438761681033-6461ffad8d80-w200-61f134.jpg" alt="Portrait of Sophie L." loading="lazy" decoding="async" width="96" height="96" onerror="this.style.display='none';"></span>
-          <span><b>Sophie L.</b><span>Full veneer restoration</span></span>
+          <span class="av"><img src="/trabalhos/precision-smile-atelier/img/photo-1438761681033-6461ffad8d80-w200-61f134.jpg" alt="Retrato de Sophie L." loading="lazy" decoding="async" width="96" height="96" onerror="this.style.display='none';"></span>
+          <span><b>Sophie L.</b><span>Lentes de contato dental completas</span></span>
         </div>
       </article>
       <article class="tst-card">
-        <div class="tst-stars" aria-label="5 out of 5 stars">
+        <div class="tst-stars" aria-label="5 de 5 estrelas">
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
         </div>
-        <blockquote>"Twenty years of dreading dentists, gone. The sedation, the calm, the same-day crown — I walked out the same afternoon, smiling for real."</blockquote>
+        <blockquote>“Vinte anos de pavor de dentista, acabaram. A sedação, a calma, a coroa no mesmo dia: saí na mesma tarde sorrindo de verdade.”</blockquote>
         <div class="tst-who">
-          <span class="av"><img src="/trabalhos/precision-smile-atelier/img/photo-1500648767791-00dcc994a43e-w200-f681b8.jpg" alt="Portrait of James R." loading="lazy" decoding="async" width="96" height="96" onerror="this.style.display='none';"></span>
-          <span><b>James R.</b><span>Single implant &amp; same-day crown</span></span>
+          <span class="av"><img src="/trabalhos/precision-smile-atelier/img/photo-1500648767791-00dcc994a43e-w200-f681b8.jpg" alt="Retrato de James R." loading="lazy" decoding="async" width="96" height="96" onerror="this.style.display='none';"></span>
+          <span><b>James R.</b><span>Implante unitário e coroa no mesmo dia</span></span>
         </div>
       </article>
       <article class="tst-card">
-        <div class="tst-stars" aria-label="5 out of 5 stars">
+        <div class="tst-stars" aria-label="5 de 5 estrelas">
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 20.5l1.4-6.8L2.2 9l6.9-.7L12 2z"/></svg>
         </div>
-        <blockquote>"The fixed quote was honoured to the penny and the financing made it effortless. Best money I've spent on myself — and it shows every morning."</blockquote>
+        <blockquote>“O orçamento fechado foi cumprido até o último centavo e o parcelamento deixou tudo simples. O melhor dinheiro que já gastei comigo, e aparece toda manhã.”</blockquote>
         <div class="tst-who">
-          <span class="av"><img src="/trabalhos/precision-smile-atelier/img/photo-1544005313-94ddf0286df2-w200-995807.jpg" alt="Portrait of Amara K." loading="lazy" decoding="async" width="96" height="96" onerror="this.style.display='none';"></span>
-          <span><b>Amara K.</b><span>Full-mouth reconstruction</span></span>
+          <span class="av"><img src="/trabalhos/precision-smile-atelier/img/photo-1544005313-94ddf0286df2-w200-995807.jpg" alt="Retrato de Amara K." loading="lazy" decoding="async" width="96" height="96" onerror="this.style.display='none';"></span>
+          <span><b>Amara K.</b><span>Reabilitação oral completa</span></span>
         </div>
       </article>
     </div>
@@ -799,19 +803,19 @@
     <div class="trustmarks reveal" data-stagger>
       <div class="tm">
         <span class="tmi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.4 7.7-8 9-4.6-1.3-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <span><b>GDC Registered</b><small>Every clinician accredited</small></span>
+        <span><b>Registro no CRO</b><small>Todos os profissionais credenciados</small></span>
       </div>
       <div class="tm">
         <span class="tmi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M9 14l-1 7 4-2 4 2-1-7"/></svg></span>
-        <span><b>10-Year Warranty</b><small>Implants guaranteed in writing</small></span>
+        <span><b>Garantia de 10 anos</b><small>Implantes garantidos por escrito</small></span>
       </div>
       <div class="tm">
         <span class="tmi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M9 21h6M12 17v4M8 8h8M8 11h5"/></svg></span>
-        <span><b>Fully Digital</b><small>Scan, plan, mill in-house</small></span>
+        <span><b>100% digital</b><small>Escaneamento, planejamento e fresagem na clínica</small></span>
       </div>
       <div class="tm">
         <span class="tmi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
-        <span><b>0% Financing</b><small>Spread over up to 24 months</small></span>
+        <span><b>Sem juros</b><small>Parcele em até 24 vezes</small></span>
       </div>
     </div>
   </div>
@@ -821,33 +825,33 @@
 <section class="section band">
   <div class="wrap">
     <div class="section-head reveal" style="max-width:560px;">
-      <span class="eyebrow">Why The Atelier</span>
-      <h2 style="color:#fff;">Six promises behind every smile.</h2>
+      <span class="eyebrow">Por que o ateliê</span>
+      <h2 style="color:#fff;">Seis promessas por trás de cada sorriso.</h2>
     </div>
     <div class="band-feats" data-stagger>
       <div class="feat">
         <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
-        <b>Precision</b><small>Planned to 0.02mm.</small>
+        <b>Precisão</b><small>Planejado com 0,02 mm.</small>
       </div>
       <div class="feat">
         <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 21s-7-4.6-9-9.5C1.6 7.7 4 5 7 5c2 0 3.4 1.2 5 3 1.6-1.8 3-3 5-3 3 0 5.4 2.7 4 6.5C19 16.4 12 21 12 21Z"/></svg></div>
-        <b>Comfort</b><small>Sedation &amp; calm care.</small>
+        <b>Conforto</b><small>Sedação e atendimento calmo.</small>
       </div>
       <div class="feat">
         <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 3l8 3v6c0 5-3.4 7.7-8 9-4.6-1.3-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <b>Warranty</b><small>10-year implant cover.</small>
+        <b>Garantia</b><small>Implantes com 10 anos de cobertura.</small>
       </div>
       <div class="feat">
         <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M9 21h6M12 17v4M8 8h8M8 11h5"/></svg></div>
-        <b>Technology</b><small>Fully digital workflow.</small>
+        <b>Tecnologia</b><small>Fluxo de trabalho 100% digital.</small>
       </div>
       <div class="feat">
         <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
-        <b>Financing</b><small>0% plans available.</small>
+        <b>Parcelamento</b><small>Planos sem juros.</small>
       </div>
       <div class="feat">
         <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 15a4 4 0 100-8 4 4 0 000 8Z"/><path d="M12 2l2 3 3-1-1 3 3 2-3 2 1 3-3-1-2 3-2-3-3 1 1-3-3-2 3-2-1-3 3 1 2-3Z"/></svg></div>
-        <b>Experience</b><small>22+ years of mastery.</small>
+        <b>Experiência</b><small>Mais de 22 anos de prática.</small>
       </div>
     </div>
   </div>
@@ -857,39 +861,39 @@
 <section class="section" id="specialists">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Meet Our Specialists</span>
-      <h2>Hands trained in surgery, eyes trained in art.</h2>
-      <p>A small, accredited team — each a specialist in their discipline, all working from a single digital plan.</p>
+      <span class="eyebrow">Conheça nossos especialistas</span>
+      <h2>Mãos treinadas em cirurgia, olhos treinados em arte.</h2>
+      <p>Uma equipe pequena e credenciada: cada um especialista na sua área, todos trabalhando a partir de um único plano digital.</p>
     </div>
 
     <div class="spec-row" data-stagger>
       <article class="spec-card">
         <div class="spec-photo">
-          <img src="/trabalhos/precision-smile-atelier/img/photo-1622253692010-333f2da6031d-w700-47580b.jpg" alt="Dr. Elena Voss, implantologist" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-          <div class="img-fallback"><span class="fb-label">Portrait</span></div>
+          <img src="/trabalhos/precision-smile-atelier/img/photo-1622253692010-333f2da6031d-w700-47580b.jpg" alt="Dra. Elena Voss, implantodontista" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="img-fallback"><span class="fb-label">Retrato</span></div>
         </div>
-        <div class="spec-body"><b>Dr. Elena Voss</b><span class="role">Lead Implantologist</span><p>Guided full-arch reconstruction and immediate-load implants.</p></div>
+        <div class="spec-body"><b>Dra. Elena Voss</b><span class="role">Implantodontista responsável</span><p>Reabilitação guiada da arcada completa e implantes com carga imediata.</p></div>
       </article>
       <article class="spec-card">
         <div class="spec-photo">
-          <img src="/trabalhos/precision-smile-atelier/img/photo-1612349317150-e413f6a5b16d-w700-ac2b94.jpg" alt="Dr. Marcus Reed, prosthodontist" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-          <div class="img-fallback"><span class="fb-label">Portrait</span></div>
+          <img src="/trabalhos/precision-smile-atelier/img/photo-1612349317150-e413f6a5b16d-w700-ac2b94.jpg" alt="Dr. Marcus Reed, protesista" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="img-fallback"><span class="fb-label">Retrato</span></div>
         </div>
-        <div class="spec-body"><b>Dr. Marcus Reed</b><span class="role">Cosmetic Prosthodontist</span><p>Veneers, smile design and ceramic artistry.</p></div>
+        <div class="spec-body"><b>Dr. Marcus Reed</b><span class="role">Protesista estético</span><p>Lentes de contato dental, planejamento do sorriso e arte em cerâmica.</p></div>
       </article>
       <article class="spec-card">
         <div class="spec-photo">
-          <img src="/trabalhos/precision-smile-atelier/img/photo-1559839734-2b71ea197ec2-w700-8f8bd8.jpg" alt="Dr. Aisha Khan, orthodontist" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-          <div class="img-fallback"><span class="fb-label">Portrait</span></div>
+          <img src="/trabalhos/precision-smile-atelier/img/photo-1559839734-2b71ea197ec2-w700-8f8bd8.jpg" alt="Dra. Aisha Khan, ortodontista" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="img-fallback"><span class="fb-label">Retrato</span></div>
         </div>
-        <div class="spec-body"><b>Dr. Aisha Khan</b><span class="role">Orthodontist</span><p>Clear-aligner alignment and bite correction.</p></div>
+        <div class="spec-body"><b>Dra. Aisha Khan</b><span class="role">Ortodontista</span><p>Alinhamento com alinhadores transparentes e correção da mordida.</p></div>
       </article>
       <article class="spec-card">
         <div class="spec-photo">
-          <img src="/trabalhos/precision-smile-atelier/img/photo-1537368910025-700350fe46c7-w700-fd1cdb.jpg" alt="Dr. Liam Carter, digital lab director" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-          <div class="img-fallback"><span class="fb-label">Portrait</span></div>
+          <img src="/trabalhos/precision-smile-atelier/img/photo-1537368910025-700350fe46c7-w700-fd1cdb.jpg" alt="Dr. Liam Carter, diretor do laboratório digital" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="img-fallback"><span class="fb-label">Retrato</span></div>
         </div>
-        <div class="spec-body"><b>Dr. Liam Carter</b><span class="role">Digital Lab Director</span><p>CAD/CAM milling and same-day restoration.</p></div>
+        <div class="spec-body"><b>Dr. Liam Carter</b><span class="role">Diretor do laboratório digital</span><p>Fresagem CAD/CAM e restauração no mesmo dia.</p></div>
       </article>
     </div>
   </div>
@@ -899,40 +903,40 @@
 <section class="section" id="faq" style="padding-top:0;">
   <div class="wrap cf-grid">
     <article class="commit-card reveal">
-      <span class="p-eyebrow">Our Commitment</span>
-      <h3>Your convenience, engineered in.</h3>
+      <span class="p-eyebrow">Nosso compromisso</span>
+      <h3>Sua comodidade, planejada desde o início.</h3>
       <ul class="check-list">
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Transparent fixed quotes</b><small>No surprises — your plan is priced before you commit.</small></span></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Evening &amp; weekend slots</b><small>Appointments designed around your schedule.</small></span></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>0% interest financing</b><small>Spread treatment over up to 24 months.</small></span></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Lifetime care programme</b><small>Calibration and check-ups for every restoration.</small></span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Orçamento fechado e transparente</b><small>Sem surpresas: seu plano tem preço definido antes de você decidir.</small></span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Horários à noite e no fim de semana</b><small>Consultas pensadas para a sua agenda.</small></span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Parcelamento sem juros</b><small>Divida o tratamento em até 24 vezes.</small></span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg></span><span><b>Programa de cuidado para a vida toda</b><small>Ajustes e revisões para cada restauração.</small></span></li>
       </ul>
-      <a href="#book" class="btn btn-gold" style="margin-top:28px;">Book Digital Assessment</a>
+      <a href="#book" class="btn btn-gold" style="margin-top:28px;">Agendar avaliação digital</a>
     </article>
 
     <div class="reveal">
-      <span class="eyebrow">Frequently Asked Questions</span>
-      <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin:16px 0 28px;">Answers, before you ask.</h2>
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin:16px 0 28px;">Respostas antes de você perguntar.</h2>
       <div class="faq">
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false"><span>Is the digital assessment painful or invasive?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
-          <div class="faq-a"><div class="faq-a-inner">Not at all. The assessment is a comfortable 3D scan and photographic session — no needles, no drilling. You leave with a clear, visual plan of what is possible.</div></div>
+          <button class="faq-q" aria-expanded="false"><span>A avaliação digital dói ou é invasiva?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
+          <div class="faq-a"><div class="faq-a-inner">De jeito nenhum. A avaliação é um escaneamento 3D confortável e uma sessão de fotos: sem agulhas, sem broca. Você sai com um plano claro e visual do que é possível.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false"><span>How long do same-day crowns actually last?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
-          <div class="faq-a"><div class="faq-a-inner">Our milled ceramic crowns are engineered for 15+ years of function and are covered by our restoration guarantee, provided you maintain your lifetime care programme.</div></div>
+          <button class="faq-q" aria-expanded="false"><span>Quanto tempo duram as coroas feitas no mesmo dia?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Nossas coroas de cerâmica fresada são feitas para mais de 15 anos de uso e contam com a nossa garantia de restauração, desde que você mantenha o programa de cuidado contínuo.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false"><span>Do you offer sedation for nervous patients?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
-          <div class="faq-a"><div class="faq-a-inner">Yes. We offer inhalation and IV sedation administered by our in-house anaesthetist, so even complex surgery can feel calm and effortless.</div></div>
+          <button class="faq-q" aria-expanded="false"><span>Vocês oferecem sedação para pacientes ansiosos?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Sim. Oferecemos sedação inalatória e intravenosa, aplicada pelo nosso anestesista, para que até cirurgias complexas sejam calmas e tranquilas.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false"><span>What does financing look like?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
-          <div class="faq-a"><div class="faq-a-inner">Treatment can be spread interest-free over up to 24 months, with longer terms available. Your fixed quote includes everything — scans, surgery, ceramics and aftercare.</div></div>
+          <button class="faq-q" aria-expanded="false"><span>Como funciona o parcelamento?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
+          <div class="faq-a"><div class="faq-a-inner">O tratamento pode ser parcelado sem juros em até 24 vezes, com prazos maiores disponíveis. O orçamento fechado inclui tudo: escaneamentos, cirurgia, cerâmicas e acompanhamento.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false"><span>Can I preview my smile before committing?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
-          <div class="faq-a"><div class="faq-a-inner">Always. Digital Smile Design lets you see — and approve — a photorealistic mockup of your new smile before any treatment begins.</div></div>
+          <button class="faq-q" aria-expanded="false"><span>Posso ver meu sorriso antes de decidir?</span><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Sempre. O planejamento digital do sorriso mostra, para você aprovar, uma simulação realista do seu novo sorriso antes de qualquer tratamento.</div></div>
         </div>
       </div>
     </div>
@@ -949,19 +953,19 @@
              onerror="this.style.display='none';" />
       </div>
       <div class="final-inner">
-        <span class="eyebrow center">Begin Your Study</span>
-        <h2>Ready to design your <span class="serif">perfect smile?</span></h2>
-        <p>Book a digital assessment and leave the same day with a visual mockup of your new smile, a fixed all-inclusive quote and a clear, financeable plan — no obligation, no surprises.</p>
+        <span class="eyebrow center">Comece o seu estudo</span>
+        <h2>Pronto para planejar o seu <span class="serif">sorriso ideal?</span></h2>
+        <p>Agende uma avaliação digital e saia no mesmo dia com uma simulação do seu novo sorriso, um orçamento fechado com tudo incluído e um plano claro e parcelável, sem compromisso e sem surpresas.</p>
         <div class="ctas">
-          <a href="#book" class="btn btn-gold">Book Digital Assessment
+          <a href="#book" class="btn btn-gold">Agendar avaliação digital
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="#treatments" class="btn btn-light">Plan My Smile</a>
+          <a href="#treatments" class="btn btn-light">Planejar meu sorriso</a>
         </div>
         <div class="final-trust">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg>Fixed quote, no surprises</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg>0% interest financing</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg>10-year implant warranty</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg>Orçamento fechado, sem surpresas</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg>Parcelamento sem juros</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 13l4 4L19 7"/></svg>Garantia de 10 anos nos implantes</span>
         </div>
       </div>
     </div>
@@ -980,47 +984,47 @@
             <circle cx="20" cy="20" r="19" stroke="#C9A96A" stroke-width="1"/>
             <path d="M13 13c2-2.4 5-2.4 7 0 2-2.4 5-2.4 7 0 1.6 1.9 1.2 5-.3 9-1 2.7-1.6 5-2.4 5-1 0-1.1-2.6-1.6-4.4-.4-1.4-.9-2-1.7-2s-1.3.6-1.7 2c-.5 1.8-.6 4.4-1.6 4.4-.8 0-1.4-2.3-2.4-5-1.5-4-1.9-7.1-.3-9Z" fill="#fff" stroke="#fff"/>
           </svg>
-          <span class="brand-txt"><b>PRECISION SMILE ATELIER</b><span>Implants &amp; Cosmetic Dentistry</span></span>
+          <span class="brand-txt"><b>PRECISION SMILE ATELIER</b><span>Implantes e estética dental</span></span>
         </div>
-        <p class="foot-about">An atelier where dental science and craftsmanship meet — engineering health, restoring confidence, one precise smile at a time.</p>
+        <p class="foot-about">Um ateliê onde a ciência odontológica e o trabalho artesanal se encontram: cuidando da saúde e devolvendo a confiança, um sorriso preciso de cada vez.</p>
       </div>
       <div class="foot-col">
-        <h4>Treatments</h4>
-        <a href="#treatments">Dental Implants</a>
-        <a href="#treatments">Porcelain Veneers</a>
-        <a href="#treatments">Same-Day Crowns</a>
-        <a href="#treatments">Clear Aligners</a>
-        <a href="#treatments">Full-Mouth Restoration</a>
+        <h4>Tratamentos</h4>
+        <a href="#treatments">Implantes dentários</a>
+        <a href="#treatments">Lentes de contato dental</a>
+        <a href="#treatments">Coroas no mesmo dia</a>
+        <a href="#treatments">Alinhadores transparentes</a>
+        <a href="#treatments">Reabilitação oral completa</a>
       </div>
       <div class="foot-col">
-        <h4>The Atelier</h4>
-        <a href="#technology">Technology</a>
-        <a href="#specialists">Our Specialists</a>
-        <a href="#results">Transformation Studies</a>
-        <a href="#faq">FAQ</a>
-        <a href="#book">Book Assessment</a>
+        <h4>O ateliê</h4>
+        <a href="#technology">Tecnologia</a>
+        <a href="#specialists">Nossos especialistas</a>
+        <a href="#results">Estudos de transformação</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#book">Agendar avaliação</a>
       </div>
       <div class="foot-col">
-        <h4>Patients</h4>
-        <a href="#book">Financing &amp; Plans</a>
-        <a href="#book">New Patient Form</a>
-        <a href="#faq">Sedation &amp; Comfort</a>
-        <a href="#book">Lifetime Care</a>
-        <a href="#book">Warranty</a>
+        <h4>Pacientes</h4>
+        <a href="#book">Parcelamento e planos</a>
+        <a href="#book">Ficha de novo paciente</a>
+        <a href="#faq">Sedação e conforto</a>
+        <a href="#book">Cuidado contínuo</a>
+        <a href="#book">Garantia</a>
       </div>
       <div class="foot-col foot-contact">
-        <h4>Visit Us</h4>
-        <p>14 Meridian Court<br>Marylebone, London W1G</p>
+        <h4>Visite-nos</h4>
+        <p>Rua do Ateliê<br>Jardins, São Paulo</p>
         <p>+44 (0)20 7946 0102</p>
         <p>hello@precisionsmile.co</p>
-        <form class="foot-news" onsubmit="return false;" aria-label="Newsletter signup">
-          <input type="email" placeholder="Your email" aria-label="Your email" />
-          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <form class="foot-news" onsubmit="return false;" aria-label="Cadastro na newsletter">
+          <input type="email" placeholder="Seu e-mail" aria-label="Seu e-mail" />
+          <button type="submit" aria-label="Assinar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Precision Smile Atelier. All rights reserved. · GDC registered.</span>
+      <span>© 2026 Precision Smile Atelier. Todos os direitos reservados. · Registro no CRO.</span>
       <div class="foot-social">
         <a href="#book" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
         <a href="#book" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M15 3h-3a4 4 0 00-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 011-1h3Z"/></svg></a>
@@ -1231,11 +1235,11 @@
       var pct = Math.round(litCount/N*100);
       if(pct > 100) pct = 100;
       pctEl.textContent = pct + "%";
-      statusEl.textContent = pct >= 100 ? "MODEL ALIGNED ✓" : "SCANNING…";
+      statusEl.textContent = pct >= 100 ? "MODELO ALINHADO ✓" : "ESCANEANDO…";
     }
     if(reduced){
       teeth.forEach(function(t){ t.el.classList.add("lit"); });
-      line.style.display="none"; pctEl.textContent="100%"; statusEl.textContent="MODEL ALIGNED ✓";
+      line.style.display="none"; pctEl.textContent="100%"; statusEl.textContent="MODELO ALINHADO ✓";
     } else {
       window.__perfLoop(svg, frame, 30);
     }

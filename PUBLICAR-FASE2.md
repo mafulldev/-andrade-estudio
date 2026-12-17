@@ -38,5 +38,5 @@ Se algo der errado depois do passo 7: Vercel › Deployments › escolher o depl
 
 ## Publicação (17/12/2026)
 - `main` no GitHub agora contém a Fase 2 (commit `f385b03`).
-- A Vercel gerou esse deploy como **Preview**, não como Production: o projeto não promove o `main` sozinho. O último deploy de produção é de 05/07/2026 (`6b26e40`).
+- A Vercel gerou esse deploy como **Preview**, não como Production: o projeto não promove o `main` sozinho. O último deploy de produção é de 05/07/2026 (`6b26e40`). **Atualização:** depois da promoção manual, os envios seguintes ao `main` passaram a ir direto para Production; não é mais preciso promover.
 - Para pôr no ar: abrir https://vercel.com/mafulldev-4783s-projects/andrade-estudio/9Kv5X5YowqTVvPEUY4zteaHX43Bx › menu "…" › **Promote to Production**. Conferir também Settings › Environments › Production › Branch Tracking (deve ser `main`).

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Longevity Sanctuary — A sanctuary for body, mind and lifespan</title>
-<meta name="description" content="The Longevity Sanctuary is a luxury wellness retreat where ancient wisdom meets modern science. Six rituals, longevity programs and world-class experts in a serene natural setting." />
+<title>The Longevity Sanctuary · Um refúgio para o corpo, a mente e a longevidade</title>
+<meta name="description" content="The Longevity Sanctuary é um retiro de bem-estar de alto padrão onde a sabedoria antiga encontra a ciência moderna. Seis rituais, programas de longevidade e especialistas renomados num cenário natural e sereno." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -399,6 +399,9 @@
 
   /* RESPONSIVE */
   @media(max-width:1023px){
+    .ritual-row{grid-template-columns:repeat(3,1fr)}
+    .ritual{min-width:0}
+    .ritual span{letter-spacing:.08em}
     .voice-grid{grid-template-columns:1fr;gap:1.2rem}
     .dir-grid{grid-template-columns:1fr;gap:2rem}
     .dir-photo{max-width:440px;margin:0 auto}
@@ -432,6 +435,8 @@
     .marks{gap:1.4rem 2rem}
     .marks span{font-size:1rem}
     .proof-stats{gap:1.6rem}
+    .nav-right>.btn{display:none}
+    .foot-grid>*{min-width:0}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;scroll-behavior:auto!important}
@@ -450,7 +455,7 @@
 <!-- ===== NAV ===== -->
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="The Longevity Sanctuary home">
+    <a class="brand" href="#top" aria-label="Início do The Longevity Sanctuary">
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 40 40" fill="none">
           <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1"/>
@@ -460,52 +465,52 @@
       </span>
       <span><b>The Longevity</b><span>Sanctuary</span></span>
     </a>
-    <nav aria-label="Primary">
+    <nav aria-label="Principal">
       <ul class="nav-menu">
         <li><a href="#sanctuary">Sanctuary</a></li>
-        <li><a href="#rituals">Rituals</a></li>
-        <li><a href="#programs">Programs</a></li>
-        <li><a href="#stay">Stay</a></li>
-        <li><a href="#experts">Experts</a></li>
+        <li><a href="#rituals">Rituais</a></li>
+        <li><a href="#programs">Programas</a></li>
+        <li><a href="#stay">Hospedagem</a></li>
+        <li><a href="#experts">Especialistas</a></li>
       </ul>
     </nav>
     <div class="nav-right">
-      <a href="#booking" class="btn btn-gold" style="padding:.7rem 1.3rem">Book Your Stay</a>
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+      <a href="#booking" class="btn btn-gold" style="padding:.7rem 1.3rem">Reserve sua estadia</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="overlay">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </header>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Site menu">
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu do site">
   <a href="#sanctuary">Sanctuary</a>
-  <a href="#rituals">Rituals</a>
-  <a href="#programs">Programs</a>
-  <a href="#stay">Stay</a>
-  <a href="#experts">Experts</a>
-  <a href="#booking" class="btn btn-gold">Book Your Stay</a>
+  <a href="#rituals">Rituais</a>
+  <a href="#programs">Programas</a>
+  <a href="#stay">Hospedagem</a>
+  <a href="#experts">Especialistas</a>
+  <a href="#booking" class="btn btn-gold">Reserve sua estadia</a>
 </div>
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
   <div class="hero-bg" id="heroBg">
     <img src="/trabalhos/the-longevity-sanctuary/img/photo-1506126613408-eca07ce68773-w1900-7a9d33.jpg"
-         alt="A person meditating cross-legged on a rock beside still water, surrounded by misty forested mountains at dawn"
+         alt="Pessoa meditando de pernas cruzadas sobre uma pedra à beira da água calma, cercada por montanhas com floresta e neblina ao amanhecer"
          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
     <div class="fallback" style="display:none"></div>
   </div>
   <div class="wrap hero-content">
-    <span class="eyebrow hero-eyebrow">Live longer · Live better</span>
-    <h1>Reverse the years. <em>Restore</em> your vitality.</h1>
-    <p class="sub">An immersive wellness retreat where ancient ritual meets longevity medicine — leave with a measurable biological age, a personalised protocol and the energy to use it.</p>
+    <span class="eyebrow hero-eyebrow">Viva mais · Viva melhor</span>
+    <h1>Volte no tempo. <em>Recupere</em> a sua vitalidade.</h1>
+    <p class="sub">Um retiro de bem-estar imersivo onde o ritual antigo encontra a medicina da longevidade: você sai com a sua idade biológica medida, um protocolo personalizado e energia para segui-lo.</p>
     <div class="hero-cta">
-      <a href="#booking" class="btn btn-gold">Reserve Your Stay
+      <a href="#booking" class="btn btn-gold">Reservar estadia
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#rituals" class="btn btn-ghost">Discover My Ritual</a>
+      <a href="#rituals" class="btn btn-ghost">Descobrir meu ritual</a>
     </div>
-    <p style="margin-top:1.4rem;font-size:.78rem;letter-spacing:.04em;color:rgba(250,246,236,.7)">Complimentary longevity consultation · No payment today · 2,400+ guests renewed</p>
+    <p style="margin-top:1.4rem;font-size:.78rem;letter-spacing:.04em;color:rgba(250,246,236,.7)">Consulta de longevidade como cortesia · Sem pagamento hoje · Mais de 2.400 hóspedes renovados</p>
   </div>
   <div class="seal" aria-hidden="true">
     <svg viewBox="0 0 120 120">
@@ -513,13 +518,13 @@
       <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(250,246,236,.5)" stroke-width="1"/>
       <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(201,168,94,.7)" stroke-width="1"/>
       <text fill="rgba(250,246,236,.9)" font-family="Inter" font-size="8.5" letter-spacing="3.4">
-        <textPath href="#cir" startOffset="0%">· EST. MMXII · LONGEVITY · WELLNESS · SANCTUARY </textPath>
+        <textPath href="#cir" startOffset="0%">· DESDE MMXII · LONGEVIDADE · BEM-ESTAR · REFÚGIO </textPath>
       </text>
       <path d="M60 74C60 67 55 61 49 59c2.5 9 7 12.5 11 15Zm0 0c0-7 5-13 11-15-2.5 9-7 12.5-11 15Z" fill="var(--gold)"/>
       <path d="M60 74V50" stroke="var(--gold)" stroke-width="1.2"/>
     </svg>
   </div>
-  <div class="scroll-cue"><span class="line"></span>Scroll to enter</div>
+  <div class="scroll-cue"><span class="line"></span>Role para entrar</div>
 </section>
 
 <!-- scalloped divider -->
@@ -532,7 +537,7 @@
 <!-- ===== TRUST BAR (social proof) ===== -->
 <section class="trustbar">
   <div class="wrap reveal">
-    <p class="lab">Trusted by leaders, athletes &amp; longevity seekers worldwide</p>
+    <p class="lab">Escolhido por líderes, atletas e pessoas em busca de longevidade no mundo todo</p>
     <div class="marks">
       <span>The <b>Vitality</b> Journal</span>
       <span><b>Æon</b> Wellness</span>
@@ -548,34 +553,34 @@
 <section class="rituals" id="rituals">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow center">The Six Rituals</span>
-      <h2>A practice for every dimension of you</h2>
-      <p>Each day at the Sanctuary moves through six guided rituals — a measured rhythm designed to restore the systems that govern how well, and how long, you live.</p>
+      <span class="eyebrow center">Os seis rituais</span>
+      <h2>Uma prática para cada dimensão de você</h2>
+      <p>Cada dia no refúgio passa por seis rituais guiados: um ritmo pensado para recuperar os sistemas que definem quão bem, e por quanto tempo, você vive.</p>
     </div>
     <div class="ritual-row">
       <div class="ritual reveal" data-d="1">
         <span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 40c8-6 14-12 14-21a8 8 0 00-14-5 8 8 0 00-14 5c0 9 6 15 14 21Z"/><path d="M24 14v26" opacity=".5"/></svg></span>
-        <h4>Breathe</h4><span>Pranayama</span>
+        <h4>Respirar</h4><span>Pranayama</span>
       </div>
       <div class="ritual reveal" data-d="2">
         <span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="14"/><path d="M24 10v8M24 30v8M10 24h8M30 24h8"/></svg></span>
-        <h4>Restore</h4><span>Bodywork</span>
+        <h4>Recupere</h4><span>Corpo</span>
       </div>
       <div class="ritual reveal" data-d="3">
         <span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 34l8-10 6 6 8-14 6 8"/><path d="M8 40h32"/></svg></span>
-        <h4>Measure</h4><span>Diagnostics</span>
+        <h4>Medir</h4><span>Diagnóstico</span>
       </div>
       <div class="ritual reveal" data-d="4">
         <span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 12c-6 4-9 9-9 16a9 9 0 0018 0c0-7-3-12-9-16Z"/><path d="M24 12c0 8 0 18 0 28" opacity=".5"/></svg></span>
-        <h4>Nourish</h4><span>Vitality cuisine</span>
+        <h4>Nutrir</h4><span>Culinária da vitalidade</span>
       </div>
       <div class="ritual reveal" data-d="5">
         <span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M34 26a12 12 0 11-12-16 9 9 0 0012 16Z"/><path d="M30 14l1.5 3 3 1.5-3 1.5L30 24l-1.5-3-3-1.5 3-1.5Z" fill="currentColor" stroke="none"/></svg></span>
-        <h4>Sleep</h4><span>Deep recovery</span>
+        <h4>Dormir</h4><span>Recuperação profunda</span>
       </div>
       <div class="ritual reveal" data-d="5">
         <span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 8c5 6 5 12 0 18-5-6-5-12 0-18Z"/><path d="M24 26c5 6 5 12 0 14-5-2-5-8 0-14Z"/></svg></span>
-        <h4>Renew</h4><span>Longevity therapy</span>
+        <h4>Renovar</h4><span>Terapia de longevidade</span>
       </div>
     </div>
   </div>
@@ -585,39 +590,39 @@
 <section class="planner-sec" id="sanctuary">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow center">Plan Your Day</span>
-      <h2>Ritual Planner</h2>
-      <p>A personalised itinerary, guided by your goals. Tap any moment of the day to preview the experience and the science behind it.</p>
+      <span class="eyebrow center">Planeje o seu dia</span>
+      <h2>Planejador de rituais</h2>
+      <p>Um roteiro personalizado, guiado pelos seus objetivos. Toque em qualquer momento do dia para ver a experiência e a ciência por trás dela.</p>
     </div>
     <div class="planner reveal" data-d="1">
       <div class="planner-left">
-        <span class="eyebrow hero-eyebrow" style="color:var(--sand)">A day in the sanctuary</span>
-        <h3>Your daily rhythm</h3>
-        <p class="intro">Six rituals, gently sequenced around your circadian clock.</p>
+        <span class="eyebrow hero-eyebrow" style="color:var(--sand)">Um dia no refúgio</span>
+        <h3>O seu ritmo diário</h3>
+        <p class="intro">Seis rituais, organizados com calma ao redor do seu relógio biológico.</p>
         <ul class="schedule" id="schedule">
-          <li data-key="breathe" class="active"><span class="time">06:30</span><span class="dot"></span><span class="s-body"><span class="s-act">Sunrise Breathwork</span><span class="s-note">Lakeside pranayama &amp; cold exposure</span></span></li>
-          <li data-key="measure"><span class="time">08:00</span><span class="dot"></span><span class="s-body"><span class="s-act">Biomarker Lab</span><span class="s-note">Blood panel &amp; VO₂ assessment</span></span></li>
-          <li data-key="nourish"><span class="time">09:30</span><span class="dot"></span><span class="s-body"><span class="s-act">Vitality Breakfast</span><span class="s-note">Polyphenol-rich, chef-prepared</span></span></li>
-          <li data-key="restore"><span class="time">12:00</span><span class="dot"></span><span class="s-body"><span class="s-act">Restorative Bodywork</span><span class="s-note">Lymphatic &amp; fascia therapy</span></span></li>
-          <li data-key="renew"><span class="time">16:00</span><span class="dot"></span><span class="s-body"><span class="s-act">Longevity Therapy</span><span class="s-note">Sauna, plunge &amp; red-light renewal</span></span></li>
-          <li data-key="sleep"><span class="time">21:00</span><span class="dot"></span><span class="s-body"><span class="s-act">Deep Sleep Ritual</span><span class="s-note">Sound bath &amp; wind-down protocol</span></span></li>
+          <li data-key="breathe" class="active"><span class="time">06:30</span><span class="dot"></span><span class="s-body"><span class="s-act">Respiração ao nascer do sol</span><span class="s-note">Pranayama à beira do lago e exposição ao frio</span></span></li>
+          <li data-key="measure"><span class="time">08:00</span><span class="dot"></span><span class="s-body"><span class="s-act">Laboratório de biomarcadores</span><span class="s-note">Exame de sangue e avaliação de VO₂</span></span></li>
+          <li data-key="nourish"><span class="time">09:30</span><span class="dot"></span><span class="s-body"><span class="s-act">Café da manhã da vitalidade</span><span class="s-note">Rico em polifenóis, preparado por chef</span></span></li>
+          <li data-key="restore"><span class="time">12:00</span><span class="dot"></span><span class="s-body"><span class="s-act">Terapia corporal restauradora</span><span class="s-note">Drenagem linfática e terapia de fáscia</span></span></li>
+          <li data-key="renew"><span class="time">16:00</span><span class="dot"></span><span class="s-body"><span class="s-act">Terapia de longevidade</span><span class="s-note">Sauna, imersão fria e luz vermelha</span></span></li>
+          <li data-key="sleep"><span class="time">21:00</span><span class="dot"></span><span class="s-body"><span class="s-act">Ritual do sono profundo</span><span class="s-note">Banho de som e protocolo para desacelerar</span></span></li>
         </ul>
       </div>
       <div class="planner-right">
         <div class="planner-photo">
           <img loading="lazy" id="plannerImg" src="/trabalhos/the-longevity-sanctuary/img/photo-1544161515-4ab6ce6db874-w1200-62d062.jpg"
-               alt="Morning breathwork session by misty water"
+               alt="Sessão de respiração pela manhã à beira da água com neblina"
                onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
           <div class="fallback" style="display:none"></div>
         </div>
         <div class="planner-detail">
-          <span class="tag" id="pTag">Ritual · Breathe</span>
-          <h4 id="pTitle">Sunrise Breathwork &amp; Cold Immersion</h4>
-          <p id="pDesc">Greet the day at the water's edge with guided pranayama and brief cold exposure — a practice shown to sharpen focus, prime the nervous system and elevate mood for the hours ahead.</p>
+          <span class="tag" id="pTag">Ritual · Respirar</span>
+          <h4 id="pTitle">Respiração ao nascer do sol e imersão no frio</h4>
+          <p id="pDesc">Comece o dia à beira da água com pranayama guiado e uma breve exposição ao frio: uma prática que aguça o foco, prepara o sistema nervoso e melhora o humor para as horas seguintes.</p>
           <div class="meta">
-            <div><strong id="pMeta1">45 min</strong><span>Duration</span></div>
-            <div><strong id="pMeta2">Lakeside Deck</strong><span>Location</span></div>
-            <div><strong id="pMeta3">Vagal tone</strong><span>Benefit</span></div>
+            <div><strong id="pMeta1">45 min</strong><span>Duração</span></div>
+            <div><strong id="pMeta2">Deque do lago</strong><span>Local</span></div>
+            <div><strong id="pMeta3">Tônus vagal</strong><span>Benefício</span></div>
           </div>
         </div>
       </div>
@@ -629,66 +634,66 @@
 <section class="programs" id="programs">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow center">Curated Programs</span>
-      <h2>Choose your path to renewal</h2>
-      <p>Four immersive retreats, each shaped around a single intention and led by our resident clinicians.</p>
+      <span class="eyebrow center">Programas exclusivos</span>
+      <h2>Escolha o seu caminho de renovação</h2>
+      <p>Quatro retiros imersivos, cada um com uma única intenção e conduzido pelos nossos médicos residentes.</p>
     </div>
     <div class="prog-grid">
       <article class="prog-card reveal" data-d="1">
         <div class="prog-thumb"><span class="num">01</span>
-          <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1540555700478-4be289fbecef-w900-464642.jpg" alt="Calm spa interior with botanical detoxification setting" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
+          <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1540555700478-4be289fbecef-w900-464642.jpg" alt="Interior de spa tranquilo, com ambiente botânico de desintoxicação" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
         </div>
         <div class="prog-body">
-          <h4>Detox</h4><div class="dur">5–7 nights</div>
+          <h4>Detox</h4><div class="dur">5 a 7 noites</div>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Cellular cleanse &amp; liver support</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Lymphatic drainage protocol</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Plant-based vitality cuisine</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Limpeza celular e apoio ao fígado</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Protocolo de drenagem linfática</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Culinária da vitalidade à base de plantas</li>
           </ul>
         </div>
       </article>
       <article class="prog-card reveal" data-d="2">
         <div class="prog-thumb"><span class="num">02</span>
-          <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1520206183501-b80df61043c2-w900-711710.jpg" alt="Serene bedroom designed for deep sleep" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
+          <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1520206183501-b80df61043c2-w900-711710.jpg" alt="Quarto sereno pensado para o sono profundo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
         </div>
         <div class="prog-body">
-          <h4>Sleep</h4><div class="dur">4–6 nights</div>
+          <h4>Dormir</h4><div class="dur">4 a 6 noites</div>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Circadian rhythm reset</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Nightly sleep architecture tracking</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Sound bath &amp; breath wind-down</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Ajuste do ritmo circadiano</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Acompanhamento noturno da qualidade do sono</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Banho de som e respiração para desacelerar</li>
           </ul>
         </div>
       </article>
       <article class="prog-card reveal" data-d="3">
         <div class="prog-thumb"><span class="num">03</span>
-          <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1571019613454-1cb2f99b2d8b-w900-9729f6.jpg" alt="Longevity diagnostics and movement practice" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
+          <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1571019613454-1cb2f99b2d8b-w900-9729f6.jpg" alt="Diagnóstico de longevidade e prática de movimento" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
         </div>
         <div class="prog-body">
-          <h4>Longevity</h4><div class="dur">7–10 nights</div>
+          <h4>Longevity</h4><div class="dur">7 a 10 noites</div>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Full biological-age panel</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Cellular &amp; mitochondrial therapy</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Personalised longevity protocol</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Painel completo de idade biológica</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Terapia celular e mitocondrial</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Protocolo de longevidade personalizado</li>
           </ul>
         </div>
       </article>
       <article class="prog-card reveal" data-d="4">
         <div class="prog-thumb"><span class="num">04</span>
-          <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1518611012118-696072aa579a-w900-ae4e50.jpg" alt="Athletic recovery and performance training outdoors" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
+          <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1518611012118-696072aa579a-w900-ae4e50.jpg" alt="Recuperação esportiva e treino de desempenho ao ar livre" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
         </div>
         <div class="prog-body">
-          <h4>Performance</h4><div class="dur">5–7 nights</div>
+          <h4>Desempenho</h4><div class="dur">5 a 7 noites</div>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>VO₂ max &amp; strength profiling</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Metabolic &amp; HRV optimisation</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Recovery &amp; resilience training</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>VO₂ máx. e perfil de força</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Otimização metabólica e da VFC</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>Recuperação e treino de resiliência</li>
           </ul>
         </div>
       </article>
     </div>
     <div style="text-align:center;margin-top:var(--s5)" class="reveal">
-      <a href="#booking" class="btn btn-line">Create My Renewal Plan
+      <a href="#booking" class="btn btn-line">Criar meu plano de renovação
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -699,18 +704,18 @@
 <section class="science">
   <div class="wrap science-grid">
     <div class="reveal">
-      <span class="eyebrow hero-eyebrow" style="color:var(--sand)">Wisdom meets science</span>
-      <h2>Ancient wisdom. Modern science. <em>Extraordinary results.</em></h2>
-      <p>For centuries, the world's longest-lived people have practiced rituals of breath, rest and nourishment. We pair that timeless knowledge with clinical-grade diagnostics and longevity medicine — translating intuition into measurable change.</p>
-      <p>Every guest leaves with a biomarker report, a personalised protocol, and a renewed relationship with their own vitality.</p>
+      <span class="eyebrow hero-eyebrow" style="color:var(--sand)">Sabedoria e ciência</span>
+      <h2>Sabedoria antiga. Ciência moderna. <em>Resultados extraordinários.</em></h2>
+      <p>Há séculos, os povos mais longevos do mundo praticam rituais de respiração, descanso e alimentação. Unimos esse conhecimento atemporal a diagnósticos de nível clínico e à medicina da longevidade, transformando intuição em mudança mensurável.</p>
+      <p>Cada hóspede sai com um relatório de biomarcadores, um protocolo personalizado e uma nova relação com a própria vitalidade.</p>
       <div class="stats">
-        <div class="st"><strong data-count="40" data-suffix="+">0</strong><span>Biomarkers tracked</span></div>
-        <div class="st"><strong data-count="98" data-suffix="%">0</strong><span>Guests renewed</span></div>
-        <div class="st"><strong data-count="12" data-suffix="">0</strong><span>Years of research</span></div>
+        <div class="st"><strong data-count="40" data-suffix="+">0</strong><span>Biomarcadores acompanhados</span></div>
+        <div class="st"><strong data-count="98" data-suffix="%">0</strong><span>Hóspedes renovados</span></div>
+        <div class="st"><strong data-count="12" data-suffix="">0</strong><span>Anos de pesquisa</span></div>
       </div>
     </div>
     <div class="science-img reveal" data-d="2">
-      <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1564890369478-c89ca6d9cde9-w1100-63aa23.jpg" alt="A golden bowl of herbal tea surrounded by fresh botanicals and dried herbs" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1564890369478-c89ca6d9cde9-w1100-63aa23.jpg" alt="Tigela dourada de chá de ervas cercada de plantas frescas e ervas secas" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
       <div class="fallback" style="display:none"></div>
       <div class="glow"></div>
     </div>
@@ -722,19 +727,19 @@
   <div class="proof-bg" id="proofBg">
     <img src="/trabalhos/the-longevity-sanctuary/img/photo-1545205597-3d9d02c29597-w1920-76d1a7.jpg"
          loading="lazy" decoding="async"
-         alt="A woman in serene movement practice at sunrise, overlooking a calm mountain valley"
+         alt="Mulher em prática de movimento ao nascer do sol, com vista para um vale calmo entre montanhas"
          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
     <div class="fallback" style="display:none"></div>
   </div>
   <div class="wrap">
     <div class="proof-inner reveal">
-      <span class="eyebrow hero-eyebrow" style="color:var(--sand)">Measured outcomes</span>
-      <h2>Guests don't just feel younger. <em>They measure it.</em></h2>
-      <p>Across every program, our guests leave with quantifiable change — verified in the lab, felt in daily life, and sustained long after they return home.</p>
+      <span class="eyebrow hero-eyebrow" style="color:var(--sand)">Resultados medidos</span>
+      <h2>Nossos hóspedes não só se sentem mais jovens. <em>Eles medem isso.</em></h2>
+      <p>Em todos os programas, os hóspedes saem com mudanças mensuráveis: comprovadas no laboratório, sentidas no dia a dia e mantidas muito depois de voltar para casa.</p>
       <div class="proof-stats">
-        <div class="st"><strong data-count="3" data-suffix=".4 yrs">0</strong><span>Avg. biological age reduced</span></div>
-        <div class="st"><strong data-count="2400" data-suffix="+">0</strong><span>Guests renewed</span></div>
-        <div class="st"><strong data-count="96" data-suffix="%">0</strong><span>Would return</span></div>
+        <div class="st"><strong data-count="3" data-suffix=".4 yrs">0</strong><span>Redução média da idade biológica</span></div>
+        <div class="st"><strong data-count="2400" data-suffix="+">0</strong><span>Hóspedes renovados</span></div>
+        <div class="st"><strong data-count="96" data-suffix="%">0</strong><span>Voltariam</span></div>
       </div>
     </div>
   </div>
@@ -744,51 +749,51 @@
 <section class="voices">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow center">Guest stories</span>
-      <h2>Transformations that last</h2>
-      <p>Real words from guests who arrived depleted and left measurably renewed.</p>
+      <span class="eyebrow center">Histórias de hóspedes</span>
+      <h2>Transformações que duram</h2>
+      <p>Palavras de hóspedes que chegaram esgotados e saíram renovados, com números.</p>
     </div>
     <div class="voice-grid">
       <article class="voice reveal" data-d="1">
-        <div class="stars" aria-label="Five out of five">
+        <div class="stars" aria-label="Cinco de cinco">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
         </div>
-        <blockquote>&ldquo;I arrived exhausted and left with a biological age four years younger — and the protocol to keep it that way. It reset how I live.&rdquo;</blockquote>
+        <blockquote>&ldquo;Cheguei exausta e saí com uma idade biológica quatro anos mais jovem, e com o protocolo para manter assim. Mudou o jeito como eu vivo.&rdquo;</blockquote>
         <div class="who">
-          <span class="av"><img loading="lazy" decoding="async" width="50" height="50" src="/trabalhos/the-longevity-sanctuary/img/photo-1494790108377-be9c29b29330-w120-f84676.jpg" alt="Portrait of Charlotte Vance" onerror="this.style.display='none'"></span>
-          <div><b>Charlotte Vance</b><span>Longevity Program</span></div>
+          <span class="av"><img loading="lazy" decoding="async" width="50" height="50" src="/trabalhos/the-longevity-sanctuary/img/photo-1494790108377-be9c29b29330-w120-f84676.jpg" alt="Retrato de Charlotte Vance" onerror="this.style.display='none'"></span>
+          <div><b>Charlotte Vance</b><span>Programa Longevidade</span></div>
         </div>
       </article>
       <article class="voice reveal" data-d="2">
-        <div class="stars" aria-label="Five out of five">
+        <div class="stars" aria-label="Cinco de cinco">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
         </div>
-        <blockquote>&ldquo;The diagnostics were genuinely clinical, but the experience felt like the most beautiful holiday of my life. I sleep deeply for the first time in a decade.&rdquo;</blockquote>
+        <blockquote>&ldquo;Os exames foram de nível clínico de verdade, mas a experiência pareceu as férias mais bonitas da minha vida. Durmo profundamente pela primeira vez em dez anos.&rdquo;</blockquote>
         <div class="who">
-          <span class="av"><img loading="lazy" decoding="async" width="50" height="50" src="/trabalhos/the-longevity-sanctuary/img/photo-1500648767791-00dcc994a43e-w120-f75281.jpg" alt="Portrait of James Okonkwo" onerror="this.style.display='none'"></span>
-          <div><b>James Okonkwo</b><span>Sleep Program</span></div>
+          <span class="av"><img loading="lazy" decoding="async" width="50" height="50" src="/trabalhos/the-longevity-sanctuary/img/photo-1500648767791-00dcc994a43e-w120-f75281.jpg" alt="Retrato de James Okonkwo" onerror="this.style.display='none'"></span>
+          <div><b>James Okonkwo</b><span>Programa Sono</span></div>
         </div>
       </article>
       <article class="voice reveal" data-d="3">
-        <div class="stars" aria-label="Five out of five">
+        <div class="stars" aria-label="Cinco de cinco">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
         </div>
-        <blockquote>&ldquo;As a CEO I came for the recovery. I left with a measurable VO₂ gain, a calmer mind, and habits that have held for a full year.&rdquo;</blockquote>
+        <blockquote>&ldquo;Como CEO, vim pela recuperação. Saí com um ganho de VO₂ medido, a mente mais calma e hábitos que se mantêm há um ano.&rdquo;</blockquote>
         <div class="who">
-          <span class="av"><img loading="lazy" decoding="async" width="50" height="50" src="/trabalhos/the-longevity-sanctuary/img/photo-1573497161161-c3e73707e25c-w120-df3b64.jpg" alt="Portrait of Isabelle Mercier" onerror="this.style.display='none'"></span>
-          <div><b>Isabelle Mercier</b><span>Performance Program</span></div>
+          <span class="av"><img loading="lazy" decoding="async" width="50" height="50" src="/trabalhos/the-longevity-sanctuary/img/photo-1573497161161-c3e73707e25c-w120-df3b64.jpg" alt="Retrato de Isabelle Mercier" onerror="this.style.display='none'"></span>
+          <div><b>Isabelle Mercier</b><span>Programa Desempenho</span></div>
         </div>
       </article>
     </div>
@@ -801,27 +806,27 @@
     <div class="dir-photo reveal" data-d="1">
       <img loading="lazy" decoding="async"
            src="/trabalhos/the-longevity-sanctuary/img/photo-1559839734-2b71ea197ec2-w1100-ad522a.jpg"
-           alt="Dr. Elena Rhodes, Medical Director, in clinical consultation"
+           alt="Dra. Elena Rhodes, diretora médica, em consulta"
            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
       <div class="fallback" style="display:none"></div>
-      <span class="badge">MD · Board-certified</span>
+      <span class="badge">Médica · Título de especialista</span>
     </div>
     <div class="dir-body reveal" data-d="2">
-      <span class="eyebrow">Clinical leadership</span>
-      <h2>Longevity medicine, led by <em>a physician</em> — not a trend.</h2>
-      <p>Every protocol at the Sanctuary is designed and overseen by our Medical Director. Your data is interpreted by clinicians, your plan is grounded in peer-reviewed science, and your safety is held to hospital standards throughout your stay.</p>
-      <p>It is the rare retreat where the spa and the laboratory answer to the same exacting clinical standard.</p>
+      <span class="eyebrow">Direção clínica</span>
+      <h2>Medicina da longevidade, conduzida por <em>uma médica</em> e não por modismo.</h2>
+      <p>Cada protocolo do refúgio é criado e supervisionado pela nossa diretora médica. Seus dados são interpretados por médicos, seu plano se apoia em ciência revisada por pares e sua segurança segue padrões hospitalares durante toda a estadia.</p>
+      <p>É o raro retiro em que o spa e o laboratório seguem o mesmo padrão clínico rigoroso.</p>
       <div class="dir-sign">
         <div>
-          <div class="nm">Dr. Elena Rhodes</div>
-          <div class="rl">Medical Director · Longevity Physician</div>
+          <div class="nm">Dra. Elena Rhodes</div>
+          <div class="rl">Diretora médica · Médica da longevidade</div>
         </div>
       </div>
       <div class="trust-marks">
-        <div class="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Clinically supervised</div>
-        <div class="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3"/></svg>Longevity accredited</div>
-        <div class="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Data privacy assured</div>
-        <div class="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Satisfaction guarantee</div>
+        <div class="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Supervisão clínica</div>
+        <div class="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3"/></svg>Certificação em longevidade</div>
+        <div class="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Privacidade dos dados garantida</div>
+        <div class="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Garantia de satisfação</div>
       </div>
     </div>
   </div>
@@ -832,31 +837,31 @@
   <div class="wrap">
     <div class="stay-head reveal">
       <div>
-        <span class="eyebrow">Where you rest</span>
-        <h2>Rest in natural luxury.</h2>
+        <span class="eyebrow">Onde você descansa</span>
+        <h2>Descanse num luxo natural.</h2>
       </div>
-      <p>Suites carved into the landscape, thermal waters and spa pavilions — every space designed to dissolve the noise of the world.</p>
+      <p>Suítes integradas à paisagem, águas termais e pavilhões de spa: cada espaço feito para silenciar o barulho do mundo.</p>
     </div>
     <div class="gallery">
       <div class="g-item tall reveal" data-d="1">
-        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1631049307264-da0ec9d70304-w900-cf989c.jpg" alt="Minimalist sanctuary suite with floor-to-ceiling forest views" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
-        <div class="cap"><span>Suite</span><h4>Forest Suite</h4></div>
+        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1631049307264-da0ec9d70304-w900-cf989c.jpg" alt="Suíte minimalista com vista para a floresta do chão ao teto" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
+        <div class="cap"><span>Suíte</span><h4>Suíte Floresta</h4></div>
       </div>
       <div class="g-item wide reveal" data-d="2">
-        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1572331165267-854da2b10ccc-w1200-ea86fd.jpg" alt="Spa treatment pavilion with warm natural light" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
-        <div class="cap"><span>Spa</span><h4>Thermal Pavilion</h4></div>
+        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1572331165267-854da2b10ccc-w1200-ea86fd.jpg" alt="Pavilhão de tratamentos com luz natural quente" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
+        <div class="cap"><span>Spa</span><h4>Pavilhão Termal</h4></div>
       </div>
       <div class="g-item reveal" data-d="3">
-        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1540541338287-41700207dee6-w900-8ce5f3.jpg" alt="Infinity pool overlooking misty mountains" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
-        <div class="cap"><span>Water</span><h4>Mineral Pool</h4></div>
+        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1540541338287-41700207dee6-w900-8ce5f3.jpg" alt="Piscina de borda infinita com vista para montanhas com neblina" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
+        <div class="cap"><span>Água</span><h4>Piscina Mineral</h4></div>
       </div>
       <div class="g-item wide reveal" data-d="2">
-        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1582719478250-c89cae4dc85b-w1200-ceb2d6.jpg" alt="Serene lounge with natural materials and soft daylight" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
-        <div class="cap"><span>Lounge</span><h4>The Conservatory</h4></div>
+        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1582719478250-c89cae4dc85b-w1200-ceb2d6.jpg" alt="Sala de estar serena com materiais naturais e luz suave" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
+        <div class="cap"><span>Estar</span><h4>O Jardim de Inverno</h4></div>
       </div>
       <div class="g-item tall reveal" data-d="3">
-        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1596178065887-1198b6148b2b-w900-a75ce7.jpg" alt="Sunlit yoga and movement studio with timber floors" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
-        <div class="cap"><span>Movement</span><h4>Light Studio</h4></div>
+        <img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1596178065887-1198b6148b2b-w900-a75ce7.jpg" alt="Estúdio de yoga e movimento com piso de madeira e muita luz" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div>
+        <div class="cap"><span>Movimento</span><h4>Estúdio de Luz</h4></div>
       </div>
     </div>
   </div>
@@ -866,39 +871,39 @@
 <section class="day" id="experts">
   <div class="wrap">
     <div class="agenda reveal">
-      <span class="eyebrow">A day, gently sequenced</span>
-      <h3>The daily agenda</h3>
-      <p class="lead">From first light to deep rest — a rhythm engineered around your biology.</p>
+      <span class="eyebrow">Um dia, com calma</span>
+      <h3>A agenda do dia</h3>
+      <p class="lead">Do primeiro raio de sol ao sono profundo: um ritmo pensado para o seu corpo.</p>
       <div class="timeline">
-        <div class="tl-step reveal" data-d="1"><span class="t">06:30</span><span class="ring"></span><h5>Awaken</h5><p>Breathwork &amp; cold exposure by the water</p></div>
-        <div class="tl-step reveal" data-d="2"><span class="t">08:00</span><span class="ring"></span><h5>Measure</h5><p>Diagnostics &amp; biomarker lab</p></div>
-        <div class="tl-step reveal" data-d="3"><span class="t">09:30</span><span class="ring"></span><h5>Nourish</h5><p>Vitality breakfast &amp; longevity tonics</p></div>
-        <div class="tl-step reveal" data-d="3"><span class="t">12:00</span><span class="ring"></span><h5>Restore</h5><p>Bodywork &amp; mindful movement</p></div>
-        <div class="tl-step reveal" data-d="2"><span class="t">16:00</span><span class="ring"></span><h5>Renew</h5><p>Thermal cycle &amp; cellular therapy</p></div>
-        <div class="tl-step reveal" data-d="1"><span class="t">21:00</span><span class="ring"></span><h5>Rest</h5><p>Sound bath &amp; deep-sleep ritual</p></div>
+        <div class="tl-step reveal" data-d="1"><span class="t">06:30</span><span class="ring"></span><h5>Despertar</h5><p>Respiração e exposição ao frio à beira da água</p></div>
+        <div class="tl-step reveal" data-d="2"><span class="t">08:00</span><span class="ring"></span><h5>Medir</h5><p>Diagnóstico e laboratório de biomarcadores</p></div>
+        <div class="tl-step reveal" data-d="3"><span class="t">09:30</span><span class="ring"></span><h5>Nutrir</h5><p>Café da manhã da vitalidade e tônicos de longevidade</p></div>
+        <div class="tl-step reveal" data-d="3"><span class="t">12:00</span><span class="ring"></span><h5>Restaurar</h5><p>Terapia corporal e movimento consciente</p></div>
+        <div class="tl-step reveal" data-d="2"><span class="t">16:00</span><span class="ring"></span><h5>Renovar</h5><p>Ciclo termal e terapia celular</p></div>
+        <div class="tl-step reveal" data-d="1"><span class="t">21:00</span><span class="ring"></span><h5>Descanso</h5><p>Banho de som e ritual do sono profundo</p></div>
       </div>
     </div>
 
     <div class="experts-head reveal">
-      <span class="eyebrow center">Your guides</span>
-      <h2>Guided by leading experts in longevity and well-being</h2>
+      <span class="eyebrow center">Seus guias</span>
+      <h2>Conduzido por especialistas em longevidade e bem-estar</h2>
     </div>
     <div class="experts">
       <article class="exp-card reveal" data-d="1">
-        <div class="exp-photo"><img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1559839734-2b71ea197ec2-w700-8f8bd8.jpg" alt="Portrait of Dr. Elena Rhodes, longevity physician" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div></div>
-        <div class="exp-body"><h4>Dr. Elena Rhodes</h4><div class="role">Longevity Physician</div><p>Pioneer in biological-age diagnostics and personalised longevity medicine.</p></div>
+        <div class="exp-photo"><img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1559839734-2b71ea197ec2-w700-8f8bd8.jpg" alt="Retrato da Dra. Elena Rhodes, médica da longevidade" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div></div>
+        <div class="exp-body"><h4>Dra. Elena Rhodes</h4><div class="role">Médica da longevidade</div><p>Pioneira no diagnóstico de idade biológica e na medicina da longevidade personalizada.</p></div>
       </article>
       <article class="exp-card reveal" data-d="2">
-        <div class="exp-photo"><img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1612349317150-e413f6a5b16d-w700-ac2b94.jpg" alt="Portrait of Dr. Amara Okafor, integrative nutrition lead" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div></div>
-        <div class="exp-body"><h4>Dr. Amara Okafor</h4><div class="role">Integrative Nutrition</div><p>Designs the polyphenol-rich cuisine behind every Vitality program.</p></div>
+        <div class="exp-photo"><img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1612349317150-e413f6a5b16d-w700-ac2b94.jpg" alt="Retrato da Dra. Amara Okafor, responsável pela nutrição integrativa" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div></div>
+        <div class="exp-body"><h4>Dra. Amara Okafor</h4><div class="role">Nutrição integrativa</div><p>Cria a culinária rica em polifenóis de cada programa Vitalidade.</p></div>
       </article>
       <article class="exp-card reveal" data-d="3">
-        <div class="exp-photo"><img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1622253692010-333f2da6031d-w700-47580b.jpg" alt="Portrait of Kenji Tanaka, breath and movement master" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div></div>
-        <div class="exp-body"><h4>Kenji Tanaka</h4><div class="role">Breath &amp; Movement</div><p>Master of pranayama, mobility and the science of restorative rest.</p></div>
+        <div class="exp-photo"><img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1622253692010-333f2da6031d-w700-47580b.jpg" alt="Retrato de Kenji Tanaka, mestre de respiração e movimento" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div></div>
+        <div class="exp-body"><h4>Kenji Tanaka</h4><div class="role">Respiração e movimento</div><p>Mestre de pranayama, mobilidade e da ciência do descanso restaurador.</p></div>
       </article>
       <article class="exp-card reveal" data-d="4">
-        <div class="exp-photo"><img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1573497019940-1c28c88b4f3e-w700-78d4db.jpg" alt="Portrait of Sofia Marchetti, sleep and recovery specialist" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div></div>
-        <div class="exp-body"><h4>Sofia Marchetti</h4><div class="role">Sleep &amp; Recovery</div><p>Leads our circadian and deep-recovery protocols for lasting renewal.</p></div>
+        <div class="exp-photo"><img loading="lazy" src="/trabalhos/the-longevity-sanctuary/img/photo-1573497019940-1c28c88b4f3e-w700-78d4db.jpg" alt="Retrato de Sofia Marchetti, especialista em sono e recuperação" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none"></div></div>
+        <div class="exp-body"><h4>Sofia Marchetti</h4><div class="role">Sono e recuperação</div><p>Conduz os nossos protocolos circadianos e de recuperação profunda, para uma renovação que dura.</p></div>
       </article>
     </div>
   </div>
@@ -908,42 +913,42 @@
 <section class="booking" id="booking">
   <div class="wrap booking-grid">
     <div class="reveal">
-      <span class="eyebrow hero-eyebrow" style="color:var(--sand)">Begin your renewal</span>
-      <h2>Reserve your stay. <em>Reclaim your years.</em></h2>
-      <p class="lead">Spaces are intentionally limited each season. Reserve now and our concierge will craft a personalised arrival around your goals, dates and chosen ritual — at no cost today.</p>
+      <span class="eyebrow hero-eyebrow" style="color:var(--sand)">Comece a sua renovação</span>
+      <h2>Reserve a sua estadia. <em>Recupere os seus anos.</em></h2>
+      <p class="lead">As vagas são limitadas de propósito a cada temporada. Reserve agora e nossa equipe prepara uma chegada personalizada de acordo com seus objetivos, datas e ritual escolhido, sem custo hoje.</p>
       <ul class="booking-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Complimentary pre-arrival longevity consultation</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Private transfer from the valley airfield</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Full biomarker report &amp; take-home protocol</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Consulta de longevidade como cortesia antes da chegada</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Traslado privativo do aeródromo do vale</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Relatório completo de biomarcadores e protocolo para levar para casa</li>
       </ul>
       <div class="booking-trust">
-        <span class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>Clinically supervised</span>
-        <span class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Secure &amp; private</span>
-        <span class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>No payment today</span>
+        <span class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>Supervisão clínica</span>
+        <span class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Seguro e privado</span>
+        <span class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Sem pagamento hoje</span>
       </div>
     </div>
     <form class="book reveal" data-d="2" id="bookForm" novalidate>
       <div id="formFields">
-        <h3>Reserve your experience</h3>
-        <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required placeholder="Your name"></div>
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@email.com"></div>
+        <h3>Reserve a sua experiência</h3>
+        <div class="field"><label for="name">Nome completo</label><input id="name" name="name" type="text" required placeholder="Seu nome"></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required placeholder="voce@email.com"></div>
         <div class="field row">
-          <div><label for="program">Program</label>
+          <div><label for="program">Programa</label>
             <select id="program" name="program">
-              <option>Detox</option><option selected>Longevity</option><option>Sleep</option><option>Performance</option>
+              <option>Detox</option><option selected>Longevity</option><option>Dormir</option><option>Desempenho</option>
             </select>
           </div>
-          <div><label for="date">Arrival</label><input id="date" name="date" type="date"></div>
+          <div><label for="date">Chegada</label><input id="date" name="date" type="date"></div>
         </div>
-        <button type="submit" class="btn btn-gold">Reserve Experience
+        <button type="submit" class="btn btn-gold">Reservar experiência
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
-        <p class="form-note">No payment today · A concierge will confirm within 24 hours.</p>
+        <p class="form-note">Sem pagamento hoje · Nossa equipe confirma em até 24 horas.</p>
       </div>
       <div class="form-success" id="formSuccess">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
-        <h3>Your journey has begun.</h3>
-        <p>Thank you. Our concierge will reach out shortly to craft your arrival.</p>
+        <h3>A sua jornada começou.</h3>
+        <p>Obrigado. Nossa equipe vai entrar em contato em breve para preparar a sua chegada.</p>
       </div>
     </form>
   </div>
@@ -953,8 +958,8 @@
 <section class="quote">
   <div class="wrap reveal">
     <div class="mark" aria-hidden="true">&ldquo;</div>
-    <blockquote>The greatest wealth is health.</blockquote>
-    <cite>— Virgil</cite>
+    <blockquote>A maior riqueza é a saúde.</blockquote>
+    <cite>— Virgílio</cite>
   </div>
 </section>
 
@@ -973,7 +978,7 @@
           </span>
           <span><b>The Longevity</b><span>Sanctuary</span></span>
         </a>
-        <p>A retreat where ancient ritual and modern science meet — to restore the body and extend the years that matter.</p>
+        <p>Um retiro onde o ritual antigo e a ciência moderna se encontram, para recuperar o corpo e estender os anos que importam.</p>
         <div class="foot-social">
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
           <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h-2a2 2 0 00-2 2v12M8 13h6"/></svg></a>
@@ -982,30 +987,30 @@
       </div>
       <div class="foot-col">
         <h5>Sanctuary</h5>
-        <ul><li><a href="#sanctuary">The Day</a></li><li><a href="#rituals">Six Rituals</a></li><li><a href="#stay">Accommodations</a></li><li><a href="#experts">Our Experts</a></li></ul>
+        <ul><li><a href="#sanctuary">O dia</a></li><li><a href="#rituals">Seis rituais</a></li><li><a href="#stay">Acomodações</a></li><li><a href="#experts">Nossos especialistas</a></li></ul>
       </div>
       <div class="foot-col">
-        <h5>Programs</h5>
-        <ul><li><a href="#programs">Detox</a></li><li><a href="#programs">Sleep</a></li><li><a href="#programs">Longevity</a></li><li><a href="#programs">Performance</a></li></ul>
+        <h5>Programas</h5>
+        <ul><li><a href="#programs">Detox</a></li><li><a href="#programs">Dormir</a></li><li><a href="#programs">Longevity</a></li><li><a href="#programs">Desempenho</a></li></ul>
       </div>
       <div class="foot-col">
-        <h5>Visit</h5>
-        <ul><li><a href="#booking">Book Your Stay</a></li><li><a href="#">Getting Here</a></li><li><a href="#">Journal</a></li><li><a href="#">Contact</a></li></ul>
+        <h5>Visite</h5>
+        <ul><li><a href="#booking">Reserve sua estadia</a></li><li><a href="#">Como chegar</a></li><li><a href="#">Revista</a></li><li><a href="#">Contato</a></li></ul>
       </div>
       <div class="foot-news">
-        <h5>The Quiet Letter</h5>
-        <p>Seasonal rituals and longevity insight, delivered gently.</p>
+        <h5>A Carta Tranquila</h5>
+        <p>Rituais da estação e conhecimento sobre longevidade, com calma.</p>
         <form class="news-form" id="newsForm">
-          <input type="email" aria-label="Email address" placeholder="Your email" required>
-          <button type="submit" aria-label="Subscribe">
+          <input type="email" aria-label="Endereço de e-mail" placeholder="Seu e-mail" required>
+          <button type="submit" aria-label="Assinar">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </form>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 The Longevity Sanctuary. Alpine Valley, Switzerland.</span>
-      <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Accessibility</a></span>
+      <span>© 2026 The Longevity Sanctuary. Vale Alpino, Suíça.</span>
+      <span><a href="#">Privacidade</a> · <a href="#">Termos</a> · <a href="#">Acessibilidade</a></span>
     </div>
   </div>
 </footer>
@@ -1092,24 +1097,24 @@
 
   /* Ritual planner */
   var data = {
-    breathe:{tag:'Ritual · Breathe', title:'Sunrise Breathwork &amp; Cold Immersion',
-      desc:"Greet the day at the water's edge with guided pranayama and brief cold exposure — a practice shown to sharpen focus, prime the nervous system and elevate mood for the hours ahead.",
-      m:['45 min','Lakeside Deck','Vagal tone'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1544161515-4ab6ce6db874-w1200-62d062.jpg'},
-    measure:{tag:'Ritual · Measure', title:'Biomarker Lab &amp; Assessment',
-      desc:'A clinical-grade panel of blood, body composition and VO₂ data establishes your baseline — the foundation for a protocol tuned precisely to your biology.',
-      m:['60 min','Diagnostics Lab','Biological age'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1576091160550-2173dba999ef-w1200-58286e.jpg'},
-    nourish:{tag:'Ritual · Nourish', title:'Vitality Breakfast',
-      desc:'A chef-prepared, polyphenol-rich table built around longevity nutrition — slow energy, deep flavour and the compounds that quiet inflammation.',
-      m:['Open','The Conservatory','Metabolic health'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1490645935967-10de6ba17061-w1200-02cd9d.jpg'},
-    restore:{tag:'Ritual · Restore', title:'Restorative Bodywork',
-      desc:'Lymphatic and fascia therapy releases stored tension and improves circulation — the body unwinding under expert, unhurried hands.',
-      m:['75 min','Thermal Pavilion','Recovery'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1600334129128-685c5582fd35-w1200-2e369b.jpg'},
-    renew:{tag:'Ritual · Renew', title:'Longevity Therapy',
-      desc:'A guided thermal cycle of sauna, cold plunge and red-light renewal stimulates cellular repair and resilience — modern science in a timeless rhythm.',
-      m:['90 min','Thermal Pavilion','Cellular repair'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1556228578-8c89e6adf883-w1200-75d5fe.jpg'},
-    sleep:{tag:'Ritual · Sleep', title:'Deep Sleep Ritual',
-      desc:'A sound bath and breath-led wind-down lower the nervous system into rest, while your sleep architecture is gently tracked through the night.',
-      m:['60 min','Forest Suite','Deep recovery'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1520206183501-b80df61043c2-w1200-cc46b6.jpg'}
+    breathe:{tag:'Ritual · Respirar', title:'Respiração ao nascer do sol e imersão no frio',
+      desc:"Comece o dia à beira da água com pranayama guiado e uma breve exposição ao frio: uma prática que aguça o foco, prepara o sistema nervoso e melhora o humor para as horas seguintes.",
+      m:['45 min','Deque do lago','Tônus vagal'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1544161515-4ab6ce6db874-w1200-62d062.jpg'},
+    measure:{tag:'Ritual · Medir', title:'Laboratório de biomarcadores e avaliação',
+      desc:'Um painel de nível clínico com exame de sangue, composição corporal e VO₂ define o seu ponto de partida: a base de um protocolo ajustado com precisão ao seu corpo.',
+      m:['60 min','Laboratório','Idade biológica'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1576091160550-2173dba999ef-w1200-58286e.jpg'},
+    nourish:{tag:'Ritual · Nutrir', title:'Café da manhã da vitalidade',
+      desc:'Uma mesa preparada por chef, rica em polifenóis e pensada para a nutrição da longevidade: energia constante, sabor marcante e os compostos que acalmam a inflamação.',
+      m:['Livre','O Jardim de Inverno','Saúde metabólica'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1490645935967-10de6ba17061-w1200-02cd9d.jpg'},
+    restore:{tag:'Ritual · Restaurar', title:'Terapia corporal restauradora',
+      desc:'Drenagem linfática e terapia de fáscia liberam a tensão acumulada e melhoram a circulação: o corpo relaxa em mãos experientes e sem pressa.',
+      m:['75 min','Pavilhão Termal','Recuperação'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1600334129128-685c5582fd35-w1200-2e369b.jpg'},
+    renew:{tag:'Ritual · Renovar', title:'Terapia de longevidade',
+      desc:'Um ciclo termal guiado de sauna, imersão fria e luz vermelha estimula o reparo celular e a resiliência: ciência moderna num ritmo atemporal.',
+      m:['90 min','Pavilhão Termal','Reparo celular'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1556228578-8c89e6adf883-w1200-75d5fe.jpg'},
+    sleep:{tag:'Ritual · Dormir', title:'Ritual do sono profundo',
+      desc:'Um banho de som e uma respiração para desacelerar levam o sistema nervoso ao descanso, enquanto a qualidade do seu sono é acompanhada com cuidado durante a noite.',
+      m:['60 min','Suíte Floresta','Recuperação profunda'], img:'/trabalhos/the-longevity-sanctuary/img/photo-1520206183501-b80df61043c2-w1200-cc46b6.jpg'}
   };
   var sched = document.getElementById('schedule');
   var pImg=document.getElementById('plannerImg'), pTag=document.getElementById('pTag'),

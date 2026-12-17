@@ -8,7 +8,7 @@ ser publicado de graça.
 
 - `index.html`: o site inteiro. Os textos, as cores e as animações estão neste arquivo.
 - `img/`: as fotos de exemplo.
-{{IDIOMA}}
+
 ## 1. Veja funcionando
 
 Dê dois cliques em `index.html`. O site abre no navegador. As animações usam
