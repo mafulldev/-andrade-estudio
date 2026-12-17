@@ -35,3 +35,8 @@ Se algo der errado depois do passo 7: Vercel › Deployments › escolher o depl
 - Prévia (exige login na Vercel): `https://andrade-estudio-git-fase2-produtos-mafulldev-4783s-projects.vercel.app`
 - O site no ar não mudou.
 - Atenção: o Git deste computador está configurado como "Seu Nome <seu@email.com>". A Vercel recusa deploys com esse autor. O commit foi corrigido para o mesmo autor dos commits anteriores; para os próximos, configure o seu nome e e-mail no Git.
+
+## Publicação (17/12/2026)
+- `main` no GitHub agora contém a Fase 2 (commit `f385b03`).
+- A Vercel gerou esse deploy como **Preview**, não como Production: o projeto não promove o `main` sozinho. O último deploy de produção é de 05/07/2026 (`6b26e40`).
+- Para pôr no ar: abrir https://vercel.com/mafulldev-4783s-projects/andrade-estudio/9Kv5X5YowqTVvPEUY4zteaHX43Bx › menu "…" › **Promote to Production**. Conferir também Settings › Environments › Production › Branch Tracking (deve ser `main`).
