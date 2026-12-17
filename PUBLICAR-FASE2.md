@@ -29,3 +29,9 @@ Situação em 17/12/2026:
 
 ## Desfazer
 Se algo der errado depois do passo 7: Vercel › Deployments › escolher o deploy anterior › "Promote to Production" (volta em segundos). O banco não precisa mudar: as tabelas novas não afetam o site antigo.
+
+## Feito em 17/12/2026
+- Passo 1 concluído: ramo `fase2-produtos` no GitHub; a prévia da Vercel foi gerada com sucesso.
+- Prévia (exige login na Vercel): `https://andrade-estudio-git-fase2-produtos-mafulldev-4783s-projects.vercel.app`
+- O site no ar não mudou.
+- Atenção: o Git deste computador está configurado como "Seu Nome <seu@email.com>". A Vercel recusa deploys com esse autor. O commit foi corrigido para o mesmo autor dos commits anteriores; para os próximos, configure o seu nome e e-mail no Git.
