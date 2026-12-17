@@ -17,6 +17,7 @@ export type Categoria = "template" | "site" | "estruturado" | "assinatura";
 export type TipoProduto =
   | "template-apresentacao"
   | "template-sistema"
+  | "template-premium"
   | "site-apresentacao"
   | "site-sistema"
   | "loja-virtual"
@@ -53,6 +54,7 @@ export type Produto = {
 export const ROTULO_TIPO: Record<TipoProduto, string> = {
   "template-apresentacao": "Template de apresentação",
   "template-sistema": "Template com sistema",
+  "template-premium": "Template premium",
   "site-apresentacao": "Site de apresentação",
   "site-sistema": "Site com sistema",
   "loja-virtual": "Loja virtual",
@@ -189,6 +191,41 @@ const TEMPLATES: Produto[] = DESENHOS.map((d) => ({
   disponivel: true,
 }));
 
+// ---------- nível 1: templates premium (sites conceito do portfólio) ----------
+// Página única com animações de alto padrão, em HTML, CSS e JavaScript.
+// Só template: não há versão "site pronto" destes desenhos.
+
+const INCLUI_TEMPLATE_PREMIUM = [
+  "Código completo do site, em HTML, CSS e JavaScript",
+  "Animações de rolagem e efeitos de alto padrão prontos",
+  "Guia em português para trocar textos, fotos e cores",
+  "Uso liberado para um negócio",
+];
+
+const PREMIUM: [string, string, string, string, string, boolean][] = [
+  ["meridiano", "MERIDIANO", "Turismo e expedições", "Agências de viagem e turismo de experiência: roteiros em capítulos, paisagens em tela cheia e pedido de viagem.", "img/patagonia.jpg", false],
+  ["the-silent-vault", "THE SILENT VAULT", "Finanças e investimentos", "Gestoras, family offices e consultorias financeiras: posicionamento discreto, números e área de contato reservado.", "img/photo-1486406146926-c627a92ad1ab-w1920-4cb6e2.jpg", true],
+  ["the-longevity-sanctuary", "THE LONGEVITY SANCTUARY", "Bem-estar e spa", "Spas, clínicas de bem-estar e retiros: programas, ambientes, equipe e reserva de avaliação.", "img/photo-1506126613408-eca07ce68773-w1900-7a9d33.jpg", true],
+  ["the-invisible-engine", "THE INVISIBLE ENGINE", "Tecnologia e IA", "Empresas de tecnologia e software: produto, números de desempenho, casos e contato comercial.", "img/photo-1558494949-ef010cbdcc31-w1920-b8df78.jpg", true],
+  ["precision-smile-atelier", "PRECISION SMILE ATELIER", "Odontologia estética", "Clínicas de odontologia estética: tratamentos, antes e depois, equipe e agendamento de consulta.", "img/photo-1629909613654-28e377c37b09-w1920-db1e16.jpg", true],
+];
+
+const TEMPLATES_PREMIUM: Produto[] = PREMIUM.map(([slug, nome, nicho, resumo, foto, ingles]) => ({
+  slug: `template-${slug}`,
+  nome,
+  nicho,
+  categoria: "template",
+  tipo: "template-premium",
+  resumo: ingles ? `${resumo} Textos de exemplo em inglês.` : resumo,
+  precoCentavos: 39000,
+  prazo: "Link de download por e-mail assim que o pagamento é aprovado",
+  inclui: ingles ? [...INCLUI_TEMPLATE_PREMIUM, "Textos de exemplo em inglês: troque pelos seus"] : INCLUI_TEMPLATE_PREMIUM,
+  acao: "comprar",
+  demo: `/trabalhos/${slug}/index.html`,
+  img: `/trabalhos/${slug}/${foto}`,
+  disponivel: true,
+}));
+
 // ---------- nível 2: sites prontos personalizados ----------
 
 const INCLUI_SITE_APRESENTACAO = [
@@ -277,6 +314,7 @@ const ASSINATURAS: Produto[] = [
 
 export const PRODUTOS: Produto[] = [
   ...TEMPLATES,
+  ...TEMPLATES_PREMIUM,
   ...SITES,
   ...ESTRUTURADOS,
   ...ASSINATURAS,

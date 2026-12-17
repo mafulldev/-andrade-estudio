@@ -71,6 +71,30 @@ function pacoteSistema(origem: string, nome: string): Arquivos {
   return arquivos;
 }
 
+// ---------- premium (sites conceito, HTML puro de página única) ----------
+
+const INGLES = new Set(["the-silent-vault", "the-longevity-sanctuary", "the-invisible-engine", "precision-smile-atelier"]);
+
+function pacotePremium(origem: string, nome: string): Arquivos {
+  const dir = join(RAIZ, "public", "trabalhos", origem);
+  const arquivos: Arquivos = new Map();
+  for (const rel of listarTudo(dir)) {
+    if (rel === "thumb.svg") continue;
+    const bruto = readFileSync(join(dir, rel));
+    if (/\.(html|css|js)$/.test(rel)) {
+      // caminhos absolutos do portfólio viram relativos, para abrir em qualquer pasta
+      const t = bruto.toString("utf8").replaceAll(`/trabalhos/${origem}/`, "");
+      arquivos.set(rel, texto(rel === "index.html" ? limparHtml(t, true) : t));
+    } else arquivos.set(rel, bruto);
+  }
+  const idioma = INGLES.has(origem)
+    ? "\n**Idioma:** os textos de exemplo estão em inglês. Troque todos pelos seus,\nem português ou no idioma do seu público, e mude `lang=\"en\"` para\n`lang=\"pt-BR\"` na primeira linha do `index.html` se o site for em português.\n"
+    : "";
+  const guia = readFileSync(join(GUIAS, "GUIA-PREMIUM.md"), "utf8").replaceAll("{{NOME}}", nome).replace("{{IDIOMA}}", idioma);
+  arquivos.set("GUIA.md", texto(guia));
+  return arquivos;
+}
+
 // ---------- apresentação (Next.js exportado) ----------
 
 const GLOBALS_CSS = `/* Base do site: reset, revelação sem piscar e aviso na tela. */
@@ -391,7 +415,14 @@ let falhas = 0;
 
 for (const p of templates) {
   const origem = p.slug.replace(/^template-/, "");
-  const arquivos = p.tipo === "template-sistema" ? pacoteSistema(origem, p.nome) : pacoteApresentacao(origem, p.nome);
+  const arquivos =
+    p.tipo === "template-sistema"
+      ? pacoteSistema(origem, p.nome)
+      : p.tipo === "template-premium"
+        ? pacotePremium(origem, p.nome)
+        : pacoteApresentacao(origem, p.nome);
+  if ([...arquivos.keys()].some((rel) => /\.(html|css|js)$/.test(rel) && arquivos.get(rel)!.toString("utf8").includes("/trabalhos/")))
+    console.log(`${p.slug}: ainda há caminho /trabalhos/ no pacote`);
   arquivos.set("LICENCA.txt", readFileSync(join(GUIAS, "LICENCA.txt")));
 
   const sobras: string[] = [];
