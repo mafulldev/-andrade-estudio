@@ -14,6 +14,16 @@ export const TIPOS_EVENTO = [
   "demo_quero_click",
   "diagnostico_prefill",
   "pedido_enviado",
+  "raiox_iniciado",
+  "raiox_concluido",
+  "raiox_cta_click",
+  "loja_checkout",
+  "loja_pago",
+  "atendente_mensagem",
+  "orcamento_gerado",
+  "posts_gerados",
+  "avalia_plaquinha",
+  "assinatura_status",
 ] as const;
 
 export type TipoEvento = (typeof TIPOS_EVENTO)[number];

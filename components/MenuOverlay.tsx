@@ -15,17 +15,32 @@ import { registrarMotion } from "@/lib/motion/registro";
 
 registrarMotion();
 
-const ITENS: { num: string; rotulo: string; hash?: string; href?: string }[] = [
+type ItemMenu = { num: string; rotulo: string; hash?: string; href?: string };
+
+// Seções da página inicial: rolam dentro da home (ou levam até ela).
+const SECOES: ItemMenu[] = [
   { num: "01", rotulo: "Início", hash: "#cap-abertura" },
   { num: "02", rotulo: "Soluções", hash: "#cap-caminhos" },
   { num: "03", rotulo: "Projetos", hash: "#cap-modelos" },
-  { num: "04", rotulo: "Diagnóstico", href: "/diagnostico" },
-  { num: "05", rotulo: "Estúdio", hash: "#cap-estudio" },
-  { num: "06", rotulo: "Bastidores", hash: "#cap-bastidores" },
-  { num: "07", rotulo: "Investimento", hash: "#cap-investimento" },
-  { num: "08", rotulo: "Contato", hash: "#cap-final" },
-  { num: "09", rotulo: "Conceitos", href: "/conceitos" },
-  { num: "10", rotulo: "Pedir um modelo", href: "/pedido" },
+  { num: "04", rotulo: "Projeto real", hash: "#projeto-real" },
+  { num: "05", rotulo: "Diagnóstico", hash: "#cap-diagnostico" },
+  { num: "06", rotulo: "Estúdio", hash: "#cap-estudio" },
+  { num: "07", rotulo: "Bastidores", hash: "#cap-bastidores" },
+  { num: "08", rotulo: "Investimento", hash: "#cap-investimento" },
+  { num: "09", rotulo: "Contato", hash: "#cap-final" },
+];
+
+// Páginas do site: cada uma abre um endereço próprio.
+const PAGINAS: ItemMenu[] = [
+  { num: "P1", rotulo: "Página inicial", href: "/" },
+  { num: "P2", rotulo: "Loja de sites prontos", href: "/loja" },
+  { num: "P3", rotulo: "Sob medida: diagnóstico", href: "/diagnostico" },
+  { num: "P4", rotulo: "Raio-X do seu site", href: "/raio-x" },
+  { num: "P5", rotulo: "Portfólio", href: "/portfolio" },
+  { num: "P6", rotulo: "Atendente com IA", href: "/atendente" },
+  { num: "P7", rotulo: "Orçamento com Pix", href: "/orcamento" },
+  { num: "P8", rotulo: "Estúdio de Posts", href: "/posts" },
+  { num: "P9", rotulo: "Avalia Aqui", href: "/avalia" },
 ];
 
 const EMAIL = "ma.fulldev@gmail.com";
@@ -119,7 +134,7 @@ export default function MenuOverlay({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const aoEntrar = (e: Event) => {
       const link =
-        e.target instanceof Element ? e.target.closest(".menu-item a") : null;
+        e.target instanceof Element ? e.target.closest(".menu-item--secao a") : null;
       const num = link?.querySelector(".mi-num");
       if (!num || gsap.isTweening(num)) return;
       gsap.to(num, {
@@ -206,23 +221,49 @@ export default function MenuOverlay({
           </button>
         </div>
 
-        <nav aria-label="Seções do site">
-          <ul className="menu-lista">
-            {ITENS.map((item) => (
-              <li className="menu-item" key={item.num}>
-                <Link
-                  href={item.href ?? (emHome ? item.hash! : `/${item.hash}`)}
-                  onClick={cliqueItem(item.hash)}
-                >
-                  <span className="mi-inner">
-                    <span className="mi-num">{item.num}</span>
-                    <span className="mi-rotulo">{item.rotulo}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="menu-grupos">
+          <nav aria-label="Seções da página inicial" className="menu-grupo">
+            <span className="label menu-grupo-titulo">
+              Seções da página inicial
+            </span>
+            <ul className="menu-lista">
+              {SECOES.map((item) => (
+                <li className="menu-item menu-item--secao" key={item.num}>
+                  <Link
+                    href={emHome ? item.hash! : `/${item.hash}`}
+                    onClick={cliqueItem(item.hash)}
+                  >
+                    <span className="mi-inner">
+                      <span className="mi-num">{item.num}</span>
+                      <span className="mi-rotulo">{item.rotulo}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Páginas do site" className="menu-grupo">
+            <span className="label menu-grupo-titulo">Páginas do site</span>
+            <ul className="menu-lista">
+              {PAGINAS.map((item) => (
+                <li className="menu-item menu-item--pagina" key={item.num}>
+                  <Link
+                    href={item.href!}
+                    onClick={cliqueItem()}
+                    aria-current={path === item.href ? "page" : undefined}
+                  >
+                    <span className="mi-inner">
+                      <span className="mi-num" aria-hidden="true">
+                        {"\u2197"}
+                      </span>
+                      <span className="mi-rotulo">{item.rotulo}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
 
         <div className="menu-rodape">
           <span className="label">Estúdio digital</span>

@@ -325,3 +325,124 @@ export async function enviarNotificacaoInterna(
   if (error)
     console.log("[emails] falha na notificação interna:", error.message);
 }
+
+// ---------------------------------------------------------------------------
+// Orçamento com Pix (plano completo): avisos só para o PROFISSIONAL dono da
+// conta. O sistema nunca escreve para o cliente dele (sem spam, LGPD).
+
+export type AvisoOrcamento = {
+  para: string;
+  tipo: "aceito" | "recusado" | "lembrete";
+  numero: string;
+  cliente: string | null;
+  total: string;
+  cobrar: string | null;
+  painel: string;
+  whatsappTexto?: string;
+};
+
+export async function enviarAvisoOrcamento(d: AvisoOrcamento): Promise<boolean> {
+  const cliente = resend();
+  if (!cliente) return false;
+  const quem = d.cliente ? escaparHtml(d.cliente) : "Seu cliente";
+  const titulo =
+    d.tipo === "aceito"
+      ? `${quem} aprovou o orçamento ${d.numero}`
+      : d.tipo === "recusado"
+        ? `${quem} recusou o orçamento ${d.numero}`
+        : `Lembrete: orçamento ${d.numero} aprovado e ainda sem pagamento`;
+  const corpo =
+    d.tipo === "aceito"
+      ? `O orçamento ${d.numero} (${d.total}) foi aprovado.${d.cobrar ? ` O cliente já vê o Pix de ${d.cobrar} na página do orçamento.` : ""} Quando o dinheiro cair, marque como pago no painel.`
+      : d.tipo === "recusado"
+        ? `O orçamento ${d.numero} (${d.total}) foi recusado pelo cliente. Talvez valha uma conversa para entender o motivo.`
+        : `O orçamento ${d.numero} (${d.total}) foi aprovado há alguns dias e ainda não está marcado como pago. Se o Pix já caiu, marque no painel. Se não, mande um lembrete ao cliente.`;
+  const botaoWhats = d.whatsappTexto
+    ? `<p style="${estiloTexto}"><a href="https://wa.me/?text=${encodeURIComponent(d.whatsappTexto)}" style="color:#8a6d2f;">Enviar lembrete pelo WhatsApp</a></p>`
+    : "";
+  const html = moldura(`
+    <h1 style="${estiloTitulo}">${titulo}</h1>
+    <p style="${estiloTexto}">${corpo}</p>
+    ${botaoWhats}
+    <p style="${estiloTexto}"><a href="${d.painel}" style="color:#8a6d2f;">Abrir o painel de orçamentos</a></p>
+  `);
+  const assunto = titulo.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  const { error } = await cliente.emails.send({ from: REMETENTE, to: d.para, subject: assunto, html });
+  if (error) {
+    console.log("[emails] falha no aviso de orçamento:", error.message);
+    return false;
+  }
+  return true;
+}
+
+
+// ---------------------------------------------------------------------------
+// Avalia Aqui: aviso ao DONO quando um cliente deixa recado privado.
+
+export type AvisoRecado = {
+  para: string;
+  negocio: string;
+  nota: number;
+  recado: string;
+  contato: string | null;
+  painel: string;
+};
+
+export async function enviarRecadoAvalia(d: AvisoRecado): Promise<boolean> {
+  const cliente = resend();
+  if (!cliente) return false;
+  const titulo = `Novo recado de cliente (nota ${d.nota}) · ${d.negocio}`;
+  const html = moldura(`
+    <h1 style="${estiloTitulo}">Um cliente deixou um recado para você</h1>
+    <p style="${estiloTexto}">Nota: <strong>${d.nota} de 5</strong></p>
+    <p style="${estiloDestaque}">${escaparHtml(d.recado)}</p>
+    ${d.contato ? `<p style="${estiloTexto}">Contato deixado pelo cliente: ${escaparHtml(d.contato)}</p>` : `<p style="${estiloTexto}">O cliente não deixou contato.</p>`}
+    <p style="${estiloTexto}"><a href="${d.painel}" style="color:#8a6d2f;">Abrir o painel do Avalia Aqui</a></p>
+  `);
+  const { error } = await cliente.emails.send({ from: REMETENTE, to: d.para, subject: titulo, html });
+  if (error) {
+    console.log("[emails] falha no aviso de recado:", error.message);
+    return false;
+  }
+  return true;
+}
+
+// Loja: entrega do template comprado. Vai só para o e-mail que o próprio
+// comprador informou no pedido, depois do pagamento aprovado.
+
+export type EntregaTemplate = {
+  para: string;
+  nome: string | null;
+  produto: string;
+  link: string;
+  validadeDias: number;
+};
+
+export async function enviarEntregaTemplate(d: EntregaTemplate): Promise<boolean> {
+  const cliente = resend();
+  if (!cliente) return false;
+  const titulo = `Seu template ${d.produto} está pronto para baixar`;
+  const primeiroNome = d.nome ? escaparHtml(d.nome.split(" ")[0]) : null;
+  const html = moldura(`
+    <h1 style="${estiloTitulo}">${escaparHtml(titulo)}</h1>
+    <p style="${estiloTexto}">${primeiroNome ? `Olá, ${primeiroNome}.` : "Olá."} O pagamento foi aprovado. Obrigado pela compra!</p>
+    <p style="${estiloTexto}"><a href="${d.link}" style="color:#8a6d2f;font-weight:600;">Baixar o template ${escaparHtml(d.produto)} (.zip)</a></p>
+    <div style="${estiloDestaque}">
+      O link vale por <strong>${d.validadeDias} dias</strong>. Baixe e guarde o arquivo no seu computador.<br><br>
+      Dentro do pacote está o <strong>GUIA.md</strong>, com o passo a passo para trocar textos, fotos e cores e publicar de graça.
+    </div>
+    <p style="${estiloTexto}">O link venceu ou deu algum problema? É só responder este e-mail.</p>
+  `);
+  const { error } = await cliente.emails.send({
+    from: REMETENTE,
+    replyTo: process.env.ADMIN_EMAIL,
+    to: d.para,
+    subject: titulo,
+    html,
+  });
+  if (error) {
+    console.log("[emails] falha na entrega do template:", error.message);
+    return false;
+  }
+  return true;
+}

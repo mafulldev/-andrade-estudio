@@ -1,0 +1,261 @@
+/* Raio-X: formulário e relatório no sistema SOLACE (hairlines, serif nos
+   números, monocromático). Só tokens da casa; as faixas de nota usam o
+   accent e a opacidade, nunca cor literal. */
+
+.raiox {
+  max-width: 980px;
+  display: grid;
+  gap: clamp(32px, 6vh, 64px);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 32px;
+}
+
+.ajuda {
+  grid-column: 1 / -1;
+  font-size: 0.88rem;
+}
+
+.erro {
+  color: var(--ink);
+}
+
+.etapas {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.etapas li {
+  transition: opacity 0.45s var(--ease);
+}
+
+.feita {
+  opacity: 0.45;
+}
+
+.feita::before {
+  content: "✓  ";
+}
+
+.atual {
+  color: var(--ink);
+}
+
+.atual::before {
+  content: "→  ";
+}
+
+.futura {
+  opacity: 0.25;
+}
+
+.relatorio {
+  display: grid;
+  gap: 28px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-soft);
+  outline: none;
+}
+
+.topo {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.nota {
+  display: grid;
+  gap: 8px;
+}
+
+.notaNum {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(4.5rem, 12vw, 8rem);
+  line-height: 0.9;
+  color: var(--ink);
+}
+
+.nota[data-faixa="ruim"] .notaNum,
+.barra[data-faixa="ruim"] > span {
+  color: var(--accent);
+}
+
+.barras {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.barras li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 36px;
+  gap: 16px;
+  align-items: center;
+  font-size: 0.92rem;
+}
+
+.barraNum {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.barra {
+  height: 4px;
+  background: var(--line-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.barra > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+  transition: width 1s var(--ease);
+}
+
+.barra[data-faixa="medio"] > span {
+  opacity: 0.6;
+}
+
+.barra[data-faixa="ruim"] > span {
+  background: var(--accent);
+}
+
+.resumo {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.35;
+  max-width: 46ch;
+}
+
+.subtitulo {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.prioridades {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.prioridades li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.prioridades h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.prioridades p + p {
+  margin-top: 6px;
+}
+
+.num {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  color: var(--muted);
+}
+
+.ganho {
+  max-width: 60ch;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.linkSimples {
+  background: none;
+  border: 0;
+  padding: 12px 0;
+  min-height: 44px;
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.linkSimples:hover,
+.linkSimples:focus-visible {
+  color: var(--ink);
+}
+
+.detalhes summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.detalhes ul {
+  list-style: none;
+  padding: 8px 0 16px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.detalhes li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.detalhes li[data-ok="false"] .marca {
+  color: var(--accent);
+}
+
+.marca {
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .barras li {
+    grid-template-columns: 90px minmax(0, 1fr) 32px;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra > span,
+  .etapas li {
+    transition: none;
+  }
+}

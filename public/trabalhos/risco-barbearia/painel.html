@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do barbeiro · RISCO Barbearia (demonstração)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#EFE7DA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="panel-page">
+  <a class="skip" href="#agenda">Pular para a agenda</a>
+
+  <div class="demo-strip demo-strip--ink" role="note">
+    <span><strong>Visão do dono.</strong> Os agendamentos feitos no site aparecem aqui na hora. Dados de demonstração, salvos só neste navegador.</span>
+    <span class="demo-strip__links">
+      <a href="index.html">← Voltar ao site da barbearia</a>
+      <a href="/" target="_blank" rel="noopener">Criado por ANDRADE, Estúdio digital ↗</a>
+    </span>
+  </div>
+
+  <header class="p-top">
+    <a class="brand" href="index.html">RISCO<span>/painel</span></a>
+    <div class="p-datenav" role="group" aria-label="Navegar entre dias">
+      <button type="button" class="p-icon" data-day="-1" aria-label="Dia anterior">←</button>
+      <button type="button" class="p-today" data-day="0">Hoje</button>
+      <button type="button" class="p-icon" data-day="1" aria-label="Próximo dia">→</button>
+      <h1 class="p-date" data-date-label aria-live="polite"></h1>
+    </div>
+    <div class="p-top__actions">
+      <button type="button" class="btn btn--ink btn--sm" data-open-block>Bloquear horário</button>
+    </div>
+  </header>
+
+  <main class="p-main">
+    <section class="p-stats" aria-label="Resumo do dia" data-stats></section>
+
+    <section class="p-agenda" id="agenda" aria-label="Agenda do dia">
+      <div class="p-grid" data-grid></div>
+    </section>
+
+    <section class="p-side" aria-label="Lista do dia">
+      <h2 class="p-side__title">Fila do dia</h2>
+      <ol class="p-queue" data-queue></ol>
+      <div class="p-side__tools">
+        <button type="button" class="p-link" data-reset>Restaurar dados de demonstração</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- detalhe do agendamento -->
+  <dialog class="p-dialog" id="detail" aria-labelledby="detail-title">
+    <div data-detail></div>
+  </dialog>
+
+  <!-- bloquear horário -->
+  <dialog class="p-dialog" id="block" aria-labelledby="block-title">
+    <form class="form" data-block-form novalidate>
+      <div class="p-dialog__head"><h2 id="block-title">Bloquear horário</h2><button type="button" class="icon-btn" data-close aria-label="Fechar">✕</button></div>
+      <label class="field"><span>Barbeiro</span><select name="barber" data-barber-select></select></label>
+      <div class="p-two">
+        <label class="field"><span>Início</span><select name="start" data-start-select></select></label>
+        <label class="field"><span>Duração</span><select name="dur">
+          <option value="30">30 min</option><option value="60" selected>1 hora</option><option value="120">2 horas</option><option value="240">4 horas</option>
+        </select></label>
+      </div>
+      <label class="field"><span>Motivo</span><input name="reason" maxlength="40" placeholder="Ex.: consulta médica"></label>
+      <p class="alert" data-block-error hidden role="alert"></p>
+      <button type="submit" class="btn btn--signal btn--block">Bloquear</button>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

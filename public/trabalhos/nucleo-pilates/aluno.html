@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do aluno · NÚCLEO Pilates (demonstração)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F3ECE3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/aluno.css">
+</head>
+<body class="app">
+  <a class="skip" href="#semana">Pular para a grade</a>
+  <div class="strip">
+    <p><b>Área do aluno · demonstração.</b> Você está como <b>Camila R.</b>, aluna fictícia. Reservas ficam só neste navegador e mudam as vagas do site na hora.</p>
+    <p class="strip__links"><a href="index.html">← Voltar ao site</a><button type="button" class="strip__btn" data-reset>Restaurar demonstração</button><a href="/" target="_blank" rel="noopener">por ANDRADE ↗</a></p>
+  </div>
+
+  <header class="a-head">
+    <a class="logo" href="index.html"><b>NÚCLEO</b><small>área do aluno</small></a>
+    <div class="a-hello">
+      <h1 class="a-hello__title" data-hello>Olá, Camila.</h1>
+      <p class="a-hello__plan" data-plan></p>
+    </div>
+    <span class="a-avatar" aria-hidden="true">CR</span>
+  </header>
+
+  <main class="a-main">
+    <section class="a-top" aria-label="Resumo">
+      <article class="card card--next" data-next aria-live="polite"></article>
+      <article class="card card--credits" data-credits></article>
+      <article class="card card--streak" data-streak></article>
+    </section>
+
+    <section class="a-week card" id="semana" aria-labelledby="week-title">
+      <div class="a-week__head">
+        <div>
+          <p class="eyebrow">Reservar</p>
+          <h2 class="a-title" id="week-title">Grade das <em>próximas duas semanas</em></h2>
+        </div>
+        <div class="filters" role="group" aria-label="Modalidade" data-filters></div>
+      </div>
+      <div class="a-days" role="tablist" aria-label="Dia" data-days></div>
+      <ol class="a-list" data-list></ol>
+      <p class="a-rule">Cancelando até 3 horas antes, a aula volta como crédito. Depois disso, ela é descontada.</p>
+    </section>
+
+    <aside class="a-side">
+      <section class="card" aria-labelledby="mine-title">
+        <h2 class="card__label" id="mine-title">Minhas reservas</h2>
+        <ul class="mini" data-mine></ul>
+      </section>
+      <section class="card" aria-labelledby="wait-title">
+        <h2 class="card__label" id="wait-title">Fila de espera</h2>
+        <ul class="mini" data-waits></ul>
+      </section>
+    </aside>
+
+    <section class="a-progress card" aria-labelledby="prog-title">
+      <div class="a-progress__head">
+        <p class="eyebrow">Progresso</p>
+        <h2 class="a-title" id="prog-title">Doze semanas <em>de constância</em></h2>
+      </div>
+      <div class="heat" data-heat aria-label="Presenças nas últimas 12 semanas"></div>
+      <div class="a-stats" data-stats></div>
+      <div class="notes">
+        <h3 class="card__label">Anotações dos instrutores</h3>
+        <ol class="notes__list" data-notes></ol>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <dialog class="sheet" id="confirmar" aria-labelledby="cf-title">
+    <div class="sheet__panel" data-confirm></div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/aluno.js"></script>
+</body>
+</html>

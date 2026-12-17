@@ -838,6 +838,65 @@ body:has([data-demo="true"]) .cursor-anel {
   color: var(--ink);
 }
 
+/* menu em dois grupos: seções da home (âncoras) e páginas (endereços
+   próprios). As páginas levam seta e cor de destaque para não se
+   confundirem com as seções. */
+.menu-esq {
+  overflow-y: auto;
+}
+
+.menu-grupos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 64px);
+  margin-block: auto;
+  padding-block: clamp(16px, 3vh, 32px);
+}
+
+.menu-grupo .menu-lista {
+  margin-block: 0;
+}
+
+.menu-grupo-titulo {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.menu-grupos .mi-rotulo {
+  font-size: clamp(1.3rem, min(2.6vw, 3.6vh), 2.4rem);
+}
+
+.menu-grupos .menu-item a {
+  padding: clamp(5px, 0.9vh, 10px) 0;
+}
+
+.menu-item--pagina .mi-num {
+  color: var(--warm);
+  font-size: 0.9rem;
+}
+
+.menu-item--pagina .mi-rotulo {
+  color: var(--text);
+}
+
+.menu-item--pagina a[aria-current="page"] .mi-rotulo {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 860px) {
+  .menu-grupos {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-grupos .mi-rotulo {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+}
+
 .menu-rodape {
   display: flex;
   align-items: center;
@@ -1214,6 +1273,17 @@ body:has([data-demo="true"]) .cursor-anel {
 
 .rail button[aria-current="true"]::after {
   color: var(--ink);
+}
+
+/* o nome da seção aparece ao apontar ou focar, sobre um fundo próprio,
+   para nunca se misturar ao conteúdo da página */
+.rail button:hover::after,
+.rail button:focus-visible::after {
+  content: attr(data-num) "  " attr(data-nome);
+  white-space: pre;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 4px 8px;
 }
 
 @media (max-width: 900px), (pointer: coarse) {
@@ -1710,4 +1780,42 @@ html[data-debug] [data-reveal] {
   padding: 24px 18px;
   font-size: 14px;
   color: var(--muted);
+}
+
+/* link de volta à página inicial nas páginas internas */
+.voltar-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text);
+  border-bottom: 1px solid var(--hairline-forte);
+  transition: border-color 0.45s var(--ease);
+}
+
+.voltar-inicio:hover,
+.voltar-inicio:focus-visible {
+  border-bottom-color: var(--ink);
+}
+
+/* Orçamento com Pix: "Salvar em PDF" imprime só o documento, em preto no
+   branco. Vale apenas quando o montador marca o body (data-imprimir). */
+@media print {
+  body[data-imprimir] * {
+    visibility: hidden;
+  }
+
+  body[data-imprimir] .doc-imprimir,
+  body[data-imprimir] .doc-imprimir * {
+    visibility: visible;
+    color: oklch(0% 0 0) !important;
+    border-color: oklch(80% 0 0) !important;
+  }
+
+  body[data-imprimir] .doc-imprimir {
+    position: absolute;
+    inset: 0 0 auto 0;
+    border: 0;
+    background: oklch(100% 0 0);
+  }
 }

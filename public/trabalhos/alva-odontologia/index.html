@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALVA Odontologia · Cuidado sem pressa · Sumaré</title>
+  <meta name="description" content="ALVA Odontologia (marca fictícia, demonstração): avaliação completa, limpeza, clareamento, alinhadores e implantes. Agende online e preencha a ficha antes de chegar.">
+  <meta name="theme-color" content="#F2EEE7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/cadeira.webp">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+      try { seen = sessionStorage.getItem('alva:intro') === '1'; sessionStorage.setItem('alva:intro', '1'); } catch (e) { }
+      if (!reduce && !seen) d.classList.add('has-intro');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- abertura -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__line"></div>
+    <p class="intro__word"><span>A</span><span>L</span><span>V</span><span>A</span></p>
+    <p class="intro__sub">odontologia</p>
+  </div>
+
+  <header class="topbar" data-topbar>
+    <a class="logo" href="#topo" aria-label="ALVA Odontologia, início"><b>ALVA</b><small>odontologia</small></a>
+    <nav class="topnav" aria-label="Seções">
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#consultorio">O consultório</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#visita">Visita</a>
+    </nav>
+    <div class="topbar__end">
+      <button type="button" class="link-btn" data-open-mine hidden>Minha consulta</button>
+      <button type="button" class="btn btn--dark btn--sm" data-book>Agendar <span class="arrow" aria-hidden="true">→</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- abertura em tela cheia -->
+    <section class="hero" id="topo" aria-labelledby="hero-title">
+      <div class="hero__media"><img src="img/cadeira.webp" srcset="img/cadeira-sm.webp 900w, img/cadeira.webp 1800w" sizes="100vw" alt="Consultório claro, com a cadeira odontológica perto da janela" data-hero-img></div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <p class="hero__meta"><span>Odontologia em Sumaré, SP</span><span>Desde 2011</span></p>
+        <h1 class="hero__title serif" id="hero-title" data-lines>
+          <span class="ln"><span>Cuidado que</span></span>
+          <span class="ln"><span><em>não tem pressa</em>,</span></span>
+          <span class="ln"><span>sorriso que dura.</span></span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__lead">Consultas de uma hora, plano por escrito e uma equipe que explica cada passo antes de começar.</p>
+          <div class="hero__cta">
+            <button type="button" class="btn btn--light" data-book="avaliacao">Agendar avaliação <span class="arrow" aria-hidden="true">→</span></button>
+            <a class="btn btn--line-light" href="#tratamentos">Ver tratamentos</a>
+          </div>
+          <p class="hero__next" data-next-free></p>
+        </div>
+      </div>
+      <p class="hero__scroll" aria-hidden="true"><span></span>Role</p>
+    </section>
+
+    <!-- manifesto -->
+    <section class="statement" aria-label="Nossa forma de atender">
+      <p class="eyebrow">A forma ALVA</p>
+      <p class="statement__text serif" data-words>Ninguém gosta de ir ao dentista com pressa. Por isso cada consulta aqui dura <em>uma hora inteira</em>, começa com uma conversa e termina com um plano <em>por escrito</em>, sem surpresa no orçamento.</p>
+      <div class="statement__stats">
+        <div><b class="serif" data-count="14">14</b><span>anos no mesmo endereço</span></div>
+        <div><b class="serif" data-count="9800" data-format="milhar">9.800</b><span>pacientes atendidos</span></div>
+        <div><b class="serif">60<small>min</small></b><span>por consulta, sempre</span></div>
+      </div>
+    </section>
+
+    <!-- tratamentos -->
+    <section class="treat" id="tratamentos" aria-labelledby="treat-title">
+      <header class="sec-head">
+        <p class="eyebrow">Tratamentos</p>
+        <h2 class="sec-title serif" id="treat-title" data-lines><span class="ln"><span>O que fazemos,</span></span><span class="ln"><span><em>com calma</em>.</span></span></h2>
+        <p class="sec-lead">Toque num tratamento para agendar direto. Valores de referência; o plano final sai depois da avaliação.</p>
+      </header>
+      <ol class="treat__list" data-treat-list></ol>
+      <div class="treat__float" aria-hidden="true" data-treat-float><img alt=""></div>
+    </section>
+
+    <!-- consultório -->
+    <section class="space" id="consultorio" aria-labelledby="space-title">
+      <div class="space__pin" data-space-pin>
+        <div class="space__frame" data-space-frame><img src="img/recepcao.webp" srcset="img/recepcao-sm.webp 900w, img/recepcao.webp 1800w" sizes="100vw" alt="Recepção com balcão de madeira, oliveira e luz natural" loading="lazy"></div>
+        <div class="space__caption">
+          <p class="eyebrow eyebrow--light">O consultório</p>
+          <h2 class="serif" id="space-title">Luz natural, madeira e<br><em>nenhum cheiro de hospital</em>.</h2>
+        </div>
+      </div>
+      <div class="space__grid">
+        <figure class="space__item space__item--a" data-speed="-6"><img src="img/patio-sm.webp" srcset="img/patio-sm.webp 700w, img/patio.webp 1400w" sizes="(max-width: 900px) 90vw, 36vw" alt="Pátio interno com árvore e paredes de concreto" loading="lazy"><figcaption>O pátio, para esperar ao ar livre</figcaption></figure>
+        <figure class="space__item space__item--b" data-speed="8"><img src="img/sala-sm.webp" srcset="img/sala-sm.webp 900w, img/sala.webp 1800w" sizes="(max-width: 900px) 90vw, 46vw" alt="Sala de conversa com mesa de madeira e cadeiras" loading="lazy"><figcaption>A sala da primeira conversa</figcaption></figure>
+        <figure class="space__item space__item--c" data-speed="-3"><img src="img/corredor-sm.webp" srcset="img/corredor-sm.webp 700w, img/corredor.webp 1400w" sizes="(max-width: 900px) 90vw, 30vw" alt="Corredor claro com quadros botânicos" loading="lazy"><figcaption>Três salas, nenhuma fila</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- primeira consulta -->
+    <section class="first" aria-labelledby="first-title">
+      <div class="first__media"><img src="img/conversa-sm.webp" srcset="img/conversa-sm.webp 900w, img/conversa.webp 1800w" sizes="(max-width: 900px) 100vw, 50vw" alt="Dentista conversando com uma paciente sentada na cadeira" loading="lazy"></div>
+      <div class="first__body">
+        <p class="eyebrow">A primeira consulta</p>
+        <h2 class="sec-title serif" id="first-title" data-lines><span class="ln"><span>Uma hora que</span></span><span class="ln"><span><em>muda a relação</em></span></span><span class="ln"><span>com o dentista.</span></span></h2>
+        <ol class="steps-line" data-steps-line>
+          <li><span class="serif">01</span><div><h3>Ficha antes de chegar</h3><p>Você responde pelo celular, com calma. Alergias e medos ficam anotados antes de sentar na cadeira.</p></div></li>
+          <li><span class="serif">02</span><div><h3>Conversa primeiro</h3><p>Dez minutos sem instrumento nenhum: o que incomoda, o que você espera.</p></div></li>
+          <li><span class="serif">03</span><div><h3>Exame e fotos</h3><p>Fotos e, se preciso, raio-x digital. Você vê na tela o que nós vemos.</p></div></li>
+          <li><span class="serif">04</span><div><h3>Plano por escrito</h3><p>Etapas, prazos e valores no papel. Decida em casa, sem pressão.</p></div></li>
+        </ol>
+        <button type="button" class="btn btn--dark" data-book="avaliacao">Marcar minha avaliação <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- equipe -->
+    <section class="team" id="equipe" aria-labelledby="team-title">
+      <header class="sec-head sec-head--row">
+        <div><p class="eyebrow">Equipe</p><h2 class="sec-title serif" id="team-title" data-lines><span class="ln"><span>Três especialistas,</span></span><span class="ln"><span><em>um só plano</em>.</span></span></h2></div>
+        <p class="sec-lead">Os casos são discutidos juntos. Você não precisa repetir sua história a cada sala.</p>
+      </header>
+      <ul class="team__list" data-team></ul>
+    </section>
+
+    <!-- depoimentos -->
+    <section class="voices" aria-labelledby="voices-title">
+      <h2 class="sr-only" id="voices-title">Depoimentos ilustrativos</h2>
+      <div class="voices__stage" data-voices aria-live="polite"></div>
+      <div class="voices__nav">
+        <p class="voices__tag">Depoimentos ilustrativos · demonstração</p>
+        <div class="voices__btns">
+          <button type="button" class="icon-btn" data-voice="-1" aria-label="Depoimento anterior">←</button>
+          <button type="button" class="icon-btn" data-voice="1" aria-label="Próximo depoimento">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- perguntas -->
+    <section class="faq" aria-labelledby="faq-title">
+      <header class="sec-head"><p class="eyebrow">Perguntas</p><h2 class="sec-title serif" id="faq-title" data-lines><span class="ln"><span>Antes de você</span></span><span class="ln"><span><em>perguntar</em>.</span></span></h2></header>
+      <div class="faq__list">
+        <details><summary>Vocês atendem convênio?<i aria-hidden="true"></i></summary><div><p>Atendemos particular e emitimos tudo o que o seu plano pede para reembolso. Na hora de agendar você escolhe “Reembolso” e a recepção já separa os documentos.</p></div></details>
+        <details><summary>Tenho muito medo de dentista. E agora?<i aria-hidden="true"></i></summary><div><p>Conte na ficha pré-consulta. Combinamos pausas, explicamos cada passo e usamos anestesia tópica antes da agulha. A primeira consulta não tem procedimento nenhum se você não quiser.</p></div></details>
+        <details><summary>Quanto custa a avaliação?<i aria-hidden="true"></i></summary><div><p>R$ 180, e o valor é abatido do tratamento se você seguir com a gente. Para alinhadores a primeira consulta não tem custo.</p></div></details>
+        <details><summary>E se eu precisar remarcar?<i aria-hidden="true"></i></summary><div><p>Em “Minha consulta”, no topo do site, você cancela em um toque. Avise com 24 horas e não cobramos nada.</p></div></details>
+        <details><summary>Atendem urgência?<i aria-hidden="true"></i></summary><div><p>Sim, de segunda a sábado. Escolha “Urgência e dor”: mostramos o primeiro horário livre do dia.</p></div></details>
+      </div>
+    </section>
+
+    <!-- visita -->
+    <section class="visit" id="visita" aria-labelledby="visit-title">
+      <div class="visit__media"><img src="img/patio-sm.webp" srcset="img/patio-sm.webp 700w, img/patio.webp 1400w" sizes="(max-width: 900px) 100vw, 45vw" alt="" loading="lazy" data-parallax></div>
+      <div class="visit__body">
+        <p class="eyebrow">Visita</p>
+        <h2 class="sec-title serif" id="visit-title">Rua dos Ipês Brancos, 214</h2>
+        <p class="visit__addr">Centro · Sumaré, SP <span class="muted">(endereço fictício)</span></p>
+        <dl class="visit__hours">
+          <div><dt>Segunda a sexta</dt><dd>08h às 19h</dd></div>
+          <div><dt>Sábado</dt><dd>08h às 12h</dd></div>
+          <div><dt>Domingo</dt><dd>Fechado</dd></div>
+        </dl>
+        <p class="visit__open" data-open-now></p>
+        <ul class="visit__notes">
+          <li>Estacionamento conveniado ao lado</li>
+          <li>Acesso sem degraus e banheiro adaptado</li>
+          <li>Café, chá e wi-fi na recepção</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- chamada final -->
+    <section class="final" aria-labelledby="final-title">
+      <div class="final__bg" aria-hidden="true"><img src="img/sala-sm.webp" srcset="img/sala-sm.webp 900w, img/sala.webp 1800w" sizes="100vw" alt="" loading="lazy"></div>
+      <div class="final__inner">
+        <h2 class="final__title serif" id="final-title" data-lines><span class="ln"><span>Sua próxima consulta</span></span><span class="ln"><span><em>pode ser diferente</em>.</span></span></h2>
+        <button type="button" class="btn btn--light" data-book="avaliacao">Agendar avaliação <span class="arrow" aria-hidden="true">→</span></button>
+        <p class="final__next" data-next-free-2></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <a class="logo" href="#topo"><b>ALVA</b><small>odontologia</small></a>
+      <p>Responsável técnica: Dra. Lívia Moretti · CRO-SP 00001 (fictício)</p>
+    </div>
+    <div class="footer__bottom">
+      <p>Demonstração com marca, pessoas, endereço e depoimentos fictícios. Fotos: Unsplash.</p>
+      <p><a href="recepcao.html">Painel da recepção</a> · Site criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <aside class="demo-pill" aria-label="Aviso de demonstração">
+    <span class="demo-pill__dot" aria-hidden="true"></span>
+    <span class="demo-pill__text"><b>Demo</b> · marca fictícia</span>
+    <a href="recepcao.html">Visão da recepção</a>
+    <a href="/" target="_blank" rel="noopener">por ANDRADE ↗</a>
+  </aside>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <!-- gaveta de agendamento -->
+  <dialog class="drawer" id="agendar" aria-labelledby="bk-title">
+    <div class="drawer__panel">
+      <header class="drawer__head">
+        <button type="button" class="icon-btn" data-bk-back aria-label="Voltar">←</button>
+        <div class="drawer__progress"><span class="serif" data-bk-count>01</span><span class="drawer__bar"><i data-bk-bar></i></span><span class="serif">05</span></div>
+        <button type="button" class="icon-btn" data-bk-close aria-label="Fechar">✕</button>
+      </header>
+      <div class="drawer__body" data-bk-body></div>
+      <footer class="drawer__foot" data-bk-foot></footer>
+    </div>
+  </dialog>
+
+  <!-- minha consulta -->
+  <dialog class="drawer" id="minha" aria-labelledby="mine-title">
+    <div class="drawer__panel">
+      <header class="drawer__head">
+        <span></span>
+        <p class="drawer__label">Minha consulta</p>
+        <button type="button" class="icon-btn" data-mine-close aria-label="Fechar">✕</button>
+      </header>
+      <div class="drawer__body" data-mine-body></div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</body>
+</html>

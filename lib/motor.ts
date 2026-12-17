@@ -59,7 +59,7 @@ const CUSTOM: Funcionalidade[] = ["pagamentos", "membros", "integracoes", "admin
 
 export const PRICING = {
   base: {
-    pronto: [1200, 2500],
+    pronto: [990, 2400],
     institucional: [2800, 5500],
     ecommerce: [6500, 14000],
     sistema: [9000, 30000],

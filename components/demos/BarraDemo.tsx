@@ -28,7 +28,7 @@ export default function BarraDemo({ marca }: { marca: string }) {
           Voltar
         </Link>
         <Link
-          href={`/pedido?modelo=${marca.toLowerCase()}`}
+          href={`/loja/${marca.toLowerCase()}`}
           className={`${s.acao} ${s.quero}`}
           onClick={() => trackEvento("demo_quero_click", { marca })}
         >

@@ -1,0 +1,223 @@
+/* Loja: complementa o CSS da galeria (conceitos.module.css) com preço,
+   selos de tipo e a página do produto. Só tokens do sistema. */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-bottom: clamp(36px, 6vh, 64px);
+}
+
+.filtros a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--hairline);
+  transition: border-color 0.45s var(--ease);
+}
+
+.filtros a:hover,
+.filtros a:focus-visible {
+  border-bottom-color: var(--ink);
+}
+
+.precoLinha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.preco {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  color: var(--ink);
+}
+
+.prazoCurto {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.emBreve {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cardSemFoto {
+  min-height: 100%;
+}
+
+/* ---------- página do produto ---------- */
+
+.produto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.foto:hover img {
+  transform: scale(1.025);
+}
+
+.lado {
+  display: grid;
+  gap: 22px;
+}
+
+.nomeProduto {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1;
+}
+
+.precoGrande {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--ink);
+}
+
+.condicao {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.inclui {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.inclui li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text);
+}
+
+.demoLink {
+  justify-self: start;
+}
+
+.compra {
+  margin-top: clamp(48px, 8vh, 96px);
+  padding-top: clamp(36px, 6vh, 64px);
+  border-top: 1px solid var(--hairline-forte);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.formLinha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.oculto {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.erro {
+  color: var(--ink);
+  border-left: 2px solid var(--warm);
+  padding-left: 12px;
+}
+
+.aviso {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.passos {
+  display: grid;
+  gap: 14px;
+  counter-reset: passo;
+}
+
+.passos li {
+  counter-increment: passo;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  color: var(--text);
+}
+
+.passos li::before {
+  content: "0" counter(passo);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding-top: 3px;
+}
+
+@media (max-width: 860px) {
+  .produto,
+  .compra,
+  .formLinha {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* resumo de cada nível: retorno e como funciona */
+.nivelInfo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px clamp(24px, 4vw, 56px);
+  max-width: var(--medida);
+  margin-bottom: clamp(28px, 4vh, 44px);
+  padding-block: 16px;
+  border-block: 1px solid var(--hairline);
+}
+
+.nivelInfo dt {
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.nivelInfo dd {
+  color: var(--text);
+}
+
+.alternativa {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.alternativa a {
+  color: var(--text);
+  border-bottom: 1px solid var(--hairline-forte);
+}
+
+@media (max-width: 700px) {
+  .nivelInfo {
+    grid-template-columns: 1fr;
+  }
+}

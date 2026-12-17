@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recepção · ALVA Odontologia (demonstração)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F2EEE7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/recepcao.css">
+</head>
+<body class="desk">
+  <a class="skip" href="#agenda">Pular para a agenda</a>
+  <div class="strip">
+    <p><b>Visão da recepção.</b> Consultas marcadas no site aparecem aqui na hora. Dados fictícios, salvos só neste navegador.</p>
+    <p class="strip__links"><a href="index.html">← Voltar ao site</a><a href="/" target="_blank" rel="noopener">Criado por ANDRADE, Estúdio digital ↗</a></p>
+  </div>
+
+  <header class="d-head">
+    <a class="logo" href="index.html"><b>ALVA</b><small>recepção</small></a>
+    <div class="d-date" role="group" aria-label="Dia">
+      <button type="button" class="icon-btn" data-day-step="-1" aria-label="Dia anterior">←</button>
+      <h1 class="d-date__label serif" data-day-label></h1>
+      <button type="button" class="icon-btn" data-day-step="1" aria-label="Próximo dia">→</button>
+      <button type="button" class="btn btn--line btn--sm" data-day-today>Hoje</button>
+    </div>
+    <button type="button" class="btn btn--line btn--sm d-reset" data-reset>Restaurar demonstração</button>
+  </header>
+
+  <section class="d-stats" aria-label="Números do dia" data-stats></section>
+
+  <div class="d-main">
+    <main class="d-agenda" id="agenda" aria-label="Agenda do dia">
+      <div class="grid" data-grid></div>
+      <ol class="agenda-list" data-list></ol>
+    </main>
+    <aside class="d-side">
+      <section class="panel"><h2 class="panel__title">Na recepção agora</h2><ul class="mini" data-waiting></ul></section>
+      <section class="panel"><h2 class="panel__title">Alertas da ficha</h2><ul class="mini" data-alerts></ul></section>
+      <section class="panel"><h2 class="panel__title">Fichas pendentes</h2><ul class="mini" data-pending></ul></section>
+    </aside>
+  </div>
+
+  <div class="d-toast" role="status" aria-live="polite" data-dtoast></div>
+
+  <dialog class="sheet" id="detalhe" aria-labelledby="d-title">
+    <div class="sheet__panel" data-detail></div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/recepcao.js"></script>
+</body>
+</html>

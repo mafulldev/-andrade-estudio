@@ -133,7 +133,7 @@ const FATOS = [
   { numero: "6", sufixo: "", rotulo: "perguntas até a estimativa" },
   { numero: "100%", sufixo: "", rotulo: "do código entregue ao cliente" },
   { numero: "2", sufixo: "", rotulo: "temas, noite e marfim" },
-  { numero: "R$ 1.200", sufixo: "", rotulo: "investimento de partida" },
+  { numero: "R$ 290", sufixo: "", rotulo: "investimento de partida" },
 ];
 
 const PRINCIPIOS = [
@@ -147,16 +147,25 @@ const PLANOS: {
   valor: string;
   prazo: string;
   itens: string;
-  cta: string;
+  cta: "loja-templates" | "loja-sites" | "diagnostico" | "whatsapp";
   destaque?: boolean;
 }[] = [
   {
-    nome: "Pronto",
-    valor: "R$ 1.200",
-    prazo: "entrega em 1 dia útil",
+    nome: "Template",
+    valor: "R$ 290",
+    prazo: "arquivos em 1 dia útil",
     itens:
-      "Modelo refinado do nicho · identidade aplicada · 1 rodada de ajustes · domínio em seu nome · código entregue",
-    cta: "diagnostico",
+      "Código completo do site · guia em português para editar · passo a passo para publicar de graça",
+    cta: "loja-templates",
+  },
+  {
+    nome: "Site pronto",
+    valor: "R$ 990",
+    prazo: "prévia em 1 dia útil",
+    itens:
+      "Modelo do seu segmento com a sua marca · 1 rodada de ajustes · domínio em seu nome · código entregue",
+    cta: "loja-sites",
+    destaque: true,
   },
   {
     nome: "Sob medida",
@@ -165,14 +174,13 @@ const PLANOS: {
     itens:
       "Design exclusivo do zero · SEO técnico · animações e tema duplo · suporte de estreia · código entregue",
     cta: "diagnostico",
-    destaque: true,
   },
   {
-    nome: "Avançado",
+    nome: "Estruturado",
     valor: "R$ 6.500",
-    prazo: "e-commerce e sistemas · 4 a 12 semanas",
+    prazo: "loja virtual e plataformas · 4 a 12 semanas",
     itens:
-      "Pagamentos online · áreas de membros · painéis administrativos · integrações",
+      "Pagamentos online · áreas de clientes · painéis administrativos · integrações",
     cta: "whatsapp",
   },
 ];
@@ -299,28 +307,27 @@ export default function Home() {
                 Do briefing ao deploy, <em>na mesma mão.</em>
               </h1>
               <p className={s.heroApoio} data-hero-apoio>
-                Design, código e estratégia, do primeiro traço ao deploy. Sites
-                e plataformas feitos sob medida, sem template.
+                Compre um site pronto para o seu segmento a partir de R$ 290,
+                ou faça um projeto sob medida com design e código autorais.
               </p>
               <div className={s.heroAcoes} data-hero-acoes>
                 <Magnetico>
                   <Link
                     className={s.heroAcaoPrincipal}
-                    href="/diagnostico"
-                    data-cursor="INICIAR"
+                    href="/loja"
+                    data-cursor="COMPRAR"
                   >
-                    <span>Iniciar diagnóstico</span>
+                    <span>Comprar site pronto</span>
                     <IcoSetaDiagonal size={16} />
                   </Link>
                 </Magnetico>
-                <a
+                <Link
                   className={s.heroAcaoVer}
-                  href="#cap-modelos"
-                  data-rolar="#cap-modelos"
-                  data-cursor="VER"
+                  href="/diagnostico"
+                  data-cursor="INICIAR"
                 >
-                  Ver os projetos
-                </a>
+                  Fazer sob medida
+                </Link>
               </div>
               <p className={s.heroAssinatura} data-hero-assinatura>
                 Assinado por quem constrói
@@ -377,12 +384,15 @@ export default function Home() {
             <Comparador />
             <div className={s.caminhosRodape} data-caminhos-rodape>
               <p className={s.caminhosNota}>
-                Nos dois caminhos: estimativa na hora pelo diagnóstico, cada
-                contato vira lead rastreado, e quem deixa e-mail recebe a
-                estimativa automaticamente.
+                Pronto: escolha o site na loja e pague aqui mesmo, no Pix ou no
+                cartão. Sob medida: responda o diagnóstico e receba a estimativa
+                na hora.
               </p>
+              <BotaoLinha href="/loja" cursor="COMPRAR">
+                Ver a loja de sites prontos
+              </BotaoLinha>
               <BotaoLinha href="/diagnostico" cursor="INICIAR">
-                Não sabe o caminho? Faça o diagnóstico
+                Fazer o diagnóstico sob medida
               </BotaoLinha>
             </div>
           </div>
@@ -419,7 +429,7 @@ export default function Home() {
                 cobranças, logística, clínica e mais. Entre e use, direto no
                 navegador.
               </p>
-              <BotaoLinha href="/conceitos">Ver os sistemas</BotaoLinha>
+              <BotaoLinha href="/portfolio">Ver o portfólio completo</BotaoLinha>
             </aside>
           </div>
         </CenaProjetoReal>
@@ -623,7 +633,19 @@ export default function Home() {
                     <span className={s.planoPrazo}>{p.prazo}</span>
                   </span>
                   <span className={s.planoItens}>{p.itens}</span>
-                  {p.cta === "diagnostico" ? (
+                  {p.cta === "loja-templates" || p.cta === "loja-sites" ? (
+                    <BotaoLinha
+                      compacto
+                      href={
+                        p.cta === "loja-templates"
+                          ? "/loja#templates"
+                          : "/loja#sites-prontos"
+                      }
+                      cursor="COMPRAR"
+                    >
+                      Ver na loja
+                    </BotaoLinha>
+                  ) : p.cta === "diagnostico" ? (
                     <BotaoLinha compacto href="/diagnostico" cursor="INICIAR">
                       Começar
                     </BotaoLinha>
@@ -648,7 +670,8 @@ export default function Home() {
               </p>
             </div>
             <p className={s.planosNota}>
-              Valores de partida. A estimativa do seu projeto sai na hora, no
+              Valores de partida. Templates e sites prontos se compram direto na
+              loja; a estimativa do projeto sob medida sai na hora, no
               diagnóstico.
             </p>
 
@@ -663,19 +686,6 @@ export default function Home() {
 
         {/* CODA · CONTATO + FOOTER */}
         <CenaCoda className={`${s.cap} ${s.codaFim}`}>
-          {/* horizonte noturno atrás da coda: o único âmbar generoso, da foto */}
-          <div className={s.codaFoto} aria-hidden="true">
-            <Figura
-              src="/fotos/coda-horizonte.avif"
-              alt=""
-              ratio="21 / 9"
-              sizes="100vw"
-              parallax={-0.6}
-              reveal="nenhum"
-              veu="vertical"
-            />
-          </div>
-          <div className="nevoa nevoa--lenta" aria-hidden="true" />
           <div className={s.coda}>
             <h2 className={s.codaTitulo} data-coda-titulo>
               Vamos construir o seu?
@@ -738,22 +748,16 @@ export default function Home() {
                 </p>
               </div>
               <div className={s.rodapeCol} data-rodape-bloco>
-                <span className={`label ${s.rodapeTituloCol}`}>Navegação</span>
-                <a href="#cap-abertura" data-rolar="#cap-abertura">
-                  Início
-                </a>
-                <a href="#cap-caminhos" data-rolar="#cap-caminhos">
-                  Soluções
-                </a>
-                <a href="#cap-modelos" data-rolar="#cap-modelos">
-                  Projetos
-                </a>
-                <Link href="/diagnostico">Diagnóstico</Link>
-                <Link href="/pedido">Pedir um modelo</Link>
-                <Link href="/conceitos">Conceitos</Link>
-                <a href="#cap-investimento" data-rolar="#cap-investimento">
-                  Investimento
-                </a>
+                <span className={`label ${s.rodapeTituloCol}`}>Páginas</span>
+                <Link href="/loja">Loja de sites prontos</Link>
+                <Link href="/diagnostico">Diagnóstico e orçamento</Link>
+                <Link href="/raio-x">Raio-X do seu site</Link>
+                <Link href="/portfolio">Portfólio</Link>
+                <Link href="/atendente">Atendente com IA</Link>
+                <Link href="/orcamento">Orçamento com Pix</Link>
+                <Link href="/posts">Estúdio de Posts</Link>
+                <Link href="/avalia">Avalia Aqui</Link>
+                <Link href="/privacidade">Privacidade</Link>
               </div>
               <div className={s.rodapeCol} data-rodape-bloco>
                 <span className={`label ${s.rodapeTituloCol}`}>Modelos</span>

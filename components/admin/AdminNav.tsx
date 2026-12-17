@@ -30,6 +30,9 @@ export default function AdminNav() {
           <Link href="/admin/leads" data-ativo={path === "/admin/leads"}>
             Leads
           </Link>
+          <Link href="/admin/atendente" data-ativo={path === "/admin/atendente"}>
+            Atendente
+          </Link>
         </nav>
       </div>
       <div className="cab-acoes">

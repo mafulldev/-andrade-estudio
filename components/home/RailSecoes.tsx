@@ -11,6 +11,7 @@ const SECOES = [
   { id: "cap-abertura", nome: "Início" },
   { id: "cap-caminhos", nome: "Soluções" },
   { id: "cap-modelos", nome: "Projetos" },
+  { id: "projeto-real", nome: "Projeto real" },
   { id: "cap-diagnostico", nome: "Diagnóstico" },
   { id: "cap-estudio", nome: "Estúdio" },
   { id: "cap-bastidores", nome: "Bastidores" },
@@ -59,6 +60,7 @@ export default function RailSecoes() {
           aria-current={i === ativa}
           aria-label={s.nome}
           data-num={`0${i + 1}`}
+          data-nome={s.nome}
           onClick={() => irPara(`#${s.id}`)}
         />
       ))}

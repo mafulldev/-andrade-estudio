@@ -1,0 +1,221 @@
+/* Estúdio de Posts: sistema SOLACE, só tokens da casa. */
+
+.estudio {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  max-width: 1180px;
+}
+
+.formulario {
+  display: grid;
+  gap: clamp(24px, 3.5vh, 36px);
+}
+
+.grupo {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.grupo legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.opcao {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.2s var(--ease);
+}
+
+.opcao:hover {
+  color: var(--ink);
+  border-color: var(--hairline-forte);
+  transform: translateY(-1px);
+}
+
+.opcao[aria-checked="true"] {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.alerta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink);
+  border-left: 2px solid var(--warm);
+  padding-left: 10px;
+}
+
+.resultado {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.vazio {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 24px;
+  border: 1px dashed var(--hairline-forte);
+  color: var(--muted);
+  text-align: center;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.post {
+  display: grid;
+  gap: 10px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--hairline);
+  background: var(--bg-deep);
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.post:hover {
+  border-color: var(--hairline-forte);
+  transform: translateY(-2px);
+}
+
+.postTopo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  align-items: baseline;
+}
+
+.data {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.tema {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.legenda {
+  margin: 0;
+  white-space: pre-line;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.tags {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.detalhe {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.detalhe b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.copiar {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--hairline-forte);
+  transition: text-decoration-color 0.3s var(--ease);
+}
+
+.copiar:hover {
+  text-decoration-color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .estudio {
+    grid-template-columns: 1fr;
+  }
+}
+
+.acoesPost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 8px;
+}
+
+.marcarPostado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.marcarPostado input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--warm);
+}
+
+.post[data-postado="true"] {
+  opacity: 0.62;
+}
+
+.editar {
+  display: grid;
+  gap: 14px;
+}

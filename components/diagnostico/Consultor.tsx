@@ -255,7 +255,13 @@ export default function Consultor() {
   // cliente) e pula para "Para quando?". Só em efeito pós-montagem
   // (nunca no estado inicial) para não divergir da hidratação; slug fora
   // da whitelist de ESTUDOS é ignorado em silêncio.
-  const vertical = useSearchParams().get("vertical");
+  const params = useSearchParams();
+  const vertical = params.get("vertical");
+  // origem whitelisted: leads vindos do Raio-X chegam marcados no admin
+  const origemParam = params.get("origem") ?? "";
+  const origemLead = /^(raio-x|atendente|orcamento|posts|avalia|loja-[a-z0-9-]{2,40})$/.test(origemParam)
+    ? `diagnostico-${origemParam}`
+    : "diagnostico";
   useEffect(() => {
     const estudo = vertical ? ESTUDOS[vertical] : undefined;
     if (!estudo) return;
@@ -454,7 +460,7 @@ export default function Consultor() {
           duracaoMs: Date.now() - inicioRef.current,
           website: hp,
           turnstileToken: token,
-          origem: "diagnostico",
+          origem: origemLead,
         }),
       });
       if (resposta.ok) {

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RISCO Barbearia · Corte com intenção · Campinas</title>
+  <meta name="description" content="Barbearia RISCO em Campinas. Escolha o serviço, o barbeiro e o horário e marque em menos de um minuto. Projeto demonstrativo de ANDRADE, Estúdio digital.">
+  <meta name="theme-color" content="#0B0A09">
+  <meta property="og:title" content="RISCO Barbearia · Corte com intenção">
+  <meta property="og:description" content="Marque seu horário em 30 segundos. Projeto demonstrativo de ANDRADE, Estúdio digital.">
+  <meta property="og:image" content="img/hero.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-sm.webp 1000w, img/hero.webp 2000w" imagesizes="100vw">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false; try { seen = sessionStorage.getItem('risco:intro') === '1'; } catch (e) { }
+      if (!reduce && !seen) d.classList.add('has-intro');
+    })(document.documentElement);
+  </script>
+</head>
+<body class="site">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Entrada: o risco da navalha abre a tela -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__half intro__half--top"></div>
+    <div class="intro__half intro__half--bottom"></div>
+    <svg class="intro__line" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><line x1="-5" y1="58" x2="105" y2="44" /></svg>
+    <p class="intro__mark">RISCO<span>/barbearia</span></p>
+  </div>
+
+  <header class="topbar" data-topbar>
+    <a class="brand" href="#topo" aria-label="RISCO Barbearia, início">RISCO<span>/barbearia</span></a>
+    <nav class="topnav" aria-label="Principal">
+      <a href="#servicos" data-hover>Serviços</a>
+      <a href="#espaco" data-hover>Espaço</a>
+      <a href="#equipe" data-hover>Equipe</a>
+      <a href="#visita" data-hover>Visita</a>
+      <button type="button" class="link-btn" data-open-mine data-hover>Meus horários</button>
+    </nav>
+    <button type="button" class="btn btn--signal btn--sm" data-book data-magnetic>Marcar horário</button>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. Abertura -->
+    <section class="hero" id="topo" aria-labelledby="hero-title">
+      <div class="hero__media" data-hero-media>
+        <img src="img/hero.webp" srcset="img/hero-sm.webp 1000w, img/hero.webp 2000w" sizes="100vw" alt="Cadeira de barbeiro de couro preto sob um foco de luz quente, numa sala de concreto escura." fetchpriority="high">
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="hero__top">
+        <p class="hero__kicker" data-split-lines>Barbearia de autor<br>Cambuí · Campinas</p>
+        <p class="hero__index" aria-hidden="true">N° 01<br>Desde 2019</p>
+      </div>
+
+      <h1 class="hero__word" id="hero-title" aria-label="RISCO Barbearia">
+        <span class="cut cut--top" aria-hidden="true"><span class="cut__in">RISCO</span></span>
+        <span class="cut cut--bottom" aria-hidden="true"><span class="cut__in">RISCO</span></span>
+        <svg class="hero__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="-2" y1="60" x2="102" y2="47" /></svg>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__lead">Corte com <em>intenção</em>. Escolha o serviço, quem corta e o horário, e marque em 30 segundos. Sem fila, sem mensagem perdida.</p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--signal btn--lg" data-book data-magnetic>Marcar horário <span aria-hidden="true">→</span></button>
+          <p class="hero__next" data-next-slot aria-live="polite">Procurando o próximo horário livre…</p>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#manifesto" aria-label="Rolar para conhecer"><span></span></a>
+    </section>
+
+    <!-- 2. Manifesto -->
+    <section class="manifesto" id="manifesto" aria-label="Sobre a RISCO">
+      <p class="eyebrow"><span>01</span> A casa</p>
+      <p class="manifesto__text" data-words>Todo corte começa com um risco. Uma linha precisa, traçada com calma, que decide todo o resto. Aqui você escolhe o horário, a gente cuida da linha.</p>
+      <div class="manifesto__meta">
+        <p><b data-count="3">3</b><span>cadeiras, três assinaturas</span></p>
+        <p><b data-count="40">40</b><span>minutos por corte, sem pressa</span></p>
+        <p><b>0</b><span>ligações para marcar</span></p>
+      </div>
+    </section>
+
+    <!-- 3. Serviços -->
+    <section class="services" id="servicos" aria-labelledby="servicos-title">
+      <div class="services__stage" aria-hidden="true">
+        <div class="services__frame" data-service-frame></div>
+        <p class="services__caption" data-service-caption></p>
+      </div>
+      <div class="services__content">
+        <div class="services__head">
+          <p class="eyebrow"><span>02</span> Serviços</p>
+          <h2 id="servicos-title" class="title" data-split-lines>Preço na parede.<br><em>Tempo no relógio.</em></h2>
+          <p class="lead">Você sabe quanto custa e quanto dura antes de sentar na cadeira. Toque em um serviço para marcar direto.</p>
+        </div>
+        <ul class="service-list" data-services></ul>
+        <p class="fineprint">Valores ilustrativos desta demonstração.</p>
+      </div>
+    </section>
+
+    <!-- 4. O espaço (galeria horizontal) -->
+    <section class="space" id="espaco" aria-labelledby="espaco-title">
+      <div class="space__pin" data-space-pin>
+        <div class="space__intro">
+          <p class="eyebrow"><span>03</span> O espaço</p>
+          <h2 id="espaco-title" class="title" data-split-lines>Luz baixa.<br><em>Mão firme.</em></h2>
+          <p class="lead">Concreto, couro e latão. Um lugar pensado para você desligar por quarenta minutos.</p>
+        </div>
+        <div class="space__track" data-space-track>
+          <figure class="shot shot--wide"><div class="shot__img"><img src="img/ambiente.webp" srcset="img/ambiente-sm.webp 1000w, img/ambiente.webp 2000w" sizes="(max-width: 900px) 88vw, 62vw" alt="Salão com três cadeiras de couro em frente a espelhos longos e luminárias pendentes." loading="lazy"></div><figcaption><span>01</span> O salão, três cadeiras</figcaption></figure>
+          <figure class="shot"><div class="shot__img"><img src="img/maos.webp" srcset="img/maos-sm.webp 640w, img/maos.webp 1100w" sizes="(max-width: 900px) 70vw, 30vw" alt="Mãos tatuadas de um barbeiro aparando um degradê com tesoura e pente." loading="lazy"></div><figcaption><span>02</span> Degradê na tesoura</figcaption></figure>
+          <figure class="shot shot--low"><div class="shot__img"><img src="img/navalha.webp" srcset="img/navalha-sm.webp 1000w, img/navalha.webp 2000w" sizes="(max-width: 900px) 80vw, 40vw" alt="Navalha antiga aberta sobre ardósia, com reflexo de luz na lâmina." loading="lazy"></div><figcaption><span>03</span> Navalha, sempre afiada</figcaption></figure>
+          <figure class="shot"><div class="shot__img"><img src="img/barba.webp" srcset="img/barba-sm.webp 640w, img/barba.webp 1100w" sizes="(max-width: 900px) 70vw, 30vw" alt="Cliente reclinado com toalha quente no rosto, vapor subindo na luz." loading="lazy"></div><figcaption><span>04</span> Toalha quente, sem pressa</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Equipe -->
+    <section class="team" id="equipe" aria-labelledby="equipe-title">
+      <div class="team__head">
+        <p class="eyebrow"><span>04</span> Equipe</p>
+        <h2 id="equipe-title" class="title" data-split-lines>Três cadeiras.<br><em>Três assinaturas.</em></h2>
+      </div>
+      <ul class="team-list" data-team></ul>
+    </section>
+
+    <!-- 6. Como funciona -->
+    <section class="how" aria-labelledby="how-title">
+      <div class="how__head">
+        <p class="eyebrow"><span>05</span> Como funciona</p>
+        <h2 id="how-title" class="title" data-split-lines>Três toques.<br><em>Nenhuma ligação.</em></h2>
+      </div>
+      <ol class="how-list">
+        <li data-reveal><span class="how-list__n">01</span><h3>Escolha o serviço</h3><p>Corte, barba, combo ou acabamento. Preço e duração visíveis.</p></li>
+        <li data-reveal><span class="how-list__n">02</span><h3>Escolha quem corta</h3><p>Ou deixe a gente escolher o barbeiro livre mais cedo.</p></li>
+        <li data-reveal><span class="how-list__n">03</span><h3>Escolha a hora</h3><p>Só aparecem horários realmente livres. Confirmação na hora, com código.</p></li>
+      </ol>
+    </section>
+
+    <!-- 7. Visita -->
+    <section class="visit" id="visita" aria-labelledby="visita-title">
+      <div class="visit__media" data-parallax>
+        <img src="img/fachada.webp" srcset="img/fachada-sm.webp 1000w, img/fachada.webp 2000w" sizes="100vw" alt="Fachada escura da barbearia à noite, com a vitrine iluminada e a calçada molhada." loading="lazy">
+      </div>
+      <div class="visit__card" data-reveal>
+        <p class="eyebrow"><span>06</span> Visita</p>
+        <h2 id="visita-title" class="title title--sm">Cambuí,<br><em>Campinas.</em></h2>
+        <address class="visit__address">Rua das Palmeiras, 120<br>Cambuí · Campinas, SP<br><span class="fineprint">Endereço fictício</span></address>
+        <dl class="hours">
+          <div><dt>Segunda a sexta</dt><dd>09:00 – 19:00</dd></div>
+          <div><dt>Sábado</dt><dd>09:00 – 17:00</dd></div>
+          <div><dt>Domingo</dt><dd>Fechado</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 8. Chamada final -->
+    <section class="final" aria-labelledby="final-title">
+      <h2 id="final-title" class="sr-only">A cadeira está livre</h2>
+      <div class="final__rows" aria-hidden="true">
+        <p class="final__row" data-drift="-1">A cadeira <em>está</em> livre · A cadeira <em>está</em> livre ·</p>
+        <p class="final__row final__row--outline" data-drift="1">Marque agora · Marque agora · Marque agora ·</p>
+      </div>
+      <button type="button" class="final__btn" data-book data-magnetic data-cursor="Marcar"><span>Marcar<br>horário</span></button>
+      <p class="final__next" data-next-slot aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">RISCO<span>/barbearia</span></div>
+    <p>Marca fictícia criada para demonstração. O agendamento funciona de verdade, só neste navegador.</p>
+    <p class="footer__links"><a href="painel.html" data-hover>Área do barbeiro</a><a href="/" target="_blank" rel="noopener" data-hover>Quero um site assim para o meu negócio ↗</a></p>
+  </footer>
+
+  <!-- Selo de demonstração -->
+  <aside class="demo-pill" aria-label="Sobre esta demonstração">
+    <span class="demo-pill__dot" aria-hidden="true"></span>
+    <span class="demo-pill__text"><b>Demo</b> · marca fictícia</span>
+    <a href="painel.html" target="_blank" rel="noopener" data-hover>Painel do barbeiro</a>
+    <a href="/" target="_blank" rel="noopener" data-hover>por ANDRADE ↗</a>
+  </aside>
+
+  <!-- Cursor (só com mouse) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label" data-cursor-label></span></span></div>
+
+  <!-- Agendamento -->
+  <dialog class="drawer" id="booking" aria-labelledby="bk-title">
+    <div class="drawer__panel">
+      <header class="drawer__head">
+        <button type="button" class="icon-btn" data-bk-back aria-label="Voltar etapa">←</button>
+        <div class="drawer__steps" data-bk-steps aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <button type="button" class="icon-btn" data-bk-close aria-label="Fechar agendamento">✕</button>
+      </header>
+      <p class="drawer__progress" data-bk-progress>Etapa 1 de 4</p>
+      <div class="drawer__body" data-bk-body></div>
+      <footer class="drawer__foot" data-bk-summary></footer>
+    </div>
+  </dialog>
+
+  <!-- Meus horários -->
+  <dialog class="drawer drawer--small" id="mine" aria-labelledby="mine-title">
+    <div class="drawer__panel">
+      <header class="drawer__head">
+        <span></span>
+        <p class="drawer__progress drawer__progress--head">Meus horários</p>
+        <button type="button" class="icon-btn" data-mine-close aria-label="Fechar">✕</button>
+      </header>
+      <div class="drawer__body">
+        <h2 id="mine-title" class="drawer__title" tabindex="-1">Seus próximos horários</h2>
+        <form class="form" data-mine-form novalidate>
+          <label class="field">
+            <span>WhatsApp usado no agendamento</span>
+            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="(19) 98765-4321" required>
+          </label>
+          <button class="btn btn--signal" type="submit">Buscar</button>
+        </form>
+        <div data-mine-results aria-live="polite"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</body>
+</html>

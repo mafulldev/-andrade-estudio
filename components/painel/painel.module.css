@@ -1,0 +1,149 @@
+/* Painel do dono: sistema SOLACE (hairlines, tokens da casa, OKLCH via tokens). */
+
+.entrar,
+.painel {
+  display: grid;
+  gap: clamp(24px, 4vh, 40px);
+  max-width: 880px;
+}
+
+.entrar {
+  max-width: 520px;
+  gap: 18px;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.topo strong {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.sair {
+  min-height: 44px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--hairline-forte);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+}
+
+.numeros > div {
+  padding: 18px;
+  background: var(--bg);
+}
+
+.numeros dd {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--ink);
+}
+
+.numeros small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.situacao {
+  font-size: 1.3rem !important;
+}
+
+.bloco {
+  display: grid;
+  gap: 14px;
+}
+
+.contatos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.contatos li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.contatos li[data-status="arquivado"] {
+  opacity: 0.55;
+}
+
+.contatos li > div {
+  display: grid;
+  gap: 4px;
+}
+
+.contatos strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.contatos a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.contatos p {
+  margin: 0;
+}
+
+.contatos select,
+.topo select {
+  min-height: 44px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hairline-forte);
+  padding: 0 10px;
+  font: inherit;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.codigo {
+  display: block;
+  padding: 14px;
+  border: 1px solid var(--hairline-forte);
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .numeros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contatos li {
+    grid-template-columns: 1fr;
+  }
+}

@@ -17,7 +17,7 @@ registrarMotion();
 const FACES = {
   pronto: {
     nome: "Pronto",
-    valor: "R$ 1.200",
+    valor: "R$ 990",
     prazo: "no ar em 1 dia útil",
     itens: [
       "Modelo refinado do seu nicho",

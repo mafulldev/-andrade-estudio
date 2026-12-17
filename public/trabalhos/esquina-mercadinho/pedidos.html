@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de pedidos · ESQUINA Mercadinho (demonstração)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B1712">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="panel">
+  <a class="skip" href="#quadro">Pular para os pedidos</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#EE4B2B"/><path d="M9 7v18h15" fill="none" stroke="#FFF6E6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="11" r="3.4" fill="#FFC93C"/></symbol>
+  </svg>
+
+  <div class="strip">
+    <p><b>Visão da loja.</b> Os pedidos feitos no site aparecem aqui na hora. Dados de demonstração, salvos só neste navegador.</p>
+    <p class="strip__links"><a href="index.html">← Voltar para a loja</a><a href="/" target="_blank" rel="noopener">Criado por ANDRADE, Estúdio digital ↗</a></p>
+  </div>
+
+  <header class="p-head">
+    <a class="logo" href="index.html"><svg class="logo__mark" aria-hidden="true"><use href="#mark"/></svg><span>ESQUINA<small>painel de pedidos</small></span></a>
+    <p class="p-head__today" data-today></p>
+    <div class="p-head__actions">
+      <button type="button" class="btn btn--ghost btn--sm" data-open-stock>Estoque</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-reset>Restaurar demonstração</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Números de hoje" data-stats></section>
+
+  <main class="board" id="quadro" aria-label="Pedidos por etapa" data-board></main>
+
+  <div class="p-toast" role="status" aria-live="polite" data-ptoast></div>
+
+  <!-- Detalhe do pedido -->
+  <dialog class="sheet" id="detalhe" aria-labelledby="d-title">
+    <div class="sheet__panel" data-detail></div>
+  </dialog>
+
+  <!-- Estoque -->
+  <dialog class="sheet" id="estoque" aria-labelledby="s-title">
+    <div class="sheet__panel">
+      <header class="sheet__head"><h2 id="s-title">Estoque</h2><button type="button" class="icon-btn" data-close aria-label="Fechar">✕</button></header>
+      <p class="sheet__sub">Marque o que acabou. Na loja, o produto aparece como esgotado na hora.</p>
+      <ul class="stock" data-stock></ul>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

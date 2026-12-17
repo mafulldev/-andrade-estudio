@@ -13,6 +13,8 @@ import Eyebrow from "@/components/Eyebrow";
 import { IcoLosango } from "@/components/Icones";
 import { BotaoCircular, BotaoLinha } from "@/components/Botoes";
 import s from "./estudo.module.css";
+import VoltarInicio from "@/components/VoltarInicio";
+import Header from "@/components/Header";
 
 export const dynamicParams = false;
 
@@ -75,6 +77,8 @@ export default async function PaginaEstudo({
   };
 
   return (
+    <>
+    <Header />
     <main id="conteudo" className={s.pagina}>
       <script
         type="application/ld+json"
@@ -82,15 +86,9 @@ export default async function PaginaEstudo({
       />
 
       <header className={s.cabeca}>
-        <Link
-          href="/"
-          className="monograma"
-          aria-label="ANDRADE, voltar ao site"
-        >
-          A
-        </Link>
+        <VoltarInicio />
         <nav className={s.trilha} aria-label="Trilha">
-          <Link href="/conceitos">Conceitos</Link>
+          <Link href="/portfolio#sistemas">Portfólio</Link>
           <span aria-hidden="true">/</span>
           <span>{conceito.nome}</span>
         </nav>
@@ -189,7 +187,7 @@ export default async function PaginaEstudo({
       </div>
 
       <footer className={s.rodape}>
-        <Link href="/conceitos" className="label">
+        <Link href="/portfolio#sistemas" className="label">
           Voltar aos conceitos
         </Link>
         <Link href="/" className="label">
@@ -197,5 +195,6 @@ export default async function PaginaEstudo({
         </Link>
       </footer>
     </main>
+    </>
   );
 }

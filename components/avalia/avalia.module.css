@@ -1,0 +1,244 @@
+/* Avalia Aqui: sistema SOLACE, só tokens da casa. A plaquinha é sempre
+   escura sobre clara (leitura do QR), em qualquer tema. */
+
+.montador {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  max-width: 1180px;
+}
+
+.formulario {
+  display: grid;
+  gap: 18px;
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.alerta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink);
+  border-left: 2px solid var(--warm);
+  padding-left: 10px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+.lado {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.placa {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(100%, 360px);
+  padding: 32px 28px;
+  border: 1px solid oklch(85% 0 0);
+  background: oklch(99% 0.004 85);
+  color: oklch(20% 0 0);
+  text-align: center;
+}
+
+.placaNome {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.placaFrase {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.placaDica {
+  margin: 0;
+  font-size: 0.85rem;
+  color: oklch(40% 0 0);
+}
+
+.qr {
+  width: 200px;
+  height: 200px;
+}
+
+.qrFundo {
+  fill: oklch(100% 0 0);
+}
+
+.qrModulo {
+  fill: oklch(0% 0 0);
+}
+
+.qrVazio {
+  display: grid;
+  place-items: center;
+  width: 200px;
+  height: 200px;
+  border: 1px dashed oklch(70% 0 0);
+  font-size: 0.85rem;
+  color: oklch(40% 0 0);
+  padding: 16px;
+}
+
+/* Demonstração do fluxo do cliente, num quadro de celular */
+.celular {
+  width: min(100%, 360px);
+  min-height: 520px;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 28px 22px;
+  border: 1px solid var(--hairline-forte);
+  border-radius: 28px;
+  background: var(--bg-deep);
+}
+
+.estrelas {
+  display: flex;
+  gap: 6px;
+}
+
+.estrela {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.2s var(--ease);
+}
+
+.estrela:hover {
+  transform: translateY(-2px);
+  color: var(--ink);
+}
+
+.estrela[aria-checked="true"],
+.estrela[data-acesa="true"] {
+  color: var(--warm);
+  border-color: var(--warm);
+}
+
+.escolhas {
+  display: grid;
+  gap: 12px;
+}
+
+.escolha {
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--hairline-forte);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), transform 0.2s var(--ease);
+}
+
+.escolha:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.escolha:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .montador {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fluxoTitulo {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.fluxoTexto {
+  margin: 0;
+  color: var(--ink);
+}
+
+.paginaFluxo {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 100vh;
+  padding: clamp(32px, 8vh, 72px) 20px 40px;
+  gap: 20px;
+}
+
+.creditos {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.barras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.barras li {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  gap: 12px;
+  align-items: center;
+  color: var(--text);
+}
+
+.barra {
+  height: 10px;
+  background: var(--hairline);
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: var(--warm);
+}
+
+.marcar {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.3s var(--ease);
+}
+
+.marcar:hover {
+  color: var(--ink);
+}

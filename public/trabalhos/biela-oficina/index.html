@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIELA Oficina Mecânica · Mecânica sem mistério · Sumaré</title>
+  <meta name="description" content="Oficina mecânica em Sumaré com orçamento pelo site, diagnóstico com fotos e aprovação item por item no celular. Demonstração de site pela ANDRADE.">
+  <meta name="theme-color" content="#0D0F11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-sm.webp 900w, img/hero.webp 1800w" imagesizes="100vw">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var r = document.documentElement; r.classList.add('js');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false; try { seen = sessionStorage.getItem('biela:intro') === '1'; } catch (e) {}
+      if (!reduce && !seen) r.classList.add('has-intro');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="intro" aria-hidden="true">
+    <div class="intro__grid"></div>
+    <p class="intro__line mono"><span>BIELA</span><span>DIAGNÓSTICO</span><span data-intro-n>000</span></p>
+    <div class="intro__bar"><i></i></div>
+    <p class="intro__sub mono">mecânica sem mistério · sumaré · 2009</p>
+  </div>
+
+  <header class="topbar" data-topbar>
+    <a class="logo" href="#topo" aria-label="BIELA, início">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="23" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 19l6.4-6.4" stroke="#FF6B1A" stroke-width="4" stroke-linecap="round"/></svg>
+      <b>BIELA</b><small>oficina</small>
+    </a>
+    <nav class="topnav" aria-label="Seções">
+      <a href="#diagnostico">Diagnóstico</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#equipe">Equipe</a>
+    </nav>
+    <div class="topbar__end">
+      <a class="topbar__link" href="acompanhar.html">Acompanhar carro</a>
+      <button type="button" class="btn btn--signal btn--sm" data-quote>Orçamento <span class="arrow" aria-hidden="true">→</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- topo -->
+    <section class="hero" id="topo">
+      <div class="hero__media" aria-hidden="true">
+        <img src="img/hero.webp" srcset="img/hero-sm.webp 900w, img/hero.webp 1800w" sizes="100vw" alt="" data-hero-img>
+        <div class="hero__scan"></div>
+      </div>
+      <div class="hero__inner">
+        <p class="eyebrow hero__eyebrow">Oficina mecânica · Sumaré SP · desde 2009</p>
+        <h1 class="hero__title" data-split>
+          <span class="ln"><span>Mecânica</span></span>
+          <span class="ln"><span>sem <em>mistério.</em></span></span>
+        </h1>
+        <p class="hero__lead">Você conta o problema pelo site, recebe o diagnóstico com fotos e aprova no celular só o que quiser trocar. Sem surpresa na hora de pagar.</p>
+        <div class="hero__cta">
+          <button type="button" class="btn btn--signal" data-quote>Orçamento em 2 minutos <span class="arrow" aria-hidden="true">→</span></button>
+          <a class="btn btn--line" href="acompanhar.html">Acompanhar meu carro</a>
+        </div>
+      </div>
+      <dl class="hud" aria-label="A oficina agora">
+        <div class="hud__cell"><dt class="mono">Pátio agora</dt><dd><b data-hud-yard>—</b> carros</dd></div>
+        <div class="hud__cell"><dt class="mono">Próximo horário</dt><dd data-hud-slot>—</dd></div>
+        <div class="hud__cell"><dt class="mono">Garantia</dt><dd><b>90</b> dias</dd></div>
+        <div class="hud__cell hud__cell--status"><dt class="mono">Status</dt><dd data-hud-open>—</dd></div>
+      </dl>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker__track mono">
+      <span>Freios</span><span>Suspensão</span><span>Injeção eletrônica</span><span>Ar-condicionado</span><span>Arrefecimento</span><span>Bateria e elétrica</span><span>Revisão</span><span>Alinhamento</span><span>Escapamento</span>
+      <span>Freios</span><span>Suspensão</span><span>Injeção eletrônica</span><span>Ar-condicionado</span><span>Arrefecimento</span><span>Bateria e elétrica</span><span>Revisão</span><span>Alinhamento</span><span>Escapamento</span>
+    </div></div>
+
+    <!-- diagnóstico: o desenho técnico -->
+    <section class="diag" id="diagnostico" aria-labelledby="diag-title">
+      <div class="diag__pin" data-diag-pin>
+        <div class="diag__head">
+          <p class="eyebrow">Onde dói?</p>
+          <h2 class="sec-title" id="diag-title">Toque onde está <em>o problema.</em></h2>
+          <p class="sec-lead">Cada ponto do carro abre o orçamento já no lugar certo. Você descreve o sintoma, a gente mostra quanto costuma custar.</p>
+        </div>
+        <div class="blue" data-blue>
+          <svg class="blue__svg" viewBox="0 0 1000 420" role="img" aria-labelledby="blue-t">
+            <title id="blue-t">Desenho técnico de um carro com seis pontos para tocar: motor, rodas e freios, suspensão, painel e elétrica, escapamento e ar-condicionado</title>
+            <defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="rgba(236,233,226,.05)" stroke-width="1"/></pattern></defs>
+            <rect width="1000" height="420" fill="url(#grid)"/>
+            <g class="blue__lines" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+              <path pathLength="1" d="M60 282 L60 242 Q62 216 96 208 L250 190 Q300 142 362 120 Q420 102 520 102 L612 102 Q672 104 722 142 L792 190 Q880 197 920 214 Q945 226 945 252 L945 282 Q945 294 930 294 L860 294 A72 72 0 0 0 716 294 L330 294 A72 72 0 0 0 186 294 L80 294 Q60 294 60 282 Z"/>
+              <path pathLength="1" d="M290 190 Q332 148 382 130 Q432 116 505 116 L505 190 Z"/>
+              <path pathLength="1" d="M525 116 L602 116 Q652 118 692 148 L734 190 L525 190 Z"/>
+              <path pathLength="1" d="M515 104 L515 288 M300 200 L300 286 M742 196 L742 286"/>
+              <circle pathLength="1" cx="258" cy="294" r="58"/><circle pathLength="1" cx="788" cy="294" r="58"/>
+              <circle pathLength="1" cx="258" cy="294" r="36"/><circle pathLength="1" cx="788" cy="294" r="36"/>
+              <path pathLength="1" d="M912 224 L942 232 M62 232 L84 228 M440 214 L470 214 M640 214 L670 214"/>
+            </g>
+            <g class="blue__dims mono" fill="currentColor" stroke="currentColor">
+              <path d="M60 380 H945 M60 372 V388 M945 372 V388 M258 362 V370 M788 362 V370" fill="none" stroke-width="1"/>
+              <text x="502" y="404" text-anchor="middle" stroke="none">4.380 mm</text>
+              <path d="M975 100 V294 M967 100 H983 M967 294 H983" fill="none" stroke-width="1"/>
+              <text x="990" y="204" stroke="none" transform="rotate(90 990 204)" text-anchor="middle">1.480</text>
+              <path d="M20 352 H980" fill="none" stroke-width="1" stroke-dasharray="4 6"/>
+            </g>
+            <g class="blue__spots">
+              <g class="spot" data-zone="motor" transform="translate(855 228)" tabindex="0" role="button" aria-label="Motor"><circle class="spot__ring" r="26"/><circle class="spot__dot" r="9"/><text class="spot__lbl mono" x="0" y="-38" text-anchor="middle">MOTOR</text></g>
+              <g class="spot" data-zone="rodas" transform="translate(788 294)" tabindex="0" role="button" aria-label="Rodas e freios"><circle class="spot__ring" r="26"/><circle class="spot__dot" r="9"/><text class="spot__lbl mono" x="0" y="96" text-anchor="middle">FREIOS</text></g>
+              <g class="spot" data-zone="suspensao" transform="translate(258 228)" tabindex="0" role="button" aria-label="Suspensão"><circle class="spot__ring" r="26"/><circle class="spot__dot" r="9"/><text class="spot__lbl mono" x="0" y="-38" text-anchor="middle">SUSPENSÃO</text></g>
+              <g class="spot" data-zone="painel" transform="translate(620 160)" tabindex="0" role="button" aria-label="Painel e elétrica"><circle class="spot__ring" r="26"/><circle class="spot__dot" r="9"/><text class="spot__lbl mono" x="0" y="-38" text-anchor="middle">ELÉTRICA</text></g>
+              <g class="spot" data-zone="escape" transform="translate(96 268)" tabindex="0" role="button" aria-label="Escapamento"><circle class="spot__ring" r="26"/><circle class="spot__dot" r="9"/><text class="spot__lbl mono" x="0" y="64" text-anchor="middle">ESCAPE</text></g>
+              <g class="spot" data-zone="ar" transform="translate(420 160)" tabindex="0" role="button" aria-label="Ar-condicionado"><circle class="spot__ring" r="26"/><circle class="spot__dot" r="9"/><text class="spot__lbl mono" x="0" y="-38" text-anchor="middle">AR</text></g>
+            </g>
+          </svg>
+          <div class="blue__read mono" data-blue-read aria-live="polite"><span>Passe o mouse ou toque num ponto</span></div>
+          <div class="blue__chips" role="group" aria-label="Escolha a parte do carro">
+            <button type="button" data-quote data-quote-zone="rodas">Freios e rodas</button><button type="button" data-quote data-quote-zone="motor">Motor</button><button type="button" data-quote data-quote-zone="suspensao">Suspensão</button><button type="button" data-quote data-quote-zone="painel">Painel e elétrica</button><button type="button" data-quote data-quote-zone="ar">Ar-condicionado</button><button type="button" data-quote data-quote-zone="escape">Escapamento</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- serviços -->
+    <section class="services" id="servicos" aria-labelledby="serv-title">
+      <div class="sec-head">
+        <p class="eyebrow">Serviços</p>
+        <h2 class="sec-title" id="serv-title">O que mais <em>chega aqui.</em></h2>
+        <p class="sec-lead">Faixas de preço reais do dia a dia, para carro de passeio. O valor exato sai do diagnóstico, item por item.</p>
+      </div>
+      <ul class="svc" data-services></ul>
+    </section>
+
+    <!-- como funciona -->
+    <section class="how" id="como" aria-labelledby="how-title">
+      <div class="how__inner">
+        <div class="how__text">
+          <p class="eyebrow eyebrow--ink">Como funciona</p>
+          <h2 class="sec-title" id="how-title">Você decide <em>cada item.</em></h2>
+          <ol class="how__steps" data-how>
+            <li><span class="mono">01</span><div><b>Conte o problema</b><p>Pelo site, com foto se quiser. Leva dois minutos e já mostra a faixa de preço.</p></div></li>
+            <li><span class="mono">02</span><div><b>Diagnóstico com fotos</b><p>O mecânico abre, fotografa e explica em palavras simples. Diagnóstico de R$ 120, abatido se você aprovar algum item.</p></div></li>
+            <li><span class="mono">03</span><div><b>Aprove no celular</b><p>Cada item com preço de peça e de mão de obra, separado entre urgente e o que pode esperar.</p></div></li>
+            <li><span class="mono">04</span><div><b>Acompanhe e retire</b><p>Status ao vivo até o teste de rodagem. A peça trocada fica guardada para você ver.</p></div></li>
+          </ol>
+          <a class="btn btn--line-ink" href="acompanhar.html?os=BI-9TRA">Ver um orçamento de exemplo <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="phone" aria-label="Exemplo de aprovação no celular">
+          <div class="phone__screen">
+            <p class="phone__top mono"><span>BI-9TRA</span><span>Aprovação</span></p>
+            <p class="phone__car">Hyundai Creta 2021</p>
+            <ul class="phone__list" data-phone>
+              <li data-v="190"><span><b>Carga de gás do ar</b><small>urgente</small></span><button type="button" aria-pressed="true" aria-label="Aprovar carga de gás">✓</button></li>
+              <li data-v="80"><span><b>Filtro de cabine</b><small>urgente</small></span><button type="button" aria-pressed="true" aria-label="Aprovar filtro de cabine">✓</button></li>
+              <li data-v="260"><span><b>Higienização dos dutos</b><small>pode esperar</small></span><button type="button" aria-pressed="false" aria-label="Aprovar higienização">✓</button></li>
+            </ul>
+            <p class="phone__sum"><span class="mono">Aprovado</span><b data-phone-sum>R$ 270</b></p>
+            <p class="phone__hint">Toque nos itens. É assim no celular do cliente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- pátio ao vivo -->
+    <section class="yard" aria-labelledby="yard-title">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow">Pátio ao vivo</p>
+          <h2 class="sec-title" id="yard-title">Agora, <em>na oficina.</em></h2>
+        </div>
+        <p class="sec-lead">Os mesmos dados que a equipe vê no painel. Na demonstração, eles mudam quando você agenda ou aprova algo.</p>
+      </div>
+      <div class="yard__board" data-yard></div>
+      <p class="yard__links"><a href="painel.html" target="_blank" rel="noopener">Abrir o painel da oficina ↗</a><span class="mono">dados fictícios</span></p>
+    </section>
+
+    <!-- equipe -->
+    <section class="team" id="equipe" aria-labelledby="team-title">
+      <div class="sec-head">
+        <p class="eyebrow">Equipe</p>
+        <h2 class="sec-title" id="team-title">Três pessoas, <em>um padrão.</em></h2>
+      </div>
+      <ul class="crew" data-team></ul>
+    </section>
+
+    <!-- garantia + depoimentos -->
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="proof__big">
+        <p class="mono proof__k">Garantia</p>
+        <p class="proof__n" data-count="90">90</p>
+        <p class="proof__u">dias em peça e serviço.</p>
+      </div>
+      <div class="proof__side">
+        <h2 class="sec-title" id="proof-title">Quem já <em>passou aqui.</em></h2>
+        <ul class="quotes">
+          <li><blockquote>“Aprovei só os freios e deixei a suspensão para o mês seguinte. Ninguém insistiu. Voltei por isso.”</blockquote><p class="mono">Cláudia · Fiat Argo</p></li>
+          <li><blockquote>“Mandaram foto da pastilha no metal. Nunca tinha visto isso em oficina nenhuma.”</blockquote><p class="mono">Rodrigo · Gol</p></li>
+          <li><blockquote>“Acompanhei pelo celular do trabalho. Quando saí, o carro estava pronto.”</blockquote><p class="mono">Sueli · Onix</p></li>
+        </ul>
+        <p class="proof__tag mono">Depoimentos ilustrativos · demonstração</p>
+      </div>
+    </section>
+
+    <!-- perguntas -->
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="sec-head"><p class="eyebrow">Perguntas</p><h2 class="sec-title" id="faq-title">Antes de <em>trazer o carro.</em></h2></div>
+      <div class="faq__list">
+        <details><summary>O diagnóstico é cobrado?</summary><p>Custa R$ 120 e é abatido do total se você aprovar qualquer item. Se não aprovar nada, paga só o diagnóstico.</p></details>
+        <details><summary>A estimativa do site é o preço final?</summary><p>Não. É a faixa que costuma sair para aquele sintoma e tipo de carro. O preço certo vem depois do diagnóstico, item por item, e você aprova antes de qualquer troca.</p></details>
+        <details><summary>Posso levar a peça velha?</summary><p>Pode e deve. Toda peça trocada fica num saco com o código da ordem de serviço para você conferir.</p></details>
+        <details><summary>Vocês trabalham com peça original?</summary><p>Original ou de primeira linha, sempre com nota. No orçamento aparece qual é, e você escolhe quando houver opção.</p></details>
+        <details><summary>Quanto tempo o carro fica?</summary><p>Revisão e freio costumam sair no mesmo dia. Motor e câmbio dependem da peça. A previsão aparece no acompanhamento e muda se algo mudar.</p></details>
+      </div>
+    </section>
+
+    <!-- visita -->
+    <section class="visit" aria-labelledby="visit-title">
+      <figure class="visit__media"><img src="img/oficina-sm.webp" srcset="img/oficina-sm.webp 900w, img/oficina.webp 1800w" sizes="(max-width: 900px) 100vw, 55vw" alt="Carro no elevador dentro da oficina, com mecânico trabalhando sob o capô" loading="lazy" data-parallax></figure>
+      <div class="visit__text">
+        <p class="eyebrow">Visite</p>
+        <h2 class="sec-title" id="visit-title">Rua dos Torneiros, <em>320.</em></h2>
+        <p class="sec-lead">Jardim Industrial · Sumaré SP (endereço fictício). Estacionamento para clientes e sala de espera com café e wi-fi.</p>
+        <dl class="hours mono">
+          <div><dt>Seg a sex</dt><dd>7h30 às 18h</dd></div>
+          <div><dt>Sábado</dt><dd>8h às 12h</dd></div>
+          <div><dt>Domingo</dt><dd>fechado</dd></div>
+        </dl>
+        <p class="open-now" data-open-now></p>
+      </div>
+    </section>
+
+    <!-- final -->
+    <section class="final" aria-labelledby="final-title">
+      <div class="final__bg" aria-hidden="true"><img src="img/final-sm.webp" srcset="img/final-sm.webp 900w, img/final.webp 1800w" sizes="100vw" alt="" loading="lazy"></div>
+      <div class="final__inner">
+        <h2 class="final__title" id="final-title">Conte o que <em>o carro está fazendo.</em></h2>
+        <p class="final__lead" data-final-slot>Próximo horário para deixar o carro: carregando…</p>
+        <button type="button" class="btn btn--signal" data-quote>Fazer orçamento <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <a class="logo" href="#topo"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="23" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 19l6.4-6.4" stroke="#FF6B1A" stroke-width="4" stroke-linecap="round"/></svg><b>BIELA</b></a>
+      <p>Marca, equipe, endereço, preços e depoimentos fictícios. Site de demonstração.</p>
+    </div>
+    <div class="footer__bottom mono">
+      <p>Fotos: Unsplash (licença Unsplash)</p>
+      <p>Site criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pill"><span class="led"></span><span>Demo</span><a href="painel.html">Painel</a><a href="acompanhar.html">Acompanhar</a><a href="/" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <!-- orçamento guiado -->
+  <dialog class="drawer" id="orcamento" aria-labelledby="q-title">
+    <div class="drawer__panel">
+      <header class="drawer__head">
+        <button type="button" class="icon-btn" data-q-back aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="drawer__progress mono"><span data-q-count>01</span><span class="drawer__bar"><i data-q-bar></i></span><span>04</span></div>
+        <button type="button" class="icon-btn" data-q-close aria-label="Fechar"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </header>
+      <div class="drawer__body" data-q-body></div>
+      <footer class="drawer__foot" data-q-foot></footer>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/orcamento.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</body>
+</html>

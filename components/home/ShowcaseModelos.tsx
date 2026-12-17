@@ -245,7 +245,7 @@ export default function ShowcaseModelos() {
                 </ul>
                 <BotaoLinha
                   primario
-                  href={`/pedido?modelo=${mo.slug}`}
+                  href={`/loja/${mo.slug}`}
                   cursor="PEDIR"
                   onClick={() =>
                     trackEvento("demo_quero_click", { slug: mo.slug })

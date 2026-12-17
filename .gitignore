@@ -19,3 +19,6 @@ next-env.d.ts
 *.pem
 npm-debug.log*
 *.tsbuildinfo
+
+# pacotes dos templates: só os .zip vão para o repositório
+/pacotes/fonte/

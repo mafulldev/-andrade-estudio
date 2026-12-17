@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da oficina · BIELA (demonstração)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0D0F11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <a class="skip" href="#fila">Pular para a fila de carros</a>
+  <div class="demo-strip">
+    <p><b>Painel da oficina · demonstração.</b> Clientes, placas e valores fictícios. Tudo fica só neste navegador.</p>
+    <p class="demo-strip__links"><a href="index.html">← Voltar ao site</a><a href="acompanhar.html" target="_blank" rel="noopener">Tela do cliente ↗</a><button type="button" data-reset>Restaurar demonstração</button><a href="/" target="_blank" rel="noopener">por ANDRADE ↗</a></p>
+  </div>
+
+  <header class="pn-head">
+    <a class="logo" href="index.html" aria-label="BIELA, voltar ao site">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="23" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 19l6.4-6.4" stroke="#FF6B1A" stroke-width="4" stroke-linecap="round"/></svg>
+      <b>BIELA</b><small>painel</small>
+    </a>
+    <div class="pn-head__mid">
+      <label class="pn-search"><span class="sr-only">Buscar por placa, código ou cliente</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.6"/></svg>
+        <input type="search" placeholder="Placa, código ou cliente" data-search autocomplete="off">
+      </label>
+    </div>
+    <p class="pn-clock mono"><span data-open-led class="led"></span> <span data-clock>--:--</span> <small data-date></small></p>
+  </header>
+
+  <main class="pn-main">
+    <section class="pn-stats" aria-label="Números de hoje" data-stats></section>
+
+    <section class="pn-bays" aria-labelledby="bays-title">
+      <h2 class="pn-label" id="bays-title">Boxes</h2>
+      <div class="bays" data-bays></div>
+    </section>
+
+    <section class="pn-board" id="fila" aria-labelledby="board-title">
+      <div class="pn-board__head">
+        <h2 class="pn-label" id="board-title">Fila de carros</h2>
+        <p class="pn-hint">Clique num carro para abrir a ordem de serviço.</p>
+      </div>
+      <div class="board" data-board></div>
+    </section>
+  </main>
+
+  <dialog class="os" id="os" aria-labelledby="os-title">
+    <div class="os__panel">
+      <header class="os__head">
+        <div data-os-head></div>
+        <button type="button" class="icon-btn" data-os-close aria-label="Fechar">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </header>
+      <div class="os__body" data-os-body></div>
+      <footer class="os__foot" data-os-foot></footer>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

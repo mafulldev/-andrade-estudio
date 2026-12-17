@@ -1,0 +1,323 @@
+/* Orçamento com Pix: sistema SOLACE, só tokens da casa. O QR é sempre
+   escuro sobre claro (exigência de leitura), em qualquer tema. */
+
+.montador {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  max-width: 1180px;
+}
+
+.formulario {
+  display: grid;
+  gap: clamp(28px, 4vh, 40px);
+}
+
+.grupo {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.grupo legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 110px auto;
+  gap: 12px;
+  align-items: end;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.remover {
+  min-height: 44px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.3s var(--ease);
+}
+
+.remover:hover {
+  color: var(--ink);
+}
+
+.duas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.opcao {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.2s var(--ease);
+}
+
+.opcao:hover {
+  color: var(--ink);
+  border-color: var(--hairline-forte);
+  transform: translateY(-1px);
+}
+
+.opcao[aria-checked="true"] {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.alerta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink);
+  border-left: 2px solid var(--warm);
+  padding-left: 10px;
+}
+
+.lado {
+  display: grid;
+  gap: 18px;
+  position: sticky;
+  top: 96px;
+}
+
+.documento {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--hairline-forte);
+  background: var(--bg-deep);
+  color: var(--text);
+}
+
+.docTopo {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.docNome {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.docSub {
+  display: block;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.docNumero {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.docNumero b {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.docCliente {
+  margin: 0;
+  color: var(--ink);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabela th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tabela td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+
+.tabela th:nth-child(2),
+.tabela td:nth-child(2) {
+  width: 52px;
+  text-align: center;
+}
+
+.tabela th:last-child,
+.tabela td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabela tfoot td {
+  border-bottom: 0;
+}
+
+.total td {
+  padding-top: 12px;
+  font-size: 1.1rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.docCondicoes {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.pix {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.qr {
+  width: 150px;
+  height: 150px;
+}
+
+.qrFundo {
+  fill: oklch(100% 0 0);
+}
+
+.qrModulo {
+  fill: oklch(0% 0 0);
+}
+
+.pixTexto {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pixTexto b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.pixTexto span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.copiaCola {
+  display: block;
+  max-height: 84px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--hairline);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .montador {
+    grid-template-columns: 1fr;
+  }
+
+  .lado {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .item {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .item > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .pix {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+/* Link público do orçamento */
+.publico {
+  display: grid;
+  gap: 24px;
+  max-width: 720px;
+}
+
+.aceite {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+}
+
+.situacao {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline-forte);
+  color: var(--ink);
+}

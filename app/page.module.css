@@ -743,6 +743,11 @@
   color: var(--warm);
 }
 
+/* no tema claro o âmbar fica mais escuro para manter o contraste 4,5:1 */
+:global([data-theme="light"]) .planoTag {
+  color: oklch(47% 0.1 62);
+}
+
 .planoPreco {
   display: grid;
   gap: 2px;
@@ -1007,7 +1012,7 @@
 .coda {
   position: relative;
   z-index: 1;
-  min-height: 90svh;
+  min-height: 100svh;
   display: grid;
   align-content: center;
   justify-items: center;
@@ -1073,11 +1078,7 @@
   /* fundo sutil que assenta sobre o skyline: garante o contraste dos
      textos (mais escuro embaixo, onde mora o texto miúdo) sem apagar a
      atmosfera da foto no topo */
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--bg-deep) 64%, transparent),
-    color-mix(in oklab, var(--bg-deep) 92%, transparent)
-  );
+  background: var(--bg-deep);
 }
 
 .rodapeGrid {

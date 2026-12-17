@@ -15,6 +15,7 @@ import { useTurnstile } from "@/components/diagnostico/useTurnstile";
 import { trackEvento } from "@/lib/eventos";
 import type { Objetivo, Segmento } from "@/lib/motor";
 import s from "@/app/pedido/pedido.module.css";
+import VoltarInicio from "@/components/VoltarInicio";
 
 const WHATSAPP_NUMERO = "5519971460099";
 
@@ -208,19 +209,13 @@ export default function FormPedido() {
   return (
     <main id="conteudo" className={s.pagina}>
       <header className={s.cabeca}>
-        <Link
-          href="/"
-          className="monograma"
-          aria-label="ANDRADE, voltar ao site"
-        >
-          A
-        </Link>
+        <VoltarInicio />
         <span className="label">Pedido · plano Pronto</span>
         <h1 className={s.titulo}>Peça seu site agora.</h1>
         <p className="mudo">
           Escolha o modelo, conte o essencial do seu negócio e pronto: eu
           confirmo os detalhes no seu WhatsApp e a prévia navegável chega em até
-          1 dia útil após a confirmação. A partir de R$ 1.200, com uma rodada de
+          1 dia útil após a confirmação. A partir de R$ 990, com uma rodada de
           ajustes inclusa.
         </p>
       </header>

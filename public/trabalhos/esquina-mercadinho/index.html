@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESQUINA Mercadinho · O mercado do bairro, no seu celular · Sumaré</title>
+  <meta name="description" content="Monte sua sacola, escolha entrega ou retirada e mande o pedido pelo WhatsApp. Projeto demonstrativo de ANDRADE, Estúdio digital.">
+  <meta name="theme-color" content="#FFF6E6">
+  <meta property="og:title" content="ESQUINA Mercadinho · O mercado do bairro, no seu celular">
+  <meta property="og:image" content="img/hortifruti.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false; try { seen = sessionStorage.getItem('esquina:intro') === '1'; } catch (e) { }
+      if (!reduce && !seen) d.classList.add('has-intro');
+    })(document.documentElement);
+  </script>
+</head>
+<body class="site">
+  <a class="skip" href="#produtos">Pular para os produtos</a>
+
+  <!-- Entrada: a porta de aço sobe -->
+  <div class="shutter" aria-hidden="true">
+    <div class="shutter__door"><span class="shutter__sign">ESQUINA<small>abrindo…</small></span></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#EE4B2B"/><path d="M9 7v18h15" fill="none" stroke="#FFF6E6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="11" r="3.4" fill="#FFC93C"/></symbol>
+  </svg>
+
+  <header class="topbar" data-topbar>
+    <a class="logo" href="#topo" aria-label="ESQUINA Mercadinho, início"><svg class="logo__mark" aria-hidden="true"><use href="#mark"/></svg><span>ESQUINA<small>mercadinho de bairro</small></span></a>
+    <p class="topbar__status" data-open-status></p>
+    <nav class="topnav" aria-label="Principal">
+      <a href="#ofertas">Ofertas</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#entrega">Entrega</a>
+      <button type="button" class="link-btn" data-open-track hidden>Meu pedido</button>
+    </nav>
+    <button type="button" class="cart-pill" data-open-cart aria-label="Abrir sacola">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="cart-pill__label">Sacola</span>
+      <b class="cart-pill__count" data-cart-count>0</b>
+      <span class="cart-pill__total" data-cart-total></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- 1. Abertura -->
+    <section class="hero" id="topo" aria-labelledby="hero-title">
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line"><span>O mercado</span></span>
+        <span class="hero__line"><span>da <em>esquina</em></span> <span class="pill-img pill-img--a" aria-hidden="true"><img src="img/banana-sm.webp" alt=""></span></span>
+        <span class="hero__line"><span class="pill-img pill-img--b" aria-hidden="true"><img src="img/pao-sm.webp" alt=""></span> <span>agora no</span></span>
+        <span class="hero__line"><span>seu celular.</span> <span class="pill-img pill-img--c" aria-hidden="true"><img src="img/tomate-sm.webp" alt=""></span></span>
+      </h1>
+      <div class="hero__side">
+        <p class="hero__lead">Monte a sacola, escolha <b>entrega ou retirada</b> e mande o pedido direto para o nosso WhatsApp. A gente separa, você acompanha.</p>
+        <div class="hero__actions">
+          <a class="btn btn--tomato btn--lg" href="#produtos" data-magnetic>Começar minha sacola <span aria-hidden="true">↓</span></a>
+          <p class="hero__eta" data-eta></p>
+        </div>
+      </div>
+      <div class="sticker" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#circ">FRETE GRÁTIS ACIMA DE R$ 120 ✦ FRETE GRÁTIS ACIMA DE R$ 120 ✦ </textPath></text></svg>
+        <span>R$0<small>frete</small></span>
+      </div>
+      <figure class="hero__photo" data-parallax-wrap>
+        <img src="img/hortifruti.webp" srcset="img/hortifruti-sm.webp 700w, img/hortifruti.webp 1400w" sizes="(max-width: 900px) 100vw, 40vw" alt="Bancada de hortifrúti com caixas de legumes e verduras frescas." data-parallax>
+      </figure>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Pão quente às 7h e às 17h</span><i>✦</i><span>Frete grátis acima de R$ 120</span><i>✦</i><span>Pix, cartão ou dinheiro na entrega</span><i>✦</i><span>Hortifrúti chega toda manhã</span><i>✦</i>
+        <span>Pão quente às 7h e às 17h</span><i>✦</i><span>Frete grátis acima de R$ 120</span><i>✦</i><span>Pix, cartão ou dinheiro na entrega</span><i>✦</i><span>Hortifrúti chega toda manhã</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- 2. Ofertas -->
+    <section class="offers" id="ofertas" aria-labelledby="ofertas-title">
+      <div class="section-head">
+        <p class="kicker">Ofertas da semana</p>
+        <h2 id="ofertas-title" class="title" data-split>Preço de feira,<br>sem sair de casa.</h2>
+        <p class="offers__clock" aria-live="off">Acabam em <b data-countdown>—</b></p>
+      </div>
+      <ul class="offer-list" data-offers></ul>
+    </section>
+
+    <!-- 3. Catálogo -->
+    <section class="catalog" id="produtos" aria-labelledby="produtos-title">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="kicker">Produtos</p>
+          <h2 id="produtos-title" class="title" data-split>O básico bem feito.</h2>
+        </div>
+        <label class="search">
+          <span class="sr-only">Buscar produto</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" placeholder="Buscar: pão, café, banana…" data-search autocomplete="off">
+        </label>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar por categoria" data-chips></div>
+      <ul class="grid" data-grid aria-live="polite"></ul>
+      <div class="empty" data-grid-empty hidden><strong>Nada encontrado.</strong>Tente outro nome. A gente tem mais coisa na loja.</div>
+    </section>
+
+    <!-- 4. Como funciona -->
+    <section class="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <p class="kicker">Como funciona</p>
+        <h2 id="how-title" class="title" data-split>Do celular<br>à sua porta.</h2>
+      </div>
+      <ol class="how-list">
+        <li data-reveal><span class="how-list__n">1</span><h3>Monte a sacola</h3><p>Preço na tela, sem surpresa. Fruta e legume a gente escolhe como se fosse para casa.</p></li>
+        <li data-reveal><span class="how-list__n">2</span><h3>Mande no WhatsApp</h3><p>O pedido vai pronto, com itens, endereço e pagamento. Ninguém precisa digitar nada.</p></li>
+        <li data-reveal><span class="how-list__n">3</span><h3>Acompanhe aqui</h3><p>Você vê quando começamos a separar e quando sai para entrega.</p></li>
+      </ol>
+    </section>
+
+    <!-- 5. Entrega -->
+    <section class="delivery" id="entrega" aria-labelledby="entrega-title">
+      <figure class="delivery__photo" data-reveal>
+        <img src="img/sacola.webp" srcset="img/sacola-sm.webp 700w, img/sacola.webp 1400w" sizes="(max-width: 900px) 100vw, 40vw" alt="Sacola de pano com pão, verduras e uma garrafa." loading="lazy">
+      </figure>
+      <div class="delivery__body">
+        <p class="kicker">Entrega e retirada</p>
+        <h2 id="entrega-title" class="title" data-split>Rapidinho,<br>no seu bairro.</h2>
+        <p class="lead">Separamos em até 45 minutos. Pedido mínimo para entrega: R$ 30. Acima de R$ 120 o frete é por nossa conta.</p>
+        <table class="fees" data-fees>
+          <caption class="sr-only">Taxa de entrega por bairro</caption>
+          <thead><tr><th scope="col">Bairro</th><th scope="col">Taxa</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <dl class="hours">
+          <div><dt>Segunda a sábado</dt><dd>07:00 – 21:00</dd></div>
+          <div><dt>Domingo</dt><dd>07:00 – 13:00</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 6. A loja -->
+    <section class="store" aria-labelledby="loja-title">
+      <div class="store__media" data-reveal>
+        <img src="img/loja.webp" srcset="img/loja-sm.webp 900w, img/loja.webp 1800w" sizes="100vw" alt="Corredor de mercadinho com prateleiras coloridas cheias de produtos." loading="lazy" data-parallax>
+      </div>
+      <div class="store__card" data-reveal>
+        <p class="kicker">Passa aqui</p>
+        <h2 id="loja-title" class="title title--sm">Tem café<br>passado na hora.</h2>
+        <address>Rua das Mangueiras, 88<br>Jardim Primavera · Sumaré, SP<br><small>Endereço fictício</small></address>
+        <p class="store__status" data-open-status></p>
+      </div>
+    </section>
+
+    <!-- 7. Chamada final -->
+    <section class="final" aria-labelledby="final-title">
+      <h2 id="final-title" class="final__title" data-split>Bateu a fome?<br><em>A esquina entrega.</em></h2>
+      <a class="btn btn--banana btn--lg" href="#produtos" data-magnetic>Fazer meu pedido</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="#topo"><svg class="logo__mark" aria-hidden="true"><use href="#mark"/></svg><span>ESQUINA<small>mercadinho de bairro</small></span></a>
+    <p>Marca fictícia criada para demonstração. A sacola e os pedidos funcionam de verdade, só neste navegador. Fotos: Unsplash.</p>
+    <p class="footer__links"><a href="pedidos.html">Painel de pedidos da loja</a><a href="/" target="_blank" rel="noopener">Quero um site assim para o meu negócio ↗</a></p>
+  </footer>
+
+  <!-- Barra da sacola no celular -->
+  <button type="button" class="cart-bar" data-open-cart data-cart-bar hidden>
+    <span><b data-cart-count>0</b> <span data-cart-word>itens</span></span>
+    <span>Ver sacola</span>
+    <b data-cart-total></b>
+  </button>
+
+  <aside class="demo-pill" aria-label="Sobre esta demonstração">
+    <span class="demo-pill__dot" aria-hidden="true"></span>
+    <span class="demo-pill__text"><b>Demo</b> · marca fictícia</span>
+    <a href="pedidos.html" target="_blank" rel="noopener">Painel da loja</a>
+    <a href="/" target="_blank" rel="noopener">por ANDRADE ↗</a>
+  </aside>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <!-- Sacola e finalização -->
+  <dialog class="drawer" id="sacola" aria-labelledby="ck-title">
+    <div class="drawer__panel">
+      <header class="drawer__head">
+        <button type="button" class="icon-btn" data-ck-back aria-label="Voltar">←</button>
+        <ol class="steps" data-ck-steps aria-label="Etapas do pedido">
+          <li>Sacola</li><li>Entrega</li><li>Pagamento</li><li>Revisão</li>
+        </ol>
+        <button type="button" class="icon-btn" data-ck-close aria-label="Fechar sacola">✕</button>
+      </header>
+      <div class="drawer__body" data-ck-body></div>
+      <footer class="drawer__foot" data-ck-foot></footer>
+    </div>
+  </dialog>
+
+  <!-- Acompanhar pedido -->
+  <dialog class="drawer drawer--track" id="acompanhar" aria-labelledby="tr-title">
+    <div class="drawer__panel">
+      <header class="drawer__head">
+        <span></span>
+        <p class="drawer__label">Acompanhar pedido</p>
+        <button type="button" class="icon-btn" data-tr-close aria-label="Fechar">✕</button>
+      </header>
+      <div class="drawer__body" data-tr-body></div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</body>
+</html>

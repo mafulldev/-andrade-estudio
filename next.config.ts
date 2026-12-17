@@ -71,16 +71,26 @@ const config: NextConfig = {
     // a otimização da Vercel fica ativa normalmente.
     unoptimized: process.env.NODE_ENV === "development",
   },
+  // Os pacotes dos templates ficam fora de public/ e só saem pelo link
+  // assinado: a rota de download (e o webhook, que confere o pacote) levam a
+  // pasta junto no deploy.
+  outputFileTracingIncludes: {
+    "/api/loja/download": ["./pacotes/zips/**"],
+    "/api/loja/webhook": ["./pacotes/zips/**"],
+  },
   // Não expõe a versão do Next em header (reduz superfície de fingerprinting).
   poweredByHeader: false,
   async headers() {
     return [
-      { source: "/(.*)", headers: SEGURANCA },
+      // A janela do atendente (/atendente/w/<slug>) é embutida no site do
+      // cliente: ela define os próprios headers, com frame-ancestors restrito
+      // aos domínios cadastrados do negócio (app/atendente/w/[slug]/route.ts).
+      { source: "/((?!atendente/w/).*)", headers: SEGURANCA },
       // CSP só nas rotas do app. As demos estáticas em /trabalhos/* usam Google
       // Fonts via CDN e (ÍRIS) transformers.js do jsDelivr — ficam de fora para
       // não quebrarem; são vitrines de portfólio, sem dados nem formulário real.
       {
-        source: "/((?!trabalhos/).*)",
+        source: "/((?!trabalhos/|atendente/w/).*)",
         headers: [{ key: "Content-Security-Policy", value: CSP_APP }],
       },
       ...PASTAS_ASSET.map((source) => ({ source, headers: IMUTAVEL })),

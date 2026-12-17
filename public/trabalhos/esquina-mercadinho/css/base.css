@@ -1,0 +1,106 @@
+/* =========================================================
+   ESQUINA Mercadinho — base compartilhada (loja e painel)
+   Idioma visual B, versão colorida: gráfico, ousado, alegre.
+   ========================================================= */
+:root {
+  --cream: #FFF6E6;
+  --paper: #FFFDF8;
+  --ink: #1B1712;
+  --ink-2: #3A332B;
+  --muted: #73685B;
+  --line: rgba(27, 23, 18, .12);
+  --line-strong: rgba(27, 23, 18, .22);
+
+  --tomato: #EE4B2B;
+  --tomato-2: #C8361A;
+  --banana: #FFC93C;
+  --leaf: #1F6E4A;
+  --leaf-2: #2E8A5E;
+  --pink: #F7B9C9;
+  --sky: #A8D5F4;
+  --orange: #FF8A3D;
+
+  --tone-banana: #FFE49A;
+  --tone-pink: #FCD5DF;
+  --tone-leaf: #CDE7D3;
+  --tone-sky: #D2EAFB;
+
+  --display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --pad: clamp(18px, 4vw, 56px);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow: 0 18px 40px -22px rgba(27, 23, 18, .45);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.76, 0, .24, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--body); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; }
+img { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--banana); color: var(--ink); }
+
+.skip { position: absolute; left: 12px; top: -80px; z-index: 300; padding: 10px 16px; background: var(--ink); color: var(--paper); border-radius: 999px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* marca */
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -.03em; line-height: 1; }
+.logo__mark { width: 30px; height: 30px; flex: none; }
+.logo small { font-family: var(--body); font-weight: 500; font-size: 12px; letter-spacing: .02em; color: var(--muted); display: block; margin-top: 2px; }
+
+/* botões */
+.btn { --bg: var(--ink); --fg: var(--paper); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 2px solid var(--bg); border-radius: 999px; background: var(--bg); color: var(--fg); font-weight: 700; font-size: 15px; text-decoration: none; line-height: 1.1; transition: transform .35s var(--spring), background .2s, color .2s, box-shadow .3s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(27, 23, 18, .55); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn--tomato { --bg: var(--tomato); --fg: #fff; }
+.btn--banana { --bg: var(--banana); --fg: var(--ink); }
+.btn--leaf { --bg: var(--leaf); --fg: #fff; }
+.btn--ghost { --bg: transparent; --fg: var(--ink); border-color: var(--line-strong); }
+.btn--ghost:hover { --bg: var(--ink); --fg: var(--paper); border-color: var(--ink); }
+.btn--sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
+.btn--lg { min-height: 58px; padding: 0 30px; font-size: 17px; }
+.btn--block { width: 100%; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(27, 23, 18, .06); font-size: 18px; transition: background .2s, transform .3s var(--spring); }
+.icon-btn:hover { background: rgba(27, 23, 18, .12); transform: scale(1.06); }
+
+/* formulários */
+.form { display: grid; gap: 16px; }
+.field { display: grid; gap: 6px; }
+.field > span { font-weight: 600; font-size: 14px; }
+.field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 12px 16px; border: 2px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper); font-size: 16px; transition: border-color .2s, box-shadow .2s; }
+.field textarea { min-height: 80px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(255, 201, 60, .5); }
+.field[data-invalid] input, .field[data-invalid] select { border-color: var(--tomato); }
+.field__hint { font-size: 13px; color: var(--muted); }
+.field__error { font-size: 13px; color: var(--tomato-2); font-weight: 600; }
+.field__error:empty { display: none; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.alert { padding: 12px 16px; border-radius: var(--radius-sm); background: #FFE1D9; color: #8A2311; font-weight: 600; font-size: 14px; }
+.empty { display: grid; gap: 4px; padding: 26px; border: 2px dashed var(--line-strong); border-radius: var(--radius); text-align: center; color: var(--muted); }
+.empty strong { color: var(--ink); }
+
+/* etiqueta */
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .02em; background: var(--ink); color: var(--paper); }
+.tag--tomato { background: var(--tomato); color: #fff; }
+.tag--banana { background: var(--banana); color: var(--ink); }
+.tag--leaf { background: var(--leaf); color: #fff; }
+.tag--soft { background: rgba(27, 23, 18, .08); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
