@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de pedidos · ALÍSIO Climatização (demonstração)</title>
+  <meta name="theme-color" content="#0B3A42">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <a class="skip" href="#quadro">Pular para o quadro de pedidos</a>
+  <div class="faixa-demo">
+    <p><b>Painel da empresa · demonstração.</b> Empresas, pedidos e valores fictícios. Tudo fica só neste navegador.</p>
+    <p class="faixa-demo__links"><a href="index.html">← Site do cliente</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></p>
+  </div>
+
+  <header class="pn-topo">
+    <a class="logo" href="index.html" aria-label="ALÍSIO, voltar ao site">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11c6-5 12 5 18 0s6-3 6-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4 18c6-5 12 5 18 0s6-3 6-3" fill="none" stroke="#FF7A1A" stroke-width="2.6" stroke-linecap="round"/><path d="M4 25c6-5 12 5 18 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
+      <b>ALÍSIO</b><small>pedidos</small>
+    </a>
+    <div class="pn-filtros">
+      <label class="pn-busca"><span class="sr">Buscar pedido</span><input type="search" placeholder="Código, empresa ou bairro" data-busca autocomplete="off"></label>
+      <label><span class="sr">Equipe</span><select data-equipe><option value="">Todas as equipes</option><option value="norte">Equipe Norte</option><option value="sul">Equipe Sul</option><option value="fora">Fora da área</option></select></label>
+      <button type="button" class="btn btn--sm btn--ghost" data-exportar>Exportar CSV</button>
+    </div>
+  </header>
+
+  <main class="pn-main">
+    <section class="pn-numeros" aria-label="Números dos últimos 30 dias" data-numeros></section>
+
+    <section class="pn-bloco" aria-labelledby="t-agenda">
+      <div class="pn-bloco__topo"><h2 id="t-agenda">Agenda das equipes</h2><p>Próximos 5 dias úteis · até 2 visitas por turno</p></div>
+      <div class="agenda" data-agenda></div>
+    </section>
+
+    <section class="pn-bloco" id="quadro" aria-labelledby="t-quadro">
+      <div class="pn-bloco__topo"><h2 id="t-quadro">Quadro de pedidos</h2><p>Clique num pedido para confirmar, mandar proposta ou registrar o resultado.</p></div>
+      <div class="quadro" data-quadro></div>
+    </section>
+
+    <section class="pn-bloco pn-origem" aria-labelledby="t-origem">
+      <div class="pn-bloco__topo"><h2 id="t-origem">De onde vêm os pedidos</h2><p>Pedidos e fechamentos por origem</p></div>
+      <div data-origem></div>
+    </section>
+  </main>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+    <div class="ficha__painel">
+      <header class="ficha__topo"><div data-ficha-topo></div><button type="button" class="ficha__fechar" data-fechar aria-label="Fechar">×</button></header>
+      <div class="ficha__corpo" data-ficha-corpo></div>
+      <footer class="ficha__acoes" data-ficha-acoes></footer>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

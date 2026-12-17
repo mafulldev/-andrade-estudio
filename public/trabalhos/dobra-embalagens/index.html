@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOBRA Embalagens · Caixas sob medida com preço por lote · Sumaré</title>
+  <meta name="description" content="Gráfica de embalagens em Sumaré: cartucho, caixa de envio, maleta e tampa e fundo sob medida. Digite as medidas e veja a planificação e o preço por lote na hora. Demonstração de site pela ANDRADE.">
+  <meta name="theme-color" content="#1C1A17">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#orcamento">Pular para o cálculo do lote</a>
+
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="DOBRA Embalagens, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10l12-6 12 6v12l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 10l12 6 12-6M16 16v12" fill="none" stroke="#C8382A" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <b>DOBRA</b><small>embalagens</small>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#orcamento">Calcular lote</a><a href="#materiais">Materiais</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+      <a class="btn btn--sm" href="#orcamento">Calcular lote</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="carimbo">Gráfica de embalagens · Sumaré</p>
+          <h1>Caixas sob medida para indústria e e-commerce, com o preço do lote na hora.</h1>
+          <p class="lead">Digite as medidas internas do seu produto. O site desenha a caixa aberta, encaixa as peças na folha e mostra o preço por unidade em quatro tamanhos de lote. Um vendedor técnico confere a medida antes da proposta.</p>
+          <div class="hero__acoes"><a class="btn" href="#orcamento">Calcular meu lote</a><a class="link" href="#como">Como funciona a conferência</a></div>
+          <ul class="fatos">
+            <li><b>500</b><span>caixas de lote mínimo</span></li>
+            <li><b>7 dias úteis</b><span>prazo a partir da arte aprovada</span></li>
+            <li><b>Faca guardada</b><span>o segundo lote sai mais barato</span></li>
+          </ul>
+        </div>
+        <figure class="vitrine" aria-label="Exemplo: planificação de um cartucho de 60 × 40 × 140 mm">
+          <div class="vitrine__topo"><span class="mono">cartucho · 60 × 40 × 140 mm</span><span class="mono" data-vitrine-pf>8 por folha</span></div>
+          <svg class="planta" data-vitrine viewBox="0 0 10 10" role="img" aria-label="Desenho da caixa aberta"></svg>
+          <div class="vitrine__preco"><span>2.000 unidades</span><b data-vitrine-preco>R$ 1,55 por caixa</b></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="secao calc-secao" id="orcamento" aria-labelledby="t-orc">
+      <div class="wrap">
+        <p class="sobre">Cálculo do lote</p>
+        <h2 id="t-orc">Medida, material e acabamento. O preço muda enquanto você escolhe.</h2>
+        <div class="calc">
+          <form class="calc__form" data-calc novalidate>
+            <fieldset class="grupo">
+              <legend>1. Tipo de caixa</legend>
+              <div class="tipos" data-tipos></div>
+            </fieldset>
+            <fieldset class="grupo">
+              <legend>2. Medida interna do produto (mm)</legend>
+              <div class="medidas">
+                <label class="campo"><span>Comprimento</span><input name="c" inputmode="numeric" value="60"></label>
+                <label class="campo"><span>Largura</span><input name="l" inputmode="numeric" value="40"></label>
+                <label class="campo"><span>Altura</span><input name="a" inputmode="numeric" value="140"></label>
+                <label class="campo"><span>Peso (kg)</span><input name="peso" inputmode="decimal" value="0,2"></label>
+              </div>
+              <p class="dica">Meça o produto por fora, sem folga. A folga de montagem já está no cálculo.</p>
+            </fieldset>
+            <fieldset class="grupo">
+              <legend>3. Material</legend>
+              <div class="chips" data-materiais></div>
+            </fieldset>
+            <fieldset class="grupo">
+              <legend>4. Impressão e acabamento</legend>
+              <div class="chips" data-impressoes></div>
+              <div class="checks" data-acabamentos></div>
+              <label class="check"><input type="checkbox" name="temFaca"><span>Já tenho faca desse modelo na DOBRA</span></label>
+            </fieldset>
+          </form>
+
+          <aside class="calc__res" aria-labelledby="t-res">
+            <h3 id="t-res" class="sr">Resultado</h3>
+            <div class="planta-box">
+              <div class="planta-box__topo"><span class="mono" data-pl-tam></span><span class="mono" data-pl-pf></span></div>
+              <svg class="planta" data-planta viewBox="0 0 10 10" role="img" aria-label="Planificação da caixa escolhida"></svg>
+              <p class="legenda-pl"><span class="l-corte"></span>corte <span class="l-vinco"></span>vinco</p>
+            </div>
+            <div class="msgs" data-msgs aria-live="polite"></div>
+            <table class="lotes" data-lotes>
+              <caption class="sr">Preço por tamanho de lote</caption>
+              <thead><tr><th scope="col">Lote</th><th scope="col">Por caixa</th><th scope="col">Total</th><th scope="col">Prazo</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <details class="conta" data-conta><summary>Ver a conta do lote escolhido</summary><ul data-itens></ul></details>
+            <button type="button" class="btn btn--largo" data-pedir>Pedir proposta deste lote</button>
+
+            <form class="contato" data-contato hidden novalidate>
+              <p class="contato__tit">Para quem mandamos a proposta?</p>
+              <label class="campo"><span>Empresa</span><input name="empresa" autocomplete="organization"></label>
+              <div class="medidas medidas--2">
+                <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="given-name"></label>
+                <label class="campo"><span>WhatsApp</span><input name="whats" inputmode="tel" autocomplete="tel" placeholder="(19) 9 0000-0000"></label>
+              </div>
+              <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br"></label>
+              <label class="campo"><span>Observação (opcional)</span><textarea name="obs" rows="2" placeholder="Ex.: a caixa vai dentro de outra caixa de envio"></textarea></label>
+              <p class="erro" data-erro-contato hidden>Preencha empresa, nome, um WhatsApp com DDD e um e-mail válido.</p>
+              <button type="submit" class="btn btn--largo">Enviar para o vendedor técnico</button>
+            </form>
+
+            <div class="feito" data-feito hidden tabindex="-1">
+              <p class="mono" data-feito-cod></p>
+              <h4>Cotação recebida.</h4>
+              <p data-feito-txt></p>
+              <div class="feito__acoes"><a class="btn" data-feito-link href="painel.html">Ver no painel da gráfica</a><button type="button" class="btn btn--ghost" data-outra>Calcular outra caixa</button></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--kraft" id="materiais" aria-labelledby="t-mat">
+      <div class="wrap">
+        <p class="sobre">Materiais</p>
+        <h2 id="t-mat">Quatro materiais, cada um com o seu limite de peso.</h2>
+        <ul class="materiais">
+          <li class="material"><span class="amostra amostra--duplex"></span><h3>Papel cartão 300 g</h3><p>Para cartuchos leves: cosmético, remédio, chá. Até 1,5 kg.</p></li>
+          <li class="material"><span class="amostra amostra--triplex"></span><h3>Triplex 350 g</h3><p>Verso branco e mais firme. Tampa e fundo, kits e presentes.</p></li>
+          <li class="material"><span class="amostra amostra--ondaE"></span><h3>Ondulado onda E</h3><p>Micro-ondulado, fino e bom de imprimir. Envios até 5 kg.</p></li>
+          <li class="material"><span class="amostra amostra--ondaB"></span><h3>Ondulado onda B</h3><p>Para peso e transporte: peças, garrafas, ferramentas.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao" id="como" aria-labelledby="t-como">
+      <div class="wrap">
+        <p class="sobre">Como funciona</p>
+        <h2 id="t-como">O site calcula. Uma pessoa confere antes de você pagar.</h2>
+        <ol class="como">
+          <li><span class="como__n">1</span><h3>Você calcula o lote</h3><p>Com as medidas do produto, o preço sai por caixa e por lote, com a conta aberta.</p></li>
+          <li><span class="como__n">2</span><h3>O vendedor técnico confere</h3><p>Ele confirma a medida interna, o material para o peso e a arte. Medida errada é o erro mais caro da embalagem.</p></li>
+          <li><span class="como__n">3</span><h3>Prova digital e sinal</h3><p>Você aprova a prova com 50% de sinal. A faca fica guardada para o próximo lote.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="duvidas" aria-labelledby="t-duv">
+      <div class="wrap duvidas">
+        <div><p class="sobre">Dúvidas</p><h2 id="t-duv">Antes de pedir a proposta.</h2></div>
+        <div class="faq">
+          <details><summary>Por que o lote maior sai tão mais barato por caixa?</summary><p>Faca, chapas de impressão e acerto da máquina custam o mesmo para 500 ou 5.000 caixas. No lote maior, esse custo se divide por mais unidades.</p></details>
+          <details><summary>O preço do site é o preço final?</summary><p>É o preço calculado com a tabela atual. Depois da conferência da medida e da arte, a proposta confirma o valor ou explica o que mudou.</p></details>
+          <details><summary>E se a minha caixa não couber na folha?</summary><p>O site avisa e manda o pedido para revisão. O vendedor técnico avalia dividir a caixa em duas partes ou usar chapa especial.</p></details>
+          <details><summary>Vocês fazem a arte?</summary><p>Ajustamos a sua arte à planificação sem custo. Criação de arte do zero é orçada à parte.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>DOBRA Embalagens</b> · Rua dos Gráficos, Distrito Industrial, Sumaré · seg a sex, 7h30 às 17h30</p>
+      <p>Empresa fictícia. Site de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="painel.html">Painel da gráfica</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

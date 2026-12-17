@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { CONCEITOS } from "@/lib/conceitos";
 import { NEGOCIOS } from "@/lib/negocios";
+import { SETORES } from "@/lib/setores";
 import { PRODUTOS } from "@/lib/loja";
 import {
   CartaoConceito,
@@ -37,6 +38,7 @@ const MODELOS: Modelo[] = PRODUTOS.filter(
 
 const SECOES = [
   { id: "negocios-locais", titulo: "Sites de negócios locais" },
+  { id: "sistemas-setor", titulo: "Sistemas por setor" },
   { id: "modelos", titulo: "Modelos de apresentação" },
   { id: "sistemas", titulo: "Sistemas e plataformas" },
   { id: "estudos", titulo: "Estudos de interface" },
@@ -87,6 +89,28 @@ export default function PaginaPortfolio() {
           <ul className={s.grade}>
             {NEGOCIOS.map((n) => (
               <CartaoNegocio key={n.slug} n={n} />
+            ))}
+          </ul>
+        </section>
+
+        <section
+          id="sistemas-setor"
+          className={s.secao}
+          aria-labelledby="t-setores"
+        >
+          <h2 id="t-setores" className={s.secaoTitulo}>
+            Sistemas por setor
+          </h2>
+          <p className={`mudo ${s.secaoDesc}`}>
+            Para negócios em que o atendimento trava numa conta: orçamento
+            técnico, preço por lote, rota da semana. O site faz a conta, o
+            cliente decide sozinho e a equipe confere no painel. Um projeto
+            assim é sob medida.{" "}
+            <Link href="/diagnostico">Conte como funciona o seu.</Link>
+          </p>
+          <ul className={s.grade}>
+            {SETORES.map((n) => (
+              <CartaoNegocio key={n.slug} n={n} sobMedida />
             ))}
           </ul>
         </section>

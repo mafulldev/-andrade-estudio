@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F5EFE6"/>
+  <rect x="70" y="90" width="660" height="420" rx="8" fill="#C9A273"/>
+  <g transform="translate(130 150)" fill="none" stroke-linejoin="round">
+    <path d="M0 116l20-6V230l-20-6z" stroke="#1C1A17" stroke-width="4"/>
+    <path d="M20 110V30q0-10 10-10h120q10 0 10 10v80M160 110V60h80v50M240 110V30q0-10 10-10h120q10 0 10 10v80M380 110V60h80v50" stroke="#1C1A17" stroke-width="4"/>
+    <path d="M20 230v60h140v-60M160 230v60h80v-60M240 230v60h140v-60M380 230v60h80v-60" stroke="#1C1A17" stroke-width="4"/>
+    <rect x="20" y="110" width="440" height="120" fill="#FFFDF9" stroke="#1C1A17" stroke-width="4"/>
+    <path d="M160 20V290M240 20V290M380 20V290M20 110H460M20 230H460" stroke="#C8382A" stroke-width="3" stroke-dasharray="12 8"/>
+  </g>
+</svg>

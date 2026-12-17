@@ -77,7 +77,9 @@ export function CartaoConceito({ c }: { c: Conceito }) {
   );
 }
 
-export function CartaoNegocio({ n }: { n: Negocio }) {
+// sobMedida: demos de "Sistemas por setor" (lib/setores.ts), que não estão
+// na loja; o link de compra vira um pedido de diagnóstico.
+export function CartaoNegocio({ n, sobMedida = false }: { n: Negocio; sobMedida?: boolean }) {
   const base = `/trabalhos/${n.slug}`;
   return (
     <li className={s.item}>
@@ -117,13 +119,23 @@ export function CartaoNegocio({ n }: { n: Negocio }) {
           </span>
         </span>
       </a>
-      <a
-        className={s.linkDemo}
-        href={`/loja/${n.slug}`}
-        aria-label={`Comprar um site como ${n.nome}`}
-      >
-        Quero um site assim, a partir de R$ 490
-      </a>
+      {sobMedida ? (
+        <a
+          className={s.linkDemo}
+          href="/diagnostico"
+          aria-label={`Pedir um sistema como ${n.nome}, sob medida`}
+        >
+          Quero um sistema assim, sob medida
+        </a>
+      ) : (
+        <a
+          className={s.linkDemo}
+          href={`/loja/${n.slug}`}
+          aria-label={`Comprar um site como ${n.nome}`}
+        >
+          Quero um site assim, a partir de R$ 490
+        </a>
+      )}
       {n.extras.map((e) => (
         <a
           key={e.arquivo}

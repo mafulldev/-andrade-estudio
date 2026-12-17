@@ -27,6 +27,7 @@ import { aplicarEdicao, mesPermitido, podeGerar, quantidadePermitida } from "../
 import { notaValida, resumir, slugAvaliaValido, sugerirSlug, validarPerfilAvalia, validarRecado } from "../lib/avalia/validar";
 import { codigoInstalacao, emailValido, normalizarDominios, slugValido } from "../lib/atendente/validar";
 import { NEGOCIOS } from "../lib/negocios";
+import { SETORES } from "../lib/setores";
 
 let falhas = 0;
 
@@ -351,6 +352,31 @@ console.log("\nVerificações estáticas da casa:");
     }
   }
   checa("Negócios locais apontam para arquivos existentes", problemas);
+}
+
+// E9b2 · Sistemas por setor: todo site, página extra e imagem do card existe
+// (a fonte é lib/setores.ts, a mesma da seção #sistemas-setor do portfólio)
+{
+  const problemas: string[] = [];
+  if (SETORES.length < 1) problemas.push("nenhum sistema por setor");
+  const vistos = new Set<string>(NEGOCIOS.map((n) => n.slug));
+  for (const n of SETORES) {
+    if (vistos.has(n.slug)) problemas.push(`slug repetido: ${n.slug}`);
+    vistos.add(n.slug);
+    const base = join(RAIZ, "public", "trabalhos", n.slug);
+    if (!existsSync(join(base, "index.html")))
+      problemas.push(`setor "${n.slug}" sem public/trabalhos/${n.slug}/index.html`);
+    if (!existsSync(join(RAIZ, "public", n.img))) problemas.push(`imagem ausente: ${n.img}`);
+    for (const e of n.extras)
+      if (!existsSync(join(base, e.arquivo)))
+        problemas.push(`página extra ausente: ${n.slug}/${e.arquivo}`);
+    for (const arq of ["index.html", ...n.extras.map((e) => e.arquivo)]) {
+      const p = join(base, arq);
+      if (existsSync(p) && !/<meta name="robots" content="noindex/.test(ler(p)))
+        problemas.push(`demo sem noindex: ${n.slug}/${arq}`);
+    }
+  }
+  checa("Sistemas por setor apontam para arquivos existentes", problemas);
 }
 
 // E9d · Loja: slugs únicos, preços positivos, demos e fotos existentes, e

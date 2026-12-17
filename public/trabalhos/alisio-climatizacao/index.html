@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALÍSIO Climatização · Ar-condicionado para empresas · Sumaré e Campinas</title>
+  <meta name="description" content="Instalação, manutenção e reparo de ar-condicionado para lojas, escritórios e clínicas em Sumaré, Hortolândia, Nova Odessa e Campinas. Pedido com visita marcada pelo site. Demonstração de site pela ANDRADE.">
+  <meta name="theme-color" content="#0B3A42">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#pedido">Pular para o pedido de visita</a>
+
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="ALÍSIO Climatização, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11c6-5 12 5 18 0s6-3 6-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4 18c6-5 12 5 18 0s6-3 6-3" fill="none" stroke="#FF7A1A" stroke-width="2.6" stroke-linecap="round"/><path d="M4 25c6-5 12 5 18 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
+        <b>ALÍSIO</b><small>climatização</small>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#servicos">Serviços</a><a href="#area">Onde atendemos</a><a href="#contrato">Contrato mensal</a><a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="btn btn--sm" href="#pedido">Pedir visita</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__txt">
+          <p class="selo"><span class="led"></span> <span data-hoje>Visitas abertas esta semana</span></p>
+          <h1>Ar-condicionado para lojas, escritórios e clínicas, com a visita marcada no pedido.</h1>
+          <p class="lead">Instalação, manutenção e reparo em Sumaré, Hortolândia, Nova Odessa e Campinas. Diga o serviço, o CEP e quantos aparelhos: você sai daqui com a faixa de preço e o horário da visita.</p>
+          <ul class="fatos">
+            <li><b>2 equipes</b><span>uma por região</span></li>
+            <li><b>1 dia útil</b><span>para aparelho parado</span></li>
+            <li><b>90 dias</b><span>de garantia no serviço</span></li>
+          </ul>
+        </div>
+
+        <div class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+          <div class="pedido__topo">
+            <h2 id="pedido-titulo">Pedido de visita</h2>
+            <ol class="passos" data-passos aria-label="Etapas"></ol>
+          </div>
+          <form class="pedido__corpo" data-form novalidate>
+            <!-- 1 serviço -->
+            <fieldset class="etapa" data-etapa="1">
+              <legend>Qual serviço?</legend>
+              <div class="opcoes opcoes--2" data-servicos></div>
+              <p class="erro" data-erro="servico" hidden>Escolha um serviço.</p>
+            </fieldset>
+            <!-- 2 onde -->
+            <fieldset class="etapa" data-etapa="2" hidden>
+              <legend>Onde fica o aparelho?</legend>
+              <div class="campos">
+                <label class="campo"><span>CEP</span><input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></label>
+                <label class="campo"><span>Bairro</span><input name="bairro" autocomplete="address-level3" placeholder="Ex.: Centro"></label>
+              </div>
+              <p class="erro" data-erro="cep" hidden>Digite um CEP com 8 números.</p>
+              <p class="erro" data-erro="bairro" hidden>Digite o bairro.</p>
+              <div class="cobertura" data-cobertura hidden></div>
+            </fieldset>
+            <!-- 3 equipamentos -->
+            <fieldset class="etapa" data-etapa="3" hidden>
+              <legend>Quantos aparelhos?</legend>
+              <div class="qtd">
+                <button type="button" class="qtd__btn" data-qtd="-1" aria-label="Menos um aparelho">−</button>
+                <output class="qtd__n" data-qtd-n aria-live="polite">1</output>
+                <button type="button" class="qtd__btn" data-qtd="1" aria-label="Mais um aparelho">+</button>
+                <span class="qtd__nota" data-qtd-nota>A partir de 5 aparelhos, 10% de desconto.</span>
+              </div>
+              <p class="rotulo">Capacidade</p>
+              <div class="chips" data-capacidades></div>
+              <label class="campo"><span>Tipo de local</span><select name="local" data-locais></select></label>
+            </fieldset>
+            <!-- 4 urgência e horário -->
+            <fieldset class="etapa" data-etapa="4" hidden>
+              <legend>Para quando?</legend>
+              <div class="opcoes opcoes--3" data-urgencias></div>
+              <div data-janela-bloco>
+                <p class="rotulo">Dia da visita</p>
+                <div class="dias" data-dias></div>
+                <p class="rotulo">Turno</p>
+                <div class="turnos" data-turnos></div>
+                <p class="erro" data-erro="janela" hidden>Escolha o dia e o turno da visita.</p>
+              </div>
+              <p class="aviso" data-sem-janela hidden>Seu CEP está fora da nossa rota. Um responsável confere o endereço e responde em até 1 dia útil com a data possível.</p>
+            </fieldset>
+            <!-- 5 contato -->
+            <fieldset class="etapa" data-etapa="5" hidden>
+              <legend>Quem recebe a equipe?</legend>
+              <div class="campos">
+                <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="given-name"></label>
+                <label class="campo"><span>Empresa</span><input name="empresa" autocomplete="organization"></label>
+              </div>
+              <div class="campos">
+                <label class="campo"><span>WhatsApp</span><input name="whats" inputmode="tel" autocomplete="tel" placeholder="(19) 9 0000-0000"></label>
+                <label class="campo"><span>Como nos conheceu?</span><select name="origem" data-origens></select></label>
+              </div>
+              <p class="erro" data-erro="contato" hidden>Preencha nome, empresa e um WhatsApp com DDD.</p>
+              <div class="resumo" data-resumo></div>
+            </fieldset>
+
+            <div class="pedido__rodape">
+              <p class="estimativa" data-estimativa aria-live="polite"><span>Faixa estimada</span><b>Escolha o serviço</b></p>
+              <div class="pedido__acoes">
+                <button type="button" class="btn btn--ghost" data-voltar hidden>Voltar</button>
+                <button type="submit" class="btn" data-avancar>Continuar</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="feito" data-feito hidden tabindex="-1">
+            <p class="feito__codigo" data-feito-codigo></p>
+            <h3 data-feito-titulo>Pedido recebido</h3>
+            <p data-feito-texto></p>
+            <dl class="feito__dados" data-feito-dados></dl>
+            <div class="feito__acoes">
+              <a class="btn" data-feito-painel href="painel.html">Ver no painel da empresa</a>
+              <button type="button" class="btn btn--ghost" data-novo>Fazer outro pedido</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="servicos" aria-labelledby="t-servicos">
+      <div class="wrap">
+        <p class="sobre">Serviços</p>
+        <h2 id="t-servicos">Quatro serviços, preço por aparelho e prazo dito antes.</h2>
+        <ul class="servicos" data-lista-servicos></ul>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="area" aria-labelledby="t-area">
+      <div class="wrap area">
+        <div>
+          <p class="sobre">Onde atendemos</p>
+          <h2 id="t-area">Duas equipes, cada uma na sua região.</h2>
+          <p class="lead">A Equipe Norte roda Sumaré, Hortolândia e Nova Odessa. A Equipe Sul fica em Campinas. Assim a visita não perde a manhã no trânsito, e o técnico conhece o bairro.</p>
+          <form class="cep-teste" data-cep-teste>
+            <label class="campo campo--claro"><span>Confira o seu CEP</span>
+              <span class="cep-teste__linha"><input name="cep" inputmode="numeric" placeholder="00000-000" maxlength="9"><button class="btn" type="submit">Conferir</button></span>
+            </label>
+            <p class="cep-teste__res" data-cep-res aria-live="polite"></p>
+          </form>
+        </div>
+        <svg class="mapa" viewBox="0 0 520 420" role="img" aria-label="Mapa esquemático: Equipe Norte em Sumaré, Hortolândia e Nova Odessa; Equipe Sul em Campinas">
+          <defs><pattern id="grade" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.07)"/></pattern></defs>
+          <rect width="520" height="420" fill="url(#grade)"/>
+          <path d="M60 330 C150 290 220 250 300 200 S430 120 490 70" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="8" stroke-linecap="round"/>
+          <text x="420" y="132" class="mapa__via">Anhanguera</text>
+          <g class="mapa__norte"><circle cx="150" cy="150" r="92"/></g>
+          <g class="mapa__sul"><circle cx="360" cy="290" r="96"/></g>
+          <g class="mapa__cidade"><circle cx="120" cy="120" r="7"/><text x="134" y="116">Nova Odessa</text></g>
+          <g class="mapa__cidade"><circle cx="160" cy="170" r="9"/><text x="176" y="166">Sumaré</text><text x="176" y="184" class="mapa__base">base norte</text></g>
+          <g class="mapa__cidade"><circle cx="196" cy="226" r="7"/><text x="210" y="232">Hortolândia</text></g>
+          <g class="mapa__cidade"><circle cx="370" cy="290" r="10"/><text x="388" y="286">Campinas</text><text x="388" y="304" class="mapa__base">base sul</text></g>
+          <g class="mapa__fora"><circle cx="70" cy="60" r="6"/><text x="84" y="64">Americana: sob consulta</text></g>
+          <g class="mapa__legenda" transform="translate(24 372)"><circle r="7" class="l-norte"/><text x="14" y="5">Equipe Norte</text><circle cx="140" r="7" class="l-sul"/><text x="154" y="5">Equipe Sul</text></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="secao" id="como" aria-labelledby="t-como">
+      <div class="wrap">
+        <p class="sobre">Como funciona</p>
+        <h2 id="t-como">Do pedido ao aparelho gelando, em três passos.</h2>
+        <ol class="como">
+          <li><span class="como__n">1</span><h3>Você pede pelo site</h3><p>Serviço, CEP, quantidade e o turno que serve. A faixa de preço aparece antes de enviar.</p></li>
+          <li><span class="como__n">2</span><h3>A equipe da região confirma</h3><p>O pedido cai no painel da equipe certa, que confirma o horário pelo WhatsApp no mesmo dia.</p></li>
+          <li><span class="como__n">3</span><h3>Visita com preço fechado</h3><p>O técnico avalia no local e passa o valor final por escrito. Você só paga o que aprovar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="contrato" aria-labelledby="t-contrato">
+      <div class="wrap contrato">
+        <div>
+          <p class="sobre">Contrato mensal</p>
+          <h2 id="t-contrato">Quatro aparelhos ou mais? A manutenção entra no calendário.</h2>
+          <p class="lead">Visitas programadas, relatório por aparelho e o plano de manutenção (PMOC) exigido para ambientes climatizados de uso coletivo. Você recebe o lembrete antes, não depois que o aparelho para.</p>
+        </div>
+        <ul class="planos">
+          <li class="plano"><h3>Trimestral</h3><p class="plano__preco"><b>R$ 39</b> por aparelho ao mês</p><p>4 visitas por ano, limpeza e medição.</p></li>
+          <li class="plano plano--destaque"><h3>Mensal</h3><p class="plano__preco"><b>R$ 59</b> por aparelho ao mês</p><p>Visita todo mês, relatório e PMOC assinado.</p></li>
+        </ul>
+        <a class="btn contrato__btn" href="#pedido" data-pedir="preventiva">Pedir visita de avaliação</a>
+      </div>
+    </section>
+
+    <section class="secao" id="duvidas" aria-labelledby="t-duvidas">
+      <div class="wrap duvidas">
+        <div>
+          <p class="sobre">Dúvidas</p>
+          <h2 id="t-duvidas">O que as empresas perguntam antes de chamar.</h2>
+        </div>
+        <div class="faq">
+          <details><summary>A faixa de preço do site é o valor final?</summary><p>Não. É a faixa para esse serviço e essa capacidade. O valor final sai na visita, por escrito, e só é feito o que você aprovar.</p></details>
+          <details><summary>E se o meu CEP estiver fora da área?</summary><p>O pedido não se perde: vai para revisão, e um responsável responde em até 1 dia útil com a data possível ou a indicação de quem atende aí.</p></details>
+          <details><summary>Vocês emitem nota fiscal e PMOC?</summary><p>Sim. Todo serviço sai com nota, e o contrato mensal inclui o plano de manutenção assinado por responsável técnico.</p></details>
+          <details><summary>Atendem fora do horário comercial?</summary><p>Para restaurantes e lojas que não podem parar, a visita pode ser às 7h ou depois das 18h, combinada pelo WhatsApp.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>ALÍSIO Climatização</b> · Rua das Hortênsias, Centro, Sumaré · seg a sex, 8h às 18h</p>
+      <p>Empresa fictícia. Site de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="painel.html">Painel da empresa</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

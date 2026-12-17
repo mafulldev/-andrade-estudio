@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de cotações · DOBRA Embalagens (demonstração)</title>
+  <meta name="theme-color" content="#1C1A17">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <a class="skip" href="#fila">Pular para a fila de cotações</a>
+  <div class="faixa-demo">
+    <p><b>Painel da gráfica · demonstração.</b> Empresas, preços e cotações fictícios. Tudo fica só neste navegador.</p>
+    <p class="faixa-demo__links"><a href="index.html">← Site do cliente</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></p>
+  </div>
+  <header class="pn-topo">
+    <a class="logo" href="index.html" aria-label="DOBRA, voltar ao site">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10l12-6 12 6v12l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 10l12 6 12-6M16 16v12" fill="none" stroke="#C8382A" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <b>DOBRA</b><small>vendedor técnico</small>
+    </a>
+    <nav class="abas" aria-label="Filtrar cotações" data-abas></nav>
+  </header>
+
+  <main class="pn-main">
+    <div class="alerta-tabela" data-alerta-tabela hidden></div>
+    <section class="pn-numeros" aria-label="Números dos últimos 30 dias" data-numeros></section>
+
+    <div class="pn-duas">
+      <section class="pn-bloco" id="fila" aria-labelledby="t-fila">
+        <div class="pn-bloco__topo"><h2 id="t-fila">Fila de cotações</h2><p>Clique numa cotação para conferir e mandar a proposta.</p></div>
+        <div class="fila" data-fila></div>
+      </section>
+
+      <section class="pn-bloco" aria-labelledby="t-tab">
+        <div class="pn-bloco__topo"><h2 id="t-tab">Tabela de preços</h2><p data-tab-data></p></div>
+        <form class="tabela" data-tabela></form>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+    <div class="ficha__painel">
+      <header class="ficha__topo"><div data-ficha-topo></div><button type="button" class="ficha__fechar" data-fechar aria-label="Fechar">×</button></header>
+      <div class="ficha__corpo" data-ficha-corpo></div>
+      <footer class="ficha__acoes" data-ficha-acoes></footer>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>
