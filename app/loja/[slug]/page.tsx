@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   PRODUTOS,
   ROTULO_TIPO,
@@ -17,7 +17,7 @@ import Header from "@/components/Header";
 import FormCompra from "@/components/loja/FormCompra";
 
 export function generateStaticParams() {
-  return PRODUTOS.filter((p) => p.acao === "comprar").map((p) => ({ slug: p.slug }));
+  return PRODUTOS.filter((p) => p.acao === "comprar" || (p.acao === "assinar" && p.pagina)).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -41,6 +41,7 @@ export default async function PaginaProduto({
 }) {
   const { slug } = await params;
   const p = produtoPorSlug(slug);
+  if (p?.acao === "assinar" && p.pagina) permanentRedirect(p.pagina);
   if (!p || p.acao !== "comprar") notFound();
   const template = p.categoria === "template";
   const alt = p.alternativa ? produtoPorSlug(p.alternativa) : undefined;

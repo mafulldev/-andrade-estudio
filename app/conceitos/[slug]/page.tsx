@@ -6,6 +6,7 @@
 import { statSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CONCEITOS } from "@/lib/conceitos";
 import { ESTUDOS } from "@/lib/estudos";
@@ -48,7 +49,7 @@ export default async function PaginaEstudo({
   const { slug } = await params;
   const estudo = ESTUDOS[slug];
   const conceito = CONCEITOS.find((c) => c.slug === slug);
-  if (!conceito) return null;
+  if (!estudo || !conceito) notFound();
 
   // medido em build (SSG total): o peso real do arquivo da demonstração
   const kb = Math.round(

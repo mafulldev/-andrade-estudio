@@ -24,8 +24,8 @@ export type TipoProduto =
   | "assinatura";
 
 // comprar: paga direto no site · proposta: vai ao diagnóstico ·
-// em-breve: só vitrine
-export type Acao = "comprar" | "proposta" | "em-breve";
+// assinar: teste grátis e assinatura na página do produto · em-breve: só vitrine
+export type Acao = "comprar" | "proposta" | "assinar" | "em-breve";
 
 export type Produto = {
   slug: string;
@@ -109,7 +109,7 @@ export const CATEGORIAS: InfoCategoria[] = [
     nivel: "Mensal",
     titulo: "Ferramentas por assinatura",
     faixa: "R$ 29 a R$ 79 por mês",
-    desc: "Ferramentas com IA que trabalham todo mês pelo seu negócio. Em construção.",
+    desc: "Ferramentas com IA que trabalham todo mês pelo seu negócio. Teste grátis em cada uma e assine quando quiser.",
     retorno: "Atendimento, cobrança, posts e avaliações no automático.",
     dificuldade: "Ativação no mesmo dia, cancela quando quiser.",
   },
@@ -270,8 +270,8 @@ const ASSINATURAS: Produto[] = [
   precoCentavos: preco as number,
   prazo: "Ativação no mesmo dia",
   inclui: inclui as string[],
-  acao: "em-breve" as const,
-  disponivel: false,
+  acao: "assinar" as const,
+  disponivel: true,
   pagina: slug === "atendente-ia" ? "/atendente" : slug === "orcamento-pix" ? "/orcamento" : slug === "estudio-posts" ? "/posts" : slug === "avalia-aqui" ? "/avalia" : undefined,
 }));
 

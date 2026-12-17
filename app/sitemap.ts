@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     rota("/", 1),
     rota("/loja", 0.9),
-    ...PRODUTOS.filter((p) => p.disponivel).map((p) => rota(`/loja/${p.slug}`, 0.7)),
+    ...PRODUTOS.filter((p) => p.disponivel && p.acao === "comprar").map((p) => rota(`/loja/${p.slug}`, 0.7)),
     rota("/diagnostico", 0.9),
     rota("/portfolio", 0.8),
     rota("/raio-x", 0.8),

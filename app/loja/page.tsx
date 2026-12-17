@@ -59,9 +59,9 @@ function CartaoProduto({ p }: { p: Produto }) {
         <p className={g.desc}>{p.resumo}</p>
         <span className={s.precoLinha}>
           <span className={s.preco}>{formatarPreco(p)}</span>
-          {p.acao === "em-breve" ? (
+          {p.acao === "em-breve" || p.acao === "assinar" ? (
             <span className={s.emBreve}>
-              {p.pagina ? "Teste grátis já" : "Em breve"}
+              {p.acao === "assinar" ? "Teste grátis" : "Em breve"}
             </span>
           ) : (
             <span className={s.prazoCurto}>{p.prazo}</span>
@@ -73,7 +73,7 @@ function CartaoProduto({ p }: { p: Produto }) {
               ? "Ver detalhes e comprar"
               : p.acao === "proposta"
                 ? "Pedir proposta"
-                : "Testar ao vivo"}
+                : "Testar grátis"}
             <Seta />
           </span>
         ) : null}

@@ -80,6 +80,14 @@ const config: NextConfig = {
   },
   // Não expõe a versão do Next em header (reduz superfície de fingerprinting).
   poweredByHeader: false,
+  // Sites conceito não têm página de estudo: o endereço leva direto à demo.
+  async redirects() {
+    return ["rivage", "meridiano", "the-silent-vault", "the-longevity-sanctuary", "the-invisible-engine", "precision-smile-atelier"].map((slug) => ({
+      source: `/conceitos/${slug}`,
+      destination: `/trabalhos/${slug}/index.html`,
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       // A janela do atendente (/atendente/w/<slug>) é embutida no site do

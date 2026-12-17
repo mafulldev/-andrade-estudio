@@ -365,7 +365,8 @@ console.log("\nVerificações estáticas da casa:");
       problemas.push(`preço inválido: ${p.slug}`);
     if (p.img && !existsSync(join(RAIZ, "public", p.img)))
       problemas.push(`foto ausente: ${p.img}`);
-    if (p.disponivel && !p.demo) problemas.push(`produto à venda sem demo: ${p.slug}`);
+    // assinaturas: a página do produto é a demonstração ao vivo
+    if (p.disponivel && !p.demo && !(p.acao === "assinar" && p.pagina)) problemas.push(`produto à venda sem demo: ${p.slug}`);
     if (p.demo?.startsWith("/trabalhos/") && !existsSync(join(RAIZ, "public", p.demo)))
       problemas.push(`demo ausente: ${p.demo}`);
     if (p.demo?.startsWith("/demos/") && !existsSync(join(RAIZ, "app", p.demo, "page.tsx")))
