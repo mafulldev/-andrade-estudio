@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do diretório · ESCORA (demonstração)</title>
+  <meta name="theme-color" content="#24221F">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <div class="faixa-demo">
+    <p><b>Painel do diretório · demonstração.</b> Locadoras, obras e valores fictícios. Nenhuma mensagem é enviada.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="topo"><div class="wrap topo__in">
+    <a class="logo" href="painel.html" aria-label="ESCORA, painel do diretório">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 28V6M26 28V6M6 10h20M6 18h20M6 26h20M6 10l20 8M6 18l20 8" stroke="#F2B33D" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      <b>ESCORA</b><small>painel do diretório</small>
+    </a>
+    <nav class="abas abas--topo" data-periodo aria-label="Período"></nav>
+  </div></header>
+
+  <main class="pn-main">
+    <section class="pn-numeros" data-numeros aria-label="Números"></section>
+
+    <section class="pn-bloco" aria-labelledby="t-ac">
+      <div class="pn-bloco__topo"><h2 id="t-ac">Pedidos aceitos por anunciante</h2><p>Aceito é quando a locadora cotou ou fechou. É o número que mostra a cada anunciante se vale a pena continuar.</p></div>
+      <div class="tabela-wrap"><table class="tabela" data-aceitos></table></div>
+    </section>
+
+    <div class="pn-duas">
+      <section class="pn-bloco" aria-labelledby="t-fo">
+        <div class="pn-bloco__topo"><h2 id="t-fo">De onde vêm as obras</h2><p data-fontes-alerta></p></div>
+        <ul class="barras" data-fontes></ul>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-ct">
+        <div class="pn-bloco__topo"><h2 id="t-ct">Contratos para uma venda futura</h2><p>Um comprador do diretório paga pelos anunciantes que continuam com ele. Contrato direto, com cláusula de transferência, é o que passa junto.</p></div>
+        <ul class="contratos" data-contratos></ul>
+      </section>
+    </div>
+
+    <div class="pn-duas pn-duas--b">
+      <section class="pn-bloco" aria-labelledby="t-ped">
+        <div class="pn-bloco__topo"><h2 id="t-ped">Pedidos de cotação</h2></div>
+        <nav class="abas" data-filtro aria-label="Filtrar pedidos"></nav>
+        <ul class="peds" data-pedidos></ul>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-det">
+        <div class="pn-bloco__topo"><h2 id="t-det" data-det-tit>Pedido</h2><p data-det-sub></p></div>
+        <div data-det></div>
+      </section>
+    </div>
+
+    <section class="pn-bloco" aria-labelledby="t-rel">
+      <div class="pn-bloco__topo"><h2 id="t-rel">Relatório para quem quiser comprar o diretório</h2><button type="button" class="btn btn--sm btn--sec" data-imprimir>Imprimir relatório</button></div>
+      <div class="relatorio" data-relatorio></div>
+    </section>
+
+    <section class="pn-bloco" aria-labelledby="t-log">
+      <div class="pn-bloco__topo"><h2 id="t-log">Últimas mudanças</h2></div>
+      <ul class="hist" data-log></ul>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#F4F6F8"/>
+  <rect x="430" y="0" width="370" height="500" fill="#1F2933"/>
+  <g transform="translate(60 90) scale(1.4)">
+    <rect x="10" y="84" width="40" height="32" fill="#EEF2F6" stroke="#1F2933" stroke-width="2.5"/><rect x="190" y="84" width="40" height="32" fill="#EEF2F6" stroke="#1F2933" stroke-width="2.5"/>
+    <rect x="48" y="62" width="14" height="76" rx="3" fill="#C9D2DC" stroke="#1F2933" stroke-width="3"/><rect x="178" y="62" width="14" height="76" rx="3" fill="#C9D2DC" stroke="#1F2933" stroke-width="3"/>
+    <rect x="62" y="70" width="116" height="60" rx="14" fill="#EEF2F6" stroke="#1F2933" stroke-width="3"/>
+    <circle cx="120" cy="100" r="24" fill="#C9D2DC" stroke="#1F2933" stroke-width="3"/>
+    <rect x="114" y="40" width="12" height="30" fill="#C9D2DC" stroke="#1F2933" stroke-width="3"/><rect x="108" y="30" width="96" height="14" rx="7" fill="#E4572E"/>
+  </g>
+  <g font-family="IBM Plex Mono, monospace" font-size="22" fill="#fff">
+    <rect x="480" y="90" width="64" height="44" rx="8" fill="#E4572E"/><text x="512" y="120" text-anchor="middle">ES</text>
+    <rect x="556" y="90" width="64" height="44" rx="8" fill="none" stroke="#5B6B7A" stroke-width="2"/><text x="588" y="120" text-anchor="middle">EN</text>
+    <rect x="632" y="90" width="64" height="44" rx="8" fill="none" stroke="#5B6B7A" stroke-width="2"/><text x="664" y="120" text-anchor="middle">PT</text>
+  </g>
+  <g font-family="Inter Tight, Arial, sans-serif" fill="#fff">
+    <text x="480" y="200" font-size="18" fill="#C9D2DC">Amostras por mercado</text>
+    <text x="480" y="244" font-size="16">Argentina</text><rect x="590" y="230" width="150" height="16" rx="3" fill="#F6A68E"/><rect x="590" y="230" width="50" height="16" rx="3" fill="#B93D1A"/>
+    <text x="480" y="280" font-size="16">Chile</text><rect x="590" y="266" width="100" height="16" rx="3" fill="#F6A68E"/>
+    <text x="480" y="316" font-size="16">Peru</text><rect x="590" y="302" width="50" height="16" rx="3" fill="#F6A68E"/>
+  </g>
+  <text x="60" y="430" font-family="Inter Tight, Arial, sans-serif" font-size="44" font-weight="800" fill="#1F2933" letter-spacing="8">CERNE</text>
+  <text x="60" y="462" font-family="IBM Plex Mono, monospace" font-size="16" fill="#52606D">válvulas industriais · ficha em 3 idiomas</text>
+</svg>

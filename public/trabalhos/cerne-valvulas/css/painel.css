@@ -1,0 +1,72 @@
+/* CERNE: painel de exportação */
+.pn { background: #E7ECF0; }
+.faixa-demo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 20px; padding: 9px var(--pad); background: #FFB59E; color: var(--tinta); font-size: 13.5px; }
+.faixa-demo__links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.faixa-demo a, .faixa-demo button { color: var(--tinta); font-weight: 700; background: none; border: 0; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; }
+.pn-topo { display: flex; align-items: center; padding: 12px var(--pad); background: var(--grafite); color: #fff; }
+.logo--claro small { color: rgba(255, 255, 255, .72); font-size: 13px; }
+.pn-main { padding: 22px var(--pad) 60px; display: grid; gap: 20px; max-width: 1480px; margin: 0 auto; }
+.pn-bloco { background: #fff; border-radius: 14px; padding: 20px; min-width: 0; }
+.pn-bloco__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-bottom: 14px; }
+.pn-bloco__topo h2 { font-size: 24px; }
+.pn-bloco__topo p { font-size: 14.5px; color: var(--mudo); max-width: 62ch; }
+.pn-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.numero { background: #fff; border-radius: 14px; padding: 16px 18px; min-width: 0; }
+.numero p { font-size: 13.5px; font-weight: 700; color: var(--mudo); }
+.numero b { display: block; font-size: 32px; font-weight: 800; margin: 2px 0; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.numero small { font-size: 13px; color: var(--mudo); }
+.numero--destaque { background: var(--grafite); color: #fff; }
+.numero--destaque p, .numero--destaque small { color: rgba(255, 255, 255, .78); }
+.numero--alerta { box-shadow: inset 0 0 0 2px #F2A58E; }
+.pn-duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.pn-duas--b { grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); }
+.barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.barras li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 32px; gap: 10px; align-items: center; font-size: 14.5px; }
+.barras b { text-align: right; font-variant-numeric: tabular-nums; }
+.barras__trilho { height: 18px; background: #EEF2F6; border-radius: 4px; overflow: hidden; }
+.barras__bar { display: block; height: 100%; background: #F6A68E; border-radius: 4px; position: relative; }
+.barras__bar--aco { background: var(--aco); }
+.barras__ped { position: absolute; inset: 0 auto 0 0; background: var(--laranja-esc); border-radius: 4px 0 0 4px; }
+.terr { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
+.terr li { padding: 10px 12px; border-radius: var(--raio); background: var(--fundo); }
+.abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.abas button { min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1.5px solid var(--linha); background: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+.abas button span { color: var(--mudo); }
+.abas button[aria-pressed="true"] { background: var(--grafite); border-color: var(--grafite); color: #fff; }
+.abas button[aria-pressed="true"] span { color: rgba(255, 255, 255, .8); }
+.peds { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 560px; overflow-y: auto; }
+.ped { width: 100%; display: grid; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--linha); background: var(--fundo); cursor: pointer; transition: border-color .15s, transform .15s; }
+.ped:hover { border-color: var(--aco); transform: translateY(-1px); }
+.ped[aria-pressed="true"] { border-color: var(--grafite); background: #E9EEF3; }
+.ped__l1 { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.ped__l2 { font-weight: 600; font-size: 15px; }
+.ped__l3 { font-size: 13.5px; color: var(--mudo); }
+.st { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.st--nova { background: #FDE3D9; color: var(--laranja-esc); }
+.st--enviada { background: #E3E8EE; color: var(--grafite); }
+.st--teste { background: #FFF1D6; color: #7A5200; }
+.st--pedido { background: #E4F1E3; color: var(--ok); }
+.st--perdida { background: #EEE; color: #555; }
+.dados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px; margin: 0 0 14px; }
+.dados dt { font-size: 12.5px; font-weight: 700; color: var(--mudo); }
+.dados dd { margin: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.dados__largo { grid-column: 1 / -1; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.det-h3 { font-size: 16px; margin: 18px 0 8px; }
+.hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.hist span { color: var(--mudo); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.tabela-wrap { overflow-x: auto; position: relative; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.tabela--gl { min-width: 640px; }
+.tabela th { text-align: left; font-size: 13px; color: var(--mudo); padding: 8px 10px; border-bottom: 2px solid var(--linha); }
+.tabela td { padding: 8px 10px; border-bottom: 1px solid #EDF1F5; vertical-align: middle; }
+.gl-pend { background: #FFF5F1; }
+.gl-form { display: flex; gap: 6px; align-items: center; }
+.gl-form input { min-height: 44px; padding: 0 10px; border: 1.5px solid #F2A58E; border-radius: 8px; font-size: 15px; width: 100%; min-width: 120px; }
+.gl-pend small { display: block; font-size: 12.5px; color: var(--laranja-esc); margin-top: 4px; }
+.ok-mark { color: var(--ok); font-weight: 800; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-det] { position: relative; }
+@media (max-width: 1000px) { .pn-duas, .pn-duas--b { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .pn-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dados { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .numero b { font-size: 24px; } .barras li { grid-template-columns: 90px minmax(0, 1fr) 28px; } .acoes .btn { width: 100%; } .peds { max-height: none; } }

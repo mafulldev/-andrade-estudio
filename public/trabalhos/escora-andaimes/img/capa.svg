@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#F3F1EC"/>
+  <g stroke="#24221F" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M90 440V120M230 440V120M370 440V120M90 160h280M90 260h280M90 360h280M90 160l140 100M230 160l140 100M90 260l140 100M230 260l140 100"/>
+  </g>
+  <rect x="70" y="434" width="320" height="14" rx="4" fill="#B5462F"/>
+  <rect x="440" y="70" width="300" height="360" rx="18" fill="#24221F"/>
+  <g font-family="Sora, Arial, sans-serif">
+    <text x="470" y="118" font-size="18" fill="#F2B33D" font-weight="700">OB-5101 · Sumaré</text>
+    <rect x="470" y="140" width="240" height="72" rx="10" fill="#34312C"/><text x="488" y="170" font-size="16" fill="#fff" font-weight="700">Alçada Andaimes</text><text x="488" y="196" font-size="20" fill="#9FD4A8" font-weight="700">R$ 2.160</text>
+    <rect x="470" y="224" width="240" height="72" rx="10" fill="#34312C"/><text x="488" y="254" font-size="16" fill="#fff" font-weight="700">Prumo Certo</text><text x="488" y="280" font-size="20" fill="#9FD4A8" font-weight="700">R$ 2.340</text>
+    <rect x="470" y="308" width="240" height="72" rx="10" fill="#34312C"/><text x="488" y="338" font-size="16" fill="#fff" font-weight="700">Patamar Andaimes</text><text x="488" y="364" font-size="15" fill="#C9C3B8">Ainda não abriu</text>
+  </g>
+  <text x="70" y="70" font-family="Sora, Arial, sans-serif" font-size="40" font-weight="800" fill="#24221F" letter-spacing="5">ESCORA</text>
+</svg>

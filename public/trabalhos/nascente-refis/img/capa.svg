@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#DCEFEC"/>
+  <rect x="0" y="360" width="800" height="140" fill="#F4FAF8"/>
+  <g transform="translate(120 90)">
+    <rect x="0" y="40" width="170" height="250" rx="28" fill="#fff" stroke="#0B5E5A" stroke-width="6"/>
+    <rect x="30" y="70" width="110" height="60" rx="10" fill="#0B5E5A"/>
+    <circle cx="85" cy="100" r="12" fill="#5BB7D8"/>
+    <rect x="68" y="230" width="34" height="40" rx="6" fill="#0B5E5A"/>
+    <path d="M85 285c6 8 8 12 8 15a8 8 0 0 1-16 0c0-3 2-7 8-15z" fill="#5BB7D8"/>
+  </g>
+  <g transform="translate(360 120)">
+    <rect x="0" y="40" width="90" height="170" rx="18" fill="#fff" stroke="#0B5E5A" stroke-width="6"/>
+    <rect x="22" y="8" width="46" height="34" rx="6" fill="#0B5E5A"/>
+    <rect x="10" y="16" width="18" height="10" rx="4" fill="#E8644A"/>
+    <rect x="62" y="16" width="18" height="10" rx="4" fill="#E8644A"/>
+    <path d="M14 110h62M14 140h62M14 170h62" stroke="#DCEFEC" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(500 70)">
+    <rect x="0" y="0" width="200" height="270" rx="22" fill="#0B5E5A"/>
+    <text x="24" y="54" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="800" fill="#fff">Troca em</text>
+    <text x="24" y="104" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="44" font-weight="800" fill="#fff">12/06</text>
+    <rect x="24" y="140" width="152" height="12" rx="6" fill="rgba(255,255,255,.25)"/>
+    <rect x="24" y="140" width="110" height="12" rx="6" fill="#E8644A"/>
+    <rect x="24" y="190" width="152" height="52" rx="26" fill="#fff"/>
+    <text x="100" y="223" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="18" font-weight="800" fill="#0B5E5A">Pôr na sacola</text>
+  </g>
+  <text x="60" y="440" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#0D2B2E" letter-spacing="6">NASCENTE</text>
+  <text x="330" y="440" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" fill="#4F6466">refil certo pelo modelo do aparelho</text>
+</svg>

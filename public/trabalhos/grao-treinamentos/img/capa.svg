@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#F7F0E6"/>
+  <circle cx="650" cy="60" r="220" fill="#F1DDBF"/>
+  <g transform="translate(70 70)">
+    <rect width="330" height="300" rx="20" fill="#FFFDF9" stroke="#E5D8C6" stroke-width="2"/>
+    <text x="26" y="50" font-family="DM Serif Display, Georgia, serif" font-size="28" fill="#3B2A20">Sua trilha</text>
+    <rect x="26" y="70" width="278" height="12" rx="6" fill="#E9DCC9"/><rect x="26" y="70" width="140" height="12" rx="6" fill="#2F6B4F"/>
+    <g font-family="DM Sans, Arial, sans-serif" font-size="17" fill="#2A1E17">
+      <circle cx="46" cy="125" r="18" fill="#E9B872"/><text x="76" y="131">Higiene</text><text x="230" y="131" fill="#2F6B4F" font-weight="700">100%</text>
+      <circle cx="46" cy="180" r="18" fill="#7FB89A"/><text x="76" y="186">Espresso</text><text x="230" y="186" fill="#2F6B4F" font-weight="700">100%</text>
+      <circle cx="46" cy="235" r="18" fill="#E58C6A"/><text x="76" y="241">Caixa</text>
+      <rect x="196" y="217" width="100" height="36" rx="18" fill="#3B2A20"/><text x="246" y="241" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Começar</text>
+    </g>
+  </g>
+  <g transform="translate(440 140)">
+    <rect width="290" height="230" rx="20" fill="#3B2A20"/>
+    <text x="24" y="44" font-family="DM Sans, Arial, sans-serif" font-size="16" fill="#E9B872" font-weight="700">TEMPO ATÉ CONCLUIR</text>
+    <text x="24" y="120" font-family="DM Serif Display, Georgia, serif" font-size="72" fill="#fff">8 dias</text>
+    <text x="24" y="160" font-family="DM Sans, Arial, sans-serif" font-size="16" fill="#E5D8C6">mediana das 3 lojas</text>
+    <rect x="24" y="182" width="242" height="10" rx="5" fill="#5A4232"/><rect x="24" y="182" width="170" height="10" rx="5" fill="#E9B872"/>
+  </g>
+  <text x="70" y="440" font-family="DM Serif Display, Georgia, serif" font-size="44" fill="#3B2A20">GRÃO</text>
+  <text x="200" y="440" font-family="DM Sans, Arial, sans-serif" font-size="22" fill="#6B5A4E">escola de turno da rede</text>
+</svg>

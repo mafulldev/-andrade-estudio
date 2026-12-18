@@ -1,0 +1,26 @@
+/* CERNE: folha da ficha técnica (A4) */
+.fc { background: #DDE3E9; }
+.fc-barra { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px var(--pad); background: #fff; border-bottom: 1px solid var(--linha); }
+.fc-voltar { font-weight: 700; text-underline-offset: 3px; padding: 10px 0; margin-right: auto; }
+.folha { width: min(210mm, calc(100% - 32px)); margin: 24px auto 48px; background: #fff; padding: clamp(22px, 5vw, 18mm); box-shadow: 0 20px 50px rgba(31, 41, 51, .18); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.folha__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 3px solid var(--grafite); }
+.folha__marca { display: flex; align-items: center; gap: 8px; }
+.folha__marca svg { width: 26px; height: 26px; }
+.folha__marca b { letter-spacing: .18em; font-size: 18px; }
+.folha h1 { font-size: clamp(28px, 4vw, 38px); margin-top: 6px; }
+.folha__corpo { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+.folha__des { background: #EEF2F6; border-radius: 10px; padding: 14px; display: grid; place-items: center; }
+.folha__des .valv { width: 100%; height: auto; }
+.folha__tab { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.folha__tab th { text-align: left; font-weight: 500; color: var(--mudo); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--linha); width: 45%; }
+.folha__tab td { font-weight: 700; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+.folha__tab .pend td { color: var(--laranja-esc); }
+.nota-pend { font-size: 13px; color: var(--laranja-esc); }
+.folha__pe { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--linha); display: grid; gap: 4px; font-size: 13.5px; color: var(--mudo); }
+@media (max-width: 640px) { .folha__corpo { grid-template-columns: minmax(0, 1fr); } }
+@media print {
+  @page { size: A4; margin: 0; }
+  .fc { background: #fff; }
+  .fc-barra { display: none; }
+  .folha { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; padding: 18mm; }
+}

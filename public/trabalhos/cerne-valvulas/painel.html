@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de exportação · CERNE Válvulas (demonstração)</title>
+  <meta name="theme-color" content="#1F2933">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn" data-sem-titulo>
+  <div class="faixa-demo">
+    <p><b>Painel de exportação · demonstração.</b> Importadores, pedidos e números fictícios. Nenhum e-mail é enviado.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="pn-topo">
+    <a class="logo logo--claro" href="painel.html" aria-label="CERNE, painel de exportação">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#fff" stroke-width="4"/><rect x="4" y="13.5" width="24" height="5" rx="2.5" fill="#E4572E"/></svg>
+      <b>CERNE</b><small>painel de exportação</small>
+    </a>
+  </header>
+
+  <main class="pn-main">
+    <section class="pn-numeros" data-numeros aria-label="Números"></section>
+
+    <div class="pn-duas">
+      <section class="pn-bloco" aria-labelledby="t-merc">
+        <div class="pn-bloco__topo"><h2 id="t-merc">Amostras por mercado</h2><p>Últimos 12 meses. A parte escura virou pedido.</p></div>
+        <ul class="barras" data-mercados></ul>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-down">
+        <div class="pn-bloco__topo"><h2 id="t-down">Fichas baixadas por idioma</h2><p>Últimos 90 dias.</p></div>
+        <ul class="barras barras--lang" data-downloads></ul>
+        <h3 class="det-h3">Representantes por território</h3>
+        <ul class="terr" data-terr></ul>
+      </section>
+    </div>
+
+    <div class="pn-duas pn-duas--b">
+      <section class="pn-bloco" aria-labelledby="t-am">
+        <div class="pn-bloco__topo"><h2 id="t-am">Pedidos de amostra</h2></div>
+        <nav class="abas" data-abas aria-label="Filtrar pedidos"></nav>
+        <ul class="peds" data-amostras></ul>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-det">
+        <div class="pn-bloco__topo"><h2 id="t-det" data-det-tit>Pedido</h2><p data-det-sub></p></div>
+        <div data-det></div>
+      </section>
+    </div>
+
+    <section class="pn-bloco" aria-labelledby="t-gl">
+      <div class="pn-bloco__topo"><h2 id="t-gl">Glossário técnico</h2><p>Um termo só vale no site depois que a engenharia aprova. Até lá, a ficha mostra o termo marcado como em revisão.</p></div>
+      <div class="tabela-wrap"><table class="tabela tabela--gl" data-gloss></table></div>
+      <h3 class="det-h3">Últimas aprovações</h3>
+      <ul class="hist" data-log></ul>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

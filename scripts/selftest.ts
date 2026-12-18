@@ -367,8 +367,8 @@ console.log("\nVerificações estáticas da casa:");
     if (!existsSync(join(base, "index.html")))
       problemas.push(`setor "${n.slug}" sem public/trabalhos/${n.slug}/index.html`);
     if (!existsSync(join(RAIZ, "public", n.img))) problemas.push(`imagem ausente: ${n.img}`);
-    // um extra pode abrir já num estado da demo (portal.html#CODIGO): confere o arquivo sem o "#"
-    const arquivoDe = (a: string) => a.split("#")[0];
+    // um extra pode abrir já num estado da demo (portal.html#CODIGO, ficha.html?l=en): confere o arquivo sem "#" ou "?"
+    const arquivoDe = (a: string) => a.split(/[#?]/)[0];
     for (const e of n.extras)
       if (!existsSync(join(base, arquivoDe(e.arquivo))))
         problemas.push(`página extra ausente: ${n.slug}/${e.arquivo}`);

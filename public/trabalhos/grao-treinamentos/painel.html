@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da rede · GRÃO Café (demonstração)</title>
+  <meta name="theme-color" content="#3B2A20">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <div class="faixa-demo">
+    <p><b>Painel da rede · demonstração.</b> Lojas, pessoas e notas fictícias.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o portal do novato</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="pn-topo">
+    <a class="logo logo--claro" href="painel.html" aria-label="GRÃO, painel da rede">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="13" fill="#E9B872" transform="rotate(25 16 16)"/><path d="M11 6c6 6 4 14 10 20" stroke="#3B2A20" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <b>GRÃO</b><small>painel da rede</small>
+    </a>
+    <nav class="abas abas--topo" data-lojas aria-label="Filtrar por loja"></nav>
+  </header>
+
+  <main class="pn-main">
+    <section class="pn-numeros" data-numeros aria-label="Números"></section>
+
+    <section class="pn-bloco" aria-labelledby="t-pes">
+      <div class="pn-bloco__topo"><h2 id="t-pes">Pessoas em treinamento</h2><p>Cada pessoa entra com o próprio código. Passe o código no primeiro dia.</p></div>
+      <div class="tabela-wrap"><table class="tabela tabela--pes" data-pessoas></table></div>
+      <form class="novo" data-novo novalidate>
+        <h3>Cadastrar novato</h3>
+        <label class="campo campo--pn"><span>Nome</span><input name="nome" autocomplete="off" required></label>
+        <label class="campo campo--pn"><span>Loja</span><select name="loja" data-sel-loja></select></label>
+        <label class="campo campo--pn"><span>Cargo</span><select name="cargo"><option value="atendente">Atendente</option><option value="barista">Barista</option></select></label>
+        <button class="btn">Gerar código</button>
+        <p class="erro" data-novo-erro hidden></p>
+      </form>
+    </section>
+
+    <div class="pn-duas">
+      <section class="pn-bloco" aria-labelledby="t-aulas">
+        <div class="pn-bloco__topo"><h2 id="t-aulas">Aulas e revisão</h2><p>Cada aula tem um revisor e é conferida a cada 90 dias, para não ensinar o que mudou.</p></div>
+        <ul class="aulas" data-aulas></ul>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-log">
+        <div class="pn-bloco__topo"><h2 id="t-log">Atividade recente</h2></div>
+        <ul class="hist" data-log></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

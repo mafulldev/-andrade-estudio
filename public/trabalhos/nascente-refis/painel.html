@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da loja · NASCENTE Refis (demonstração)</title>
+  <meta name="theme-color" content="#0B5E5A">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="pn">
+  <div class="faixa-demo">
+    <p><b>Painel da loja · demonstração.</b> Clientes, pedidos e estoque fictícios. Nenhuma mensagem é enviada.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver a loja</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="pn-topo">
+    <a class="logo logo--claro" href="painel.html" aria-label="NASCENTE, painel">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z" fill="#fff"/><path d="M12 21a4 4 0 0 0 4 4" stroke="#0B5E5A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <b>NASCENTE</b><small>painel da loja</small>
+    </a>
+  </header>
+
+  <main class="pn-main">
+    <section class="pn-numeros" data-numeros aria-label="Números"></section>
+
+    <div class="pn-duas">
+      <section class="pn-bloco" aria-labelledby="t-ped">
+        <div class="pn-bloco__topo"><h2 id="t-ped">Pedidos</h2></div>
+        <nav class="abas" data-abas aria-label="Filtrar pedidos"></nav>
+        <ul class="peds" data-peds></ul>
+      </section>
+      <section class="pn-bloco" aria-labelledby="t-det">
+        <div class="pn-bloco__topo"><h2 id="t-det" data-det-tit>Pedido</h2><p data-det-sub></p></div>
+        <div data-det></div>
+      </section>
+    </div>
+
+    <section class="pn-bloco" aria-labelledby="t-lem">
+      <div class="pn-bloco__topo"><h2 id="t-lem">Trocas nos próximos 30 dias</h2><p>Copie a mensagem e envie pelo seu WhatsApp. O sistema não manda nada sozinho.</p></div>
+      <ul class="lembretes" data-lembretes></ul>
+    </section>
+
+    <section class="pn-bloco" aria-labelledby="t-comp">
+      <div class="pn-bloco__topo"><h2 id="t-comp">Compatibilidade</h2><p>Marque só o que foi testado no aparelho. A loja mostra ao cliente exatamente esta tabela.</p></div>
+      <div class="tabela-wrap"><table class="tabela tabela--comp" data-compat></table></div>
+      <h3 class="det-h3">Mudanças na tabela</h3>
+      <ul class="hist" data-log></ul>
+    </section>
+
+    <section class="pn-bloco" aria-labelledby="t-est">
+      <div class="pn-bloco__topo"><h2 id="t-est">Estoque</h2><p>Ajuste após a contagem.</p></div>
+      <div class="tabela-wrap"><table class="tabela" data-estoque></table></div>
+    </section>
+  </main>
+
+  <dialog class="dlg" data-devol aria-labelledby="t-devol">
+    <form method="dialog" data-devol-form>
+      <h2 id="t-devol">Registrar devolução</h2>
+      <p class="dica" data-devol-sub></p>
+      <fieldset class="motivos"><legend>Motivo</legend>
+        <label><input type="radio" name="motivo" value="incompativel" checked> Não encaixou no aparelho</label>
+        <label><input type="radio" name="motivo" value="defeito"> Chegou com defeito</label>
+        <label><input type="radio" name="motivo" value="desistiu"> Cliente desistiu</label>
+      </fieldset>
+      <label class="kit" data-devol-tirar><input type="checkbox" name="tirar" checked> <span><b>Tirar esta combinação da tabela</b><br><small data-devol-par></small></span></label>
+      <div class="acoes"><button class="btn" value="ok">Registrar</button><button class="btn btn--sec" value="cancel" formnovalidate>Cancelar</button></div>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

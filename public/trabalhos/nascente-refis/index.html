@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NASCENTE Refis · Refil certo para o seu purificador de água</title>
+  <meta name="description" content="Loja de refis para purificadores e filtros: ache o refil pelo modelo do aparelho, saiba quando trocar e receba o próximo sem lembrar. Demonstração de site pela ANDRADE.">
+  <meta name="theme-color" content="#0B5E5A">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#achar">Pular para a busca do refil</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="NASCENTE Refis, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z" fill="#0B5E5A"/><path d="M12 21a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <b>NASCENTE</b><small>refis</small>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#achar">Achar meu refil</a><a href="#trocar">Quando trocar</a><a href="#pedido">Meu pedido</a></nav>
+      <button type="button" class="btn btn--sm sacola-btn" data-abrir-sacola aria-controls="sacola" aria-expanded="false">Sacola <span class="bolinha" data-n>0</span></button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" id="achar" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Refis para purificadores e filtros · entrega em Sumaré e região</p>
+          <h1 id="t-hero">O refil certo para o seu purificador, já na primeira compra.</h1>
+          <p class="lead">Escolha a marca e o modelo do aparelho: mostramos só o que encaixa nele. Não sabe o modelo? Identifique pelo jeito que o refil sai.</p>
+          <ul class="fatos">
+            <li><b>9 modelos</b><span>de 4 marcas com encaixe conferido</span></li>
+            <li><b>Troca no tempo certo</b><span>lembrete pela quantidade de pessoas na casa</span></li>
+            <li><b>Kit a cada troca</b><span>10% menos e chega antes de vencer</span></li>
+          </ul>
+        </div>
+        <div class="achador" data-achador>
+          <div class="achador__topo"><p class="mono" data-passo-n>Passo 1 de 2</p><h2 data-passo-tit>Qual a marca do aparelho?</h2></div>
+          <div class="achador__corpo" data-passo-corpo></div>
+          <div class="achador__pe"><button type="button" class="link" data-voltar hidden>← Voltar</button><button type="button" class="link" data-nao-sei>Não sei o modelo</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="resultado" aria-labelledby="t-res" hidden>
+      <div class="wrap">
+        <div class="secao__topo"><div><p class="sobre" data-res-sobre></p><h2 id="t-res" data-res-tit></h2></div><p class="dica" data-res-dica></p></div>
+        <ul class="refis" data-refis></ul>
+      </div>
+    </section>
+
+    <section class="secao" id="trocar" aria-labelledby="t-trocar">
+      <div class="wrap trocar">
+        <div><p class="sobre">Quando trocar</p><h2 id="t-trocar">O refil vence pelo que vier primeiro: o prazo ou os litros.</h2>
+          <p class="lead">Uma casa com 4 pessoas bebe e cozinha com cerca de 10 litros por dia. Um refil de 3.000 litros, nesse ritmo, dura uns 10 meses, mas o carvão perde força em 6. Por isso a conta usa o menor dos dois.</p></div>
+        <form class="calc" data-calc>
+          <label class="campo"><span>Refil</span><select name="ref" data-calc-ref></select></label>
+          <label class="campo"><span>Pessoas na casa</span><input name="pessoas" type="number" min="1" max="12" value="4" inputmode="numeric"></label>
+          <label class="campo"><span>Instalado em</span><input name="desde" type="date"></label>
+          <output class="calc__res" data-calc-res></output>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="pedido" aria-labelledby="t-ped">
+      <div class="wrap pedido">
+        <div><p class="sobre">Meu pedido</p><h2 id="t-ped">Acompanhe pelo código.</h2><p class="dica">O código vem na confirmação, como NS-3001.</p></div>
+        <form class="busca-ped" data-busca-ped>
+          <label class="campo"><span>Código do pedido</span><input name="cod" placeholder="NS-3001" autocomplete="off"></label>
+          <button class="btn">Ver pedido</button>
+          <div class="busca-ped__res" data-busca-res aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>NASCENTE Refis</b> · Rua das Acácias, Jardim Nova Veneza, Sumaré · contato@nascente.example</p>
+      <p>Loja e marcas fictícias. Site de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <aside class="sacola" id="sacola" data-sacola aria-labelledby="t-sacola" hidden>
+    <div class="sacola__topo"><h2 id="t-sacola" data-sacola-tit>Sacola</h2><button type="button" class="fechar" data-fechar-sacola aria-label="Fechar a sacola">×</button></div>
+    <div class="sacola__corpo" data-etapa="itens">
+      <ul class="itens" data-itens></ul>
+      <div data-avisos aria-live="polite"></div>
+      <label class="kit"><input type="checkbox" data-kit> <span><b>Receber de novo a cada troca</b><br><small data-kit-txt>10% menos. Cancela quando quiser.</small></span></label>
+      <p class="total"><span>Total</span><b data-total>R$ 0,00</b></p>
+      <button type="button" class="btn btn--largo" data-ir-dados disabled>Continuar</button>
+    </div>
+    <form class="sacola__corpo" data-etapa="dados" data-dados hidden novalidate>
+      <label class="campo"><span>Nome</span><input name="nome" autocomplete="name" required></label>
+      <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="campo"><span>WhatsApp</span><input name="whats" inputmode="tel" autocomplete="tel" placeholder="(19) 9____-____" required></label>
+      <label class="campo"><span>Rua e bairro para entrega</span><input name="bairro" autocomplete="street-address" placeholder="Rua das Flores, Centro" required></label>
+      <label class="campo"><span>Pessoas na casa</span><input name="pessoas" type="number" min="1" max="12" value="3" inputmode="numeric"></label>
+      <label class="kit"><input type="checkbox" name="lembrete" checked> <span><b>Lembrar quando for hora de trocar</b><br><small data-lembrete-txt></small></span></label>
+      <p class="erro" data-dados-erro hidden></p>
+      <button class="btn btn--largo">Pagar com Pix</button>
+      <button type="button" class="link" data-voltar-itens>← Voltar à sacola</button>
+    </form>
+    <div class="sacola__corpo" data-etapa="pix" hidden>
+      <p class="dica">Pix de demonstração: nenhum valor é cobrado.</p>
+      <svg class="qr" viewBox="0 0 21 21" aria-hidden="true" data-qr></svg>
+      <p class="total"><span>Valor</span><b data-pix-total></b></p>
+      <button type="button" class="btn btn--largo" data-pagar>Já paguei</button>
+    </div>
+    <div class="sacola__corpo feito" data-etapa="feito" hidden tabindex="-1"></div>
+  </aside>
+  <div class="veu" data-veu hidden></div>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="painel.html">Painel da loja</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

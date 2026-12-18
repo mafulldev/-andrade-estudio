@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRÃO Café · Escola de turno para quem começa na rede</title>
+  <meta name="description" content="Trilha de treinamento da rede GRÃO Café: aulas curtas, quiz com correção e conclusão registrada por loja. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#3B2A20">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="index.html" aria-label="GRÃO Café, escola de turno">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="13" fill="#3B2A20" transform="rotate(25 16 16)"/><path d="M11 6c6 6 4 14 10 20" stroke="#E9B872" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <b>GRÃO</b><small>escola de turno</small>
+      </a>
+      <div class="topo__quem" data-quem hidden><span data-quem-nome></span><button type="button" class="link" data-sair>Sair</button></div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- entrada -->
+    <section class="entrada" data-view="entrar" aria-labelledby="t-entrar">
+      <div class="wrap entrada__grid">
+        <div>
+          <p class="sobre">Rede GRÃO Café · 3 lojas em Sumaré</p>
+          <h1 id="t-entrar">Seu primeiro turno começa aqui, antes do balcão.</h1>
+          <p class="lead">Aulas de 10 a 18 minutos, um quiz no fim de cada uma e o gerente vê na hora o que você já concluiu. Dá para fazer pelo celular, no ônibus.</p>
+          <ul class="fatos">
+            <li><b>4 aulas</b><span>higiene, espresso, caixa, abertura</span></li>
+            <li><b>80% no quiz</b><span>para liberar a próxima aula</span></li>
+            <li><b>Certificado</b><span>assinado pela gerência da loja</span></li>
+          </ul>
+        </div>
+        <form class="cartao acesso" data-entrar novalidate>
+          <h2>Entrar na trilha</h2>
+          <p class="dica">O código está no papel que o gerente entregou no seu primeiro dia.</p>
+          <label class="campo"><span>Código de acesso</span><input name="cod" autocomplete="off" autocapitalize="characters" placeholder="NOME-0000" aria-describedby="erro-cod"></label>
+          <p class="erro" id="erro-cod" data-erro hidden></p>
+          <button class="btn btn--largo">Entrar</button>
+          <div class="demo-cods"><p class="dica">Para testar:</p><button type="button" class="chip" data-cod="ELISA-5530">Elisa, atendente, começando</button><button type="button" class="chip" data-cod="FELIPE-7714">Felipe, barista, na metade</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- trilha -->
+    <section class="secao" data-view="trilha" aria-labelledby="t-trilha" hidden>
+      <div class="wrap">
+        <div class="trilha__topo">
+          <div><p class="sobre" data-tr-sobre></p><h1 id="t-trilha" data-tr-tit></h1></div>
+          <div class="progresso" data-tr-prog></div>
+        </div>
+        <ol class="mods" data-mods></ol>
+      </div>
+    </section>
+
+    <!-- aula -->
+    <section class="secao" data-view="aula" aria-labelledby="t-aula" hidden>
+      <div class="wrap estreito">
+        <button type="button" class="link" data-ir="trilha">← Voltar à trilha</button>
+        <p class="sobre" data-aula-sobre></p>
+        <h1 id="t-aula" data-aula-tit></h1>
+        <!-- vídeo privado da franqueadora entra aqui: aula/<id>.mp4 -->
+        <ol class="passos" data-passos></ol>
+        <div class="aula__pe"><p class="dica">Leu tudo? O quiz tem <span data-aula-nq></span> perguntas e pede 80% para passar.</p><button type="button" class="btn" data-ir-quiz>Fazer o quiz</button></div>
+      </div>
+    </section>
+
+    <!-- quiz -->
+    <section class="secao" data-view="quiz" aria-labelledby="t-quiz" hidden>
+      <div class="wrap estreito">
+        <button type="button" class="link" data-ir="aula">← Rever a aula</button>
+        <p class="sobre">Quiz</p>
+        <h1 id="t-quiz" data-quiz-tit></h1>
+        <form class="quiz" data-quiz novalidate></form>
+        <div class="resultado" data-resultado tabindex="-1" hidden></div>
+      </div>
+    </section>
+
+    <!-- certificado -->
+    <section class="secao" data-view="cert" aria-labelledby="t-cert" hidden>
+      <div class="wrap estreito">
+        <button type="button" class="link" data-ir="trilha">← Voltar à trilha</button>
+        <article class="cert" data-cert></article>
+        <button type="button" class="btn" data-imprimir>Imprimir ou salvar em PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>GRÃO Café</b> · Rua dos Ipês, Centro, Sumaré · rh@grao.example</p>
+      <p>Rede e pessoas fictícias. Sistema de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="painel.html">Painel da rede</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

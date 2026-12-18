@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESCORA · Locação de andaimes em Sumaré e região, com até 3 cotações</title>
+  <meta name="description" content="Diretório de locadoras de andaime e escora em Sumaré, Hortolândia, Campinas, Nova Odessa e Americana. Um pedido, até 3 cotações. Demonstração de site pela ANDRADE.">
+  <meta name="theme-color" content="#24221F">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#cotar">Pular para o pedido de cotação</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="ESCORA, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 28V6M26 28V6M6 10h20M6 18h20M6 26h20M6 10l20 8M6 18l20 8" stroke="#B5462F" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+        <b>ESCORA</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#cotar">Pedir cotação</a><a href="#locadoras">Locadoras</a><a href="#acompanhar">Acompanhar pedido</a><a href="#anuncie">Anuncie</a></nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" id="cotar" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Sumaré · Hortolândia · Campinas · Nova Odessa · Americana</p>
+          <h1 id="t-hero">Andaime para a sua obra, com até 3 cotações em um pedido só.</h1>
+          <p class="lead">Diga o que precisa e por quanto tempo. Mostramos as locadoras que atendem o seu bairro e cada uma responde direto no seu WhatsApp.</p>
+          <ul class="fatos" data-fatos></ul>
+        </div>
+        <form class="cartao" data-obra novalidate>
+          <h2>Sua obra</h2>
+          <div class="grade2">
+            <label class="campo"><span>Cidade</span><select name="cidade" data-sel-cidade></select></label>
+            <label class="campo"><span>Bairro</span><input name="bairro" autocomplete="address-level3" placeholder="Ex.: Nova Veneza"></label>
+          </div>
+          <fieldset class="tipos"><legend>O que você precisa</legend><div data-tipos></div></fieldset>
+          <div class="grade3">
+            <label class="campo"><span data-un>Quantidade</span><input name="qtd" type="number" min="1" inputmode="numeric"></label>
+            <label class="campo"><span>Por quantos dias</span><select name="dias"><option value="15">15 dias</option><option value="30" selected>30 dias</option><option value="60">60 dias</option><option value="90">90 dias</option></select></label>
+            <label class="campo"><span>Começa em</span><input name="inicio" type="date"></label>
+          </div>
+          <p class="erro" data-obra-erro hidden></p>
+          <button class="btn btn--largo">Ver locadoras que atendem</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="escolher" aria-labelledby="t-esc" hidden>
+      <div class="wrap">
+        <div class="secao__topo"><div><p class="sobre" data-esc-sobre></p><h2 id="t-esc" data-esc-tit></h2></div><p class="dica">Patrocinadores aparecem primeiro e sempre com o selo. Depois vem quem responde mais rápido.</p></div>
+        <form data-escolha novalidate>
+          <fieldset class="locs-esc"><legend class="sr">Escolha até 3 locadoras</legend><div data-locs-esc></div></fieldset>
+          <div class="contato">
+            <h3>Para onde mandar as cotações</h3>
+            <div class="grade3">
+              <label class="campo"><span>Seu nome ou da empresa</span><input name="nome" autocomplete="name"></label>
+              <label class="campo"><span>WhatsApp</span><input name="whats" inputmode="tel" autocomplete="tel" placeholder="(19) 9____-____"></label>
+              <label class="campo"><span>Como achou a ESCORA?</span><select name="fonte"><option value="google">Busca no Google</option><option value="indicacao">Indicação</option><option value="instagram">Instagram</option><option value="direto">Já conhecia</option></select></label>
+            </div>
+            <label class="aceite"><input type="checkbox" name="aceite"> <span>Aceito que as locadoras escolhidas recebam a minha obra e o meu WhatsApp só para cotar este pedido.</span></label>
+            <p class="erro" data-esc-erro hidden></p>
+            <button class="btn" data-enviar>Pedir cotação</button>
+          </div>
+        </form>
+        <div class="feito" data-feito hidden tabindex="-1"></div>
+      </div>
+    </section>
+
+    <section class="secao" id="acompanhar" aria-labelledby="t-ac">
+      <div class="wrap acompanhar">
+        <div><p class="sobre">Acompanhar pedido</p><h2 id="t-ac">Veja quem já respondeu e quanto cotou.</h2><p class="dica">O código chega no WhatsApp, como OB-5101.</p>
+          <form class="busca" data-busca novalidate><label class="campo"><span>Código do pedido</span><input name="cod" autocomplete="off" placeholder="OB-5101"></label><button class="btn">Ver respostas</button></form></div>
+        <div class="rastreio" data-rastreio aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="locadoras" aria-labelledby="t-loc">
+      <div class="wrap">
+        <div class="secao__topo"><div><p class="sobre">Locadoras</p><h2 id="t-loc">Quem aluga andaime na região.</h2></div><p class="dica">Tempo de resposta medido nos pedidos feitos aqui.</p></div>
+        <ul class="locs" data-locs></ul>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="anuncie" aria-labelledby="t-an">
+      <div class="wrap anuncie">
+        <div><p class="sobre">Para locadoras</p><h2 id="t-an">Receba pedidos de obra com bairro, prazo e quantidade.</h2></div>
+        <ul class="planos">
+          <li><h3>Lista básica</h3><p class="preco">Grátis</p><p>Aparece para as cidades e equipamentos que você atende, na ordem de tempo de resposta.</p></li>
+          <li class="planos__dest"><h3>Patrocinador</h3><p class="preco">R$ 390<small>/mês</small></p><p>Aparece primeiro, com o selo Patrocinado, e recebe o relatório mensal de pedidos aceitos e fechados.</p></li>
+        </ul>
+        <p class="dica dica--clara">Fale com comercial@escora.example</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>ESCORA</b> · Rua das Hortênsias, Centro, Sumaré · contato@escora.example</p>
+      <p>Diretório e locadoras fictícios. Site de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="painel.html">Painel</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

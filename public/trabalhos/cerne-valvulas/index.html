@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CERNE Válvulas · Válvulas industriais para exportação</title>
+  <meta name="description" content="Fabricante de válvulas industriais com ficha técnica em português, inglês e espanhol e pedido de amostra para importadores. Demonstração de site pela ANDRADE.">
+  <meta name="theme-color" content="#1F2933">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#produtos">Pular para os produtos</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="CERNE Válvulas">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#1F2933" stroke-width="4"/><rect x="4" y="13.5" width="24" height="5" rx="2.5" fill="#E4572E"/></svg>
+        <b>CERNE</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#produtos" data-t="nav.produtos">Produtos</a><a href="#amostra" data-t="nav.amostra">Pedir amostra</a><a href="#fabrica" data-t="nav.fabrica">Fábrica</a></nav>
+      <div class="idiomas" role="group" aria-label="Idioma" data-idiomas>
+        <button type="button" data-l="pt" lang="pt-BR" aria-label="Português">PT</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="es" lang="es" aria-label="Español">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre" data-t="hero.sobre">Fabricante em Sumaré, Brasil · exporta para 11 países</p>
+          <h1 id="t-hero" data-t="hero.h1">Válvulas industriais com ficha técnica no seu idioma.</h1>
+          <p class="lead" data-t="hero.lead">Esfera, gaveta, borboleta e retenção de 1/2" a 24". Baixe a ficha em português, inglês ou espanhol e peça uma amostra para testar na sua linha.</p>
+          <div class="hero__acoes"><a class="btn" href="#produtos" data-t="hero.cta">Ver os produtos</a><a class="btn btn--sec" href="#amostra" data-t="hero.cta2">Pedir amostra</a></div>
+        </div>
+        <div class="hero__vis" aria-hidden="true" data-hero-vis></div>
+      </div>
+      <div class="wrap">
+        <ul class="fatos">
+          <li><b data-t="hero.f1">4 linhas</b><span data-t="hero.f1s">de DN 15 a DN 600</span></li>
+          <li><b data-t="hero.f2">100% testadas</b><span data-t="hero.f2s">estanqueidade antes de sair</span></li>
+          <li><b data-t="hero.f3">Amostra em 10 dias úteis</b><span data-t="hero.f3s">para importadores e distribuidores</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao" id="produtos" aria-labelledby="t-prod">
+      <div class="wrap">
+        <div class="secao__topo"><div><p class="sobre" data-t="prod.sobre">Produtos</p><h2 id="t-prod" data-t="prod.h2">Quatro linhas, uma ficha para cada.</h2></div><p class="dica" data-t="prod.dica">Termos técnicos revisados pela nossa engenharia em cada idioma.</p></div>
+        <div class="prods" data-prods></div>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="amostra" aria-labelledby="t-am">
+      <div class="wrap amostra">
+        <div><p class="sobre" data-t="am.sobre">Amostra</p><h2 id="t-am" data-t="am.h2">Teste na sua linha antes de importar.</h2><p class="lead" data-t="am.lead"></p></div>
+        <form class="form" data-form novalidate>
+          <div class="form__corpo" data-form-corpo>
+            <label class="campo"><span data-t="am.empresa">Empresa</span><input name="empresa" autocomplete="organization" required></label>
+            <label class="campo"><span data-t="am.contato">Seu nome</span><input name="contato" autocomplete="name" required></label>
+            <label class="campo"><span data-t="am.email">E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="campo"><span data-t="am.pais">País</span><select name="pais" required data-sel-pais></select></label>
+            <label class="campo"><span data-t="am.produto">Produto</span><select name="p" data-sel-prod></select></label>
+            <label class="campo"><span data-t="am.qtd">Quantidade de peças</span><input name="qtd" type="number" min="1" max="20" value="10" inputmode="numeric"></label>
+            <label class="campo campo--largo"><span data-t="am.uso">Onde a válvula vai trabalhar</span><input name="uso" data-t-ph="am.usoPh" autocomplete="off"></label>
+            <label class="aceite campo--largo"><input type="checkbox" name="aceite"> <span data-t="am.consent">Aceito que a CERNE use estes dados para responder a este pedido.</span></label>
+            <p class="erro campo--largo" data-form-erro hidden></p>
+            <button class="btn campo--largo" data-t="am.enviar">Pedir amostra</button>
+          </div>
+          <div class="form__ok" data-form-ok hidden tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao" id="fabrica" aria-labelledby="t-fab">
+      <div class="wrap">
+        <p class="sobre" data-t="fab.sobre">Fábrica</p><h2 id="t-fab" data-t="fab.h2">Feitas e testadas em Sumaré, São Paulo.</h2>
+        <ul class="fab">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#FDE3D9"/><path d="M14 30h20M18 30V18h12v12M24 12v6" stroke="#E4572E" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3 data-t="fab.t1">Teste de estanqueidade</h3><p data-t="fab.d1"></p></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#E3E8EE"/><path d="M14 16h20M14 24h14M14 32h20" stroke="#1F2933" stroke-width="3" stroke-linecap="round"/></svg><h3 data-t="fab.t2">Rastreio por lote</h3><p data-t="fab.d2"></p></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#E7EFE4"/><path d="M12 20l12-6 12 6v12l-12 6-12-6z M12 20l12 6 12-6 M24 26v12" stroke="#3E6B3A" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg><h3 data-t="fab.t3">Embalagem para exportação</h3><p data-t="fab.d3"></p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p data-t="rod.txt">CERNE Válvulas · Avenida das Indústrias, Distrito Industrial, Sumaré · export@cerne.example</p>
+      <p><span data-t="rod.demo">Empresa fictícia. Site de demonstração criado por</span> <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="painel.html">Painel de exportação</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
