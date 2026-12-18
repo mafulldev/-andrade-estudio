@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESQUADRO · Aprovação de projeto por versão para marcenarias sob medida</title>
+  <meta name="description" content="O cliente aprova a versão exata do desenho por link, com código conferido, e a oficina só corta a versão aprovada. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#1F3D36">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#demo">Pular para o pedido de demonstração</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="ESQUADRO, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4v23h23" fill="none" stroke="#1F3D36" stroke-width="5"/><path d="M11 21h6" stroke="#C98B4B" stroke-width="3"/></svg>
+        <b>ESQUADRO</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#problema">O problema</a><a href="#como">Como funciona</a><a href="#preco">Preço</a></nav>
+      <a class="btn btn--sm" href="app.html">Abrir o painel</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Para marcenarias de móveis sob medida</p>
+          <h1 id="t-hero">O cliente aprova a versão. A oficina corta só a versão aprovada.</h1>
+          <p class="lead">Cada desenho vira uma versão numerada. O cliente recebe um link, vê o que mudou desde a anterior e aprova com um código no e-mail. Sem aceite, o plano de corte não sai.</p>
+          <div class="hero__acoes"><a class="btn" href="app.html">Ver o painel da oficina</a><a class="btn btn--sec" href="aprovar.html?t=prado3serv">Abrir um link de cliente</a></div>
+        </div>
+        <figure class="prancha" data-hero aria-label="Desenho de uma cozinha com as mudanças da versão 3 marcadas"></figure>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="problema" aria-labelledby="t-prob">
+      <div class="wrap problema">
+        <div>
+          <p class="sobre">O problema</p>
+          <h2 id="t-prob">A peça refeita quase sempre vem do PDF da semana passada.</h2>
+          <p class="lead">O desenho muda três vezes no WhatsApp, a arquiteta aprova uma, o cliente lembra de outra, e o operador da seccionadora corta a que estava impressa na parede.</p>
+        </div>
+        <dl class="contas" data-contas></dl>
+      </div>
+    </section>
+
+    <section class="secao" id="como" aria-labelledby="t-como">
+      <div class="wrap">
+        <p class="sobre">Como funciona</p>
+        <h2 id="t-como">Três travas entre o desenho e a serra.</h2>
+        <ol class="passos">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 30h8M14 22h20" stroke="currentColor" stroke-width="3"/><circle cx="36" cy="30" r="5" fill="#C98B4B"/></svg><b>Versão numerada</b><span>O projetista salva cada mudança como v1, v2, v3, com o motivo. Ninguém sobrescreve um desenho.</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="6" width="24" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 26l4 4 8-9" fill="none" stroke="#C98B4B" stroke-width="3.5"/></svg><b>Aceite com identidade</b><span>O link vale 7 dias. Só quem está no projeto aprova, com código no próprio e-mail, e o comprovante guarda a versão exata.</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="2"/><rect x="18" y="18" width="12" height="12" fill="#C98B4B"/></svg><b>Corte travado</b><span>O plano de corte só é liberado para a versão aprovada. Desenhou outra? O aceite antigo deixa de valer.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="preco" aria-labelledby="t-preco">
+      <div class="wrap preco">
+        <div>
+          <p class="sobre">Preço</p>
+          <h2 id="t-preco">R$ 219 por mês, por oficina.</h2>
+          <p class="lead">Projetos e ambientes sem limite, links de aprovação, comprovantes e lista de peças por versão. Licença por filial para quem tem mais de uma oficina.</p>
+          <ul class="lista-ok"><li>Link privado por ambiente, válido por 7 dias</li><li>Histórico de cada versão e de cada aceite</li><li>Plano de corte só da versão aprovada</li><li>Peças refeitas medidas mês a mês</li></ul>
+        </div>
+        <form class="form" id="demo" data-demo novalidate>
+          <h3>Pedir uma demonstração</h3>
+          <label class="campo"><span>Marcenaria</span><input name="empresa" autocomplete="organization"></label>
+          <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name"></label>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          <label class="aceite"><input type="checkbox" name="aceite"> <span>Aceito receber o contato sobre a demonstração neste e-mail.</span></label>
+          <p class="erro" data-erro hidden></p>
+          <button class="btn">Pedir demonstração</button>
+          <div class="ok" data-ok hidden tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>ESQUADRO</b> · Rua dos Ipês, Distrito Industrial, Sumaré · contato@esquadro.example</p>
+      <p>Produto, marcenaria e clientes fictícios. Sistema de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="app.html">Painel da oficina</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

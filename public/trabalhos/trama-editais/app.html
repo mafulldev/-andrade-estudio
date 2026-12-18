@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar de editais · TRAMA (demonstração)</title>
+  <meta name="theme-color" content="#6E1E3A">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="ap">
+  <div class="faixa-demo">
+    <p><b>TRAMA · demonstração.</b> Confecção Fio Firme, órgãos e editais fictícios. Na versão real a fonte é o PNCP.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="ap-topo">
+    <a class="logo logo--claro" href="app.html" aria-label="TRAMA, radar de editais">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24M4 16h24M4 24h24" stroke="#fff" stroke-width="3"/><path d="M8 4v24M16 4v24M24 4v24" stroke="#D9A441" stroke-width="3" stroke-dasharray="4 4"/></svg>
+      <b>TRAMA</b><small>Confecção Fio Firme</small>
+    </a>
+    <nav class="ap-abas" aria-label="Telas">
+      <button type="button" data-ir="boletim" aria-pressed="true">Boletim</button>
+      <button type="button" data-ir="perfil" aria-pressed="false">Perfil de produção</button>
+      <button type="button" data-ir="trecho" aria-pressed="false">Ler um trecho</button>
+      <button type="button" data-ir="qualidade" aria-pressed="false">Conferência</button>
+    </nav>
+  </header>
+
+  <main class="ap-main">
+    <section class="ap-numeros" data-numeros aria-label="Números"></section>
+
+    <section data-view="boletim" aria-label="Boletim">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Boletim de hoje</h2><p data-perfil-resumo></p></div>
+        <div class="filtros" data-filtros></div>
+        <div class="lotes" data-lotes></div>
+        <details class="descartes"><summary data-desc-sum></summary><ul class="motivos" data-desc-mot></ul><div class="lotes lotes--fora" data-desc-lista></div></details>
+      </div>
+    </section>
+
+    <section data-view="perfil" hidden aria-label="Perfil de produção">
+      <form class="bloco" data-perfil novalidate>
+        <div class="bloco__topo"><h2>O que a Fio Firme produz</h2><p>O radar só alerta itens dentro deste perfil. Uma gramatura até 5% fora da faixa vira "quase".</p></div>
+        <fieldset class="grupo-campos"><legend>Tecidos e faixa de gramatura (g/m²)</legend><div class="tec" data-tecidos></div></fieldset>
+        <fieldset class="grupo-campos"><legend>UFs atendidas</legend><div class="ufs" data-ufs></div></fieldset>
+        <div class="grade3">
+          <label class="campo"><span>Prazo mínimo de entrega (dias)</span><input name="prazoMin" type="number" min="1" inputmode="numeric"></label>
+          <label class="campo"><span>Lote mínimo (peças)</span><input name="pecasMin" type="number" min="1" inputmode="numeric"></label>
+          <label class="campo"><span>Lote máximo (peças)</span><input name="pecasMax" type="number" min="1" inputmode="numeric"></label>
+        </div>
+        <p class="erro" data-perfil-erro hidden></p>
+        <button class="btn">Salvar perfil e refazer o boletim</button>
+      </form>
+    </section>
+
+    <section data-view="trecho" hidden aria-label="Ler um trecho">
+      <div class="ap-duas">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Ler o trecho de um item</h2><p>Cole a descrição do item como está no edital. A TRAMA marca o que entendeu.</p></div>
+          <div class="filtros" data-exemplos>
+            <button type="button" data-ex="Camiseta em poliviscose 65% poliéster e 35% viscose com gramatura de 175 gramas por metro quadrado.">"gramas por metro quadrado"</button>
+            <button type="button" data-ex="Blusa de moletom flanelado 50% algodão e 50% poliéster, 310 gr/m2, com capuz.">"gr/m2"</button>
+            <button type="button" data-ex="Calça de tactel azul marinho, elástico na cintura.">sem gramatura</button>
+          </div>
+          <label class="campo"><span>Trecho do edital</span><textarea data-trecho rows="5"></textarea></label>
+          <button type="button" class="btn btn--sm" data-ler>Ler trecho</button>
+        </div>
+        <div class="bloco" data-leitura aria-live="polite"><p class="dica">O resultado da leitura aparece aqui.</p></div>
+      </div>
+    </section>
+
+    <section data-view="qualidade" hidden aria-label="Conferência">
+      <div class="ap-duas">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Precisão dos alertas</h2><p>Entre os alertas que o analista avaliou, quantos serviram de verdade.</p></div>
+          <div class="grande" data-precisao></div>
+          <ul class="avaliados" data-avaliados></ul>
+        </div>
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Amostra conferida na fonte</h2><p>Editais lidos à mão e comparados com o que o radar capturou. Falha encontrada é avisada aos assinantes.</p></div>
+          <div class="grande" data-perda></div>
+          <ul class="omitidos" data-omitidos></ul>
+          <button type="button" class="btn btn--sm btn--sec" data-conferir>Conferir mais 10 editais</button>
+          <h3 class="h3">Registro</h3>
+          <ul class="hist" data-log></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E3E2DA" stroke-width="1"/></pattern></defs>
+  <rect width="800" height="500" fill="#F4F1EA"/>
+  <rect x="330" y="60" width="420" height="380" rx="14" fill="#fff"/><rect x="330" y="60" width="420" height="380" rx="14" fill="url(#g)"/>
+  <g transform="translate(360 110)" stroke="#1F3D36" stroke-width="2">
+    <rect x="0" y="0" width="60" height="210" fill="#F8F2E8"/><rect x="8" y="80" width="44" height="40" fill="#E4E7E2"/><rect x="8" y="128" width="44" height="34" fill="#E4E7E2"/>
+    <rect x="62" y="0" width="78" height="70" fill="#F8F2E8"/><rect x="142" y="0" width="118" height="70" fill="#F8F2E8"/><rect x="292" y="0" width="28" height="70" fill="#F7DDB8" stroke="#8A5A26"/>
+    <rect x="62" y="120" width="78" height="90" fill="#F7DDB8" stroke="#8A5A26"/><path d="M64 150h74M64 180h74" stroke="#8A5A26"/>
+    <rect x="142" y="120" width="118" height="90" fill="#F8F2E8"/><path d="M201 122v86"/>
+    <rect x="262" y="120" width="58" height="90" fill="#F7DDB8" stroke="#8A5A26"/>
+    <path d="M-10 216h340" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(560 350)"><rect width="160" height="58" rx="10" fill="#1F3D36"/><path d="M22 30l8 8 16-17" fill="none" stroke="#C98B4B" stroke-width="5"/><text x="60" y="27" font-family="Archivo, Arial, sans-serif" font-size="15" font-weight="800" fill="#fff">v3 aprovada</text><text x="60" y="45" font-family="ui-monospace, monospace" font-size="12" fill="#D9E3DE">0E3B9B69</text></g>
+  <path d="M70 140v190h190" fill="none" stroke="#1F3D36" stroke-width="30"/><path d="M118 280h46" stroke="#C98B4B" stroke-width="14"/>
+  <text x="70" y="420" font-family="Archivo, Arial, sans-serif" font-size="40" font-weight="800" fill="#1F3D36" letter-spacing="7">ESQUADRO</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#F3F6F9"/>
+  <rect x="380" y="50" width="360" height="400" rx="22" fill="#0F2742"/>
+  <g font-family="Manrope, Arial, sans-serif">
+    <text x="408" y="96" font-size="17" fill="#fff" font-weight="700">Fila da semana</text><text x="712" y="96" font-size="16" fill="#6FD3A3" font-weight="800" text-anchor="end">69%</text>
+    <rect x="404" y="116" width="312" height="70" rx="12" fill="#1B3A5C"/><text x="424" y="146" font-size="16" fill="#fff" font-weight="700">Condomínio Ipê Roxo</text><text x="424" y="170" font-size="14" fill="#F6C9C0">venceu há 3 dias</text>
+    <rect x="404" y="198" width="312" height="70" rx="12" fill="#1B3A5C"/><text x="424" y="228" font-size="16" fill="#fff" font-weight="700">Clínica Vida Plena</text><text x="424" y="252" font-size="14" fill="#FBE2B8">vence em 4 dias</text>
+    <rect x="404" y="280" width="312" height="70" rx="12" fill="#1B3A5C"/><text x="424" y="310" font-size="16" fill="#fff" font-weight="700">Escola Pequeno Saber</text><text x="424" y="334" font-size="14" fill="#C7D3E0">vence em 18 dias</text>
+    <rect x="404" y="362" width="312" height="62" rx="12" fill="#2E9F6B"/><text x="424" y="400" font-size="16" fill="#fff" font-weight="800">Renovado antes do prazo ✓</text>
+  </g>
+  <g transform="translate(70 130)"><path d="M190 120a110 110 0 1 1-33-78" stroke="#2E9F6B" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M170 0v52h-52" stroke="#2E9F6B" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="70" y="440" font-family="Manrope, Arial, sans-serif" font-size="44" font-weight="800" fill="#0F2742" letter-spacing="7">CICLO</text>
+</svg>

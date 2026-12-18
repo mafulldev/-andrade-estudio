@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da oficina · ESQUADRO (demonstração)</title>
+  <meta name="theme-color" content="#1F3D36">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="ap">
+  <div class="faixa-demo">
+    <p><b>ESQUADRO · demonstração.</b> Marcenaria Veio Claro, clientes e projetos fictícios. Nenhum e-mail é enviado.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="ap-topo">
+    <a class="logo logo--claro" href="app.html" aria-label="ESQUADRO, painel da oficina">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4v23h23" fill="none" stroke="#fff" stroke-width="5"/><path d="M11 21h6" stroke="#C98B4B" stroke-width="3"/></svg>
+      <b>ESQUADRO</b><small>Marcenaria Veio Claro</small>
+    </a>
+    <nav class="ap-abas" aria-label="Telas">
+      <button type="button" data-ir="projetos" aria-pressed="true">Projetos</button>
+      <button type="button" data-ir="corte" aria-pressed="false">Corte</button>
+      <button type="button" data-ir="resultado" aria-pressed="false">Peças refeitas</button>
+    </nav>
+  </header>
+
+  <main class="ap-main">
+    <section class="ap-numeros" data-numeros aria-label="Números"></section>
+
+    <section data-view="projetos" aria-label="Projetos">
+      <div class="ap-duas ap-duas--lista">
+        <div class="bloco"><div class="bloco__topo"><h2>Projetos em andamento</h2><p>Cada ambiente com a versão atual e a situação do aceite.</p></div><div data-lista></div></div>
+        <div class="bloco det" data-det aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section data-view="corte" hidden aria-label="Corte">
+      <div class="ap-duas ap-duas--lista">
+        <div class="bloco"><div class="bloco__topo"><h2>Fila da seccionadora</h2><p>Só aparece aqui o que tem aceite da versão atual.</p></div><div data-fila-corte></div><h3 class="h3">Travados</h3><ul class="travados" data-travados></ul></div>
+        <div class="bloco" data-plano aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section data-view="resultado" hidden aria-label="Peças refeitas">
+      <div class="ap-duas">
+        <div class="bloco"><div class="bloco__topo"><h2>Peças refeitas por versão errada</h2><p data-res-sub></p></div><div class="barras" data-barras></div><p class="legenda"><span class="sw sw--errada"></span> versão errada <span class="sw sw--outras"></span> outros motivos <span class="sw sw--inicio"></span> início do ESQUADRO</p><dl class="quebra" data-quebra></dl></div>
+        <div class="bloco">
+          <form class="det__form" data-refeita novalidate>
+            <h3>Registrar peça refeita</h3>
+            <div class="grade2">
+              <label class="campo"><span>Ambiente</span><select name="amb" data-amb-sel></select></label>
+              <label class="campo"><span>Peças</span><input name="qtd" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
+            </div>
+            <label class="campo"><span>Motivo</span><select name="motivo"></select></label>
+            <p class="erro" data-erro-ref hidden></p>
+            <button class="btn btn--sm">Registrar</button>
+          </form>
+          <h3 class="h3">Últimos registros</h3>
+          <ul class="hist" data-ultimas></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
