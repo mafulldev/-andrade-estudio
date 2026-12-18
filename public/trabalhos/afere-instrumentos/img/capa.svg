@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="AFERE: agenda de instrumentos calibrados com reservas, bloqueio de calibração e certificados">
+  <rect width="1200" height="750" fill="#F2F3F1"/>
+  <rect width="1200" height="110" fill="#1D232B"/>
+  <circle cx="90" cy="55" r="26" fill="#fff"/><path d="M75 61a15 15 0 0 1 30 0" fill="none" stroke="#1D232B" stroke-width="4"/><path d="M90 61l9-12" stroke="#E8743B" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="61" r="4" fill="#2F8F5B"/>
+  <text x="130" y="67" font-family="Arial, sans-serif" font-weight="800" font-size="32" letter-spacing="6" fill="#fff">AFERE</text>
+  <text x="1140" y="66" text-anchor="end" font-family="Arial, sans-serif" font-size="20" fill="#C9CFD5">Agenda de aluguel por calibração</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="60" y="150" width="1080" height="400" rx="14" fill="#fff"/>
+    <text x="92" y="200" font-size="24" font-weight="700" fill="#1D232B">Próximos 14 dias</text>
+    <g font-size="18" fill="#1D232B">
+      <text x="92" y="262">Megômetro 5 kV</text><text x="92" y="332">Câmera termográfica</text><text x="92" y="402">Analisador trifásico</text><text x="92" y="472">Luxímetro</text>
+    </g>
+    <g fill="#F1F3F2">
+      <rect x="350" y="236" width="760" height="40" rx="5"/><rect x="350" y="306" width="760" height="40" rx="5"/><rect x="350" y="376" width="760" height="40" rx="5"/><rect x="350" y="446" width="760" height="40" rx="5"/>
+    </g>
+    <rect x="460" y="236" width="220" height="40" rx="5" fill="#1F5F8B"/>
+    <rect x="514" y="306" width="220" height="40" rx="5" fill="#F2B48F" stroke="#E8743B" stroke-width="2"/>
+    <rect x="790" y="306" width="320" height="40" rx="5" fill="#F3C9C4"/>
+    <text x="950" y="332" text-anchor="middle" font-size="16" font-weight="700" fill="#8A3A12">certificado vencido</text>
+    <rect x="680" y="376" width="380" height="40" rx="5" fill="#1F5F8B"/>
+    <rect x="840" y="446" width="200" height="40" rx="5" fill="#59626C"/>
+    <text x="940" y="472" text-anchor="middle" font-size="16" fill="#fff">calibração</text>
+    <rect x="60" y="590" width="520" height="110" rx="14" fill="#1D232B"/>
+    <text x="92" y="638" font-size="20" fill="#C9CFD5">Pedidos atendidos no prazo</text>
+    <text x="92" y="682" font-size="40" font-weight="800" fill="#fff">97% em Campinas</text>
+    <rect x="620" y="590" width="520" height="110" rx="14" fill="#fff" stroke="#E8743B" stroke-width="3"/>
+    <text x="652" y="638" font-size="20" fill="#59626C">Sem oferta em Piracicaba</text>
+    <text x="652" y="682" font-size="26" font-weight="700" fill="#1D232B">Conciliação manual da região</text>
+  </g>
+</svg>

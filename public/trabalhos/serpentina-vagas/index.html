@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SERPENTINA · Vagas para técnicos de refrigeração, por certificação</title>
+  <meta name="description" content="Mural de vagas para técnicos de refrigeração e ar-condicionado em Campinas, filtrado por certificação e alimentado pelas turmas das escolas técnicas. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#14313F">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#teste">Pular para o pedido de teste</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="SERPENTINA, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#14313F"/><path d="M8 9h13a3.5 3.5 0 0 1 0 7H11a3.5 3.5 0 0 0 0 7h13" fill="none" stroke="#D2793A" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>SERPENTINA</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#como">Como funciona</a><a href="#turmas">Turmas</a><a href="#preco">Preço</a><a href="vagas.html">Sou técnico</a></nav>
+      <a class="btn btn--sm" href="app.html">Abrir o painel</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Para quem contrata técnico de refrigeração todo mês</p>
+          <h1 id="t-hero">Vaga de refrigeração que chega só a quem tem a certificação.</h1>
+          <p class="lead">Você marca NR-10, NR-35, câmara fria ou R-290. A vaga vai para os técnicos certos e para as turmas que estão formando, e some sozinha em 30 dias.</p>
+          <div class="hero__acoes"><a class="btn" href="app.html">Ver o painel do recrutador</a><a class="btn btn--sec" href="#teste">Testar 14 dias</a></div>
+          <ul class="fatos" data-fatos></ul>
+        </div>
+        <div class="mural-hero" aria-label="Vagas abertas agora no mural de Campinas">
+          <p class="mural-hero__topo"><b>Mural de Campinas</b><a href="vagas.html">ver todas</a></p>
+          <div data-hero></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="como" aria-labelledby="t-como">
+      <div class="wrap">
+        <p class="sobre">Como funciona</p>
+        <h2 id="t-como">Menos currículo para triar, mais técnico na entrevista.</h2>
+        <ol class="passos">
+          <li><b>Publique por certificação</b><span>A vaga pede NR-10 e câmara fria? Quem não tem vê o que falta antes de se candidatar.</span></li>
+          <li><b>O alerta avisa quem combina</b><span>Técnicos e alunos cadastram alerta por certificação. A turma que tem o perfil também recebe.</span></li>
+          <li><b>Candidatos em ordem</b><span>Quem tem todas as certificações vem primeiro, com a turma e a escola ao lado.</span></li>
+          <li><b>Expira em 30 dias</b><span>Vaga velha não fica no ar. Renove com um clique se ainda precisar.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao" id="turmas" aria-labelledby="t-turmas">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Começamos por uma cidade</p>
+          <h2 id="t-turmas">Campinas primeiro, com as turmas que estão formando.</h2>
+          <p class="lead">Mural com pouco candidato não serve a ninguém. Por isso abrimos uma cidade de cada vez, com escolas técnicas parceiras. Sorocaba e Ribeirão Preto estão em lista de espera.</p>
+        </div>
+        <ul class="turmas" data-turmas></ul>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="preco" aria-labelledby="t-preco">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Preço</p>
+          <h2 id="t-preco">R$ 290 por mês, com 3 vagas abertas ao mesmo tempo.</h2>
+          <ul class="lista-ok lista-ok--claro">
+            <li>Publicação por certificação e alerta para técnicos e turmas</li>
+            <li>Triagem com o que falta em cada candidato</li>
+            <li>Vaga em destaque: R$ 60 por vaga</li>
+            <li>Plano anual: R$ 2.900, dois meses sem custo</li>
+          </ul>
+        </div>
+        <form class="form" id="teste" data-teste novalidate>
+          <h3>Testar 14 dias</h3>
+          <label class="campo"><span>Empresa</span><input name="empresa" autocomplete="organization"></label>
+          <label class="campo"><span>Vagas por mês, em média</span><input name="vagas" type="number" min="1" inputmode="numeric"></label>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          <label class="aceite"><input type="checkbox" name="aceite"> <span>Aceito receber o acesso e o contato neste e-mail.</span></label>
+          <p class="erro" data-erro hidden></p>
+          <button class="btn">Começar o teste</button>
+          <div class="ok" data-ok hidden tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>SERPENTINA</b> · Rua Barão de Jaguara, Centro, Campinas · contato@serpentina.example</p>
+      <p>Empresas, escolas, turmas e vagas fictícias. Sistema de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="vagas.html">Mural</a><a href="app.html">Painel</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

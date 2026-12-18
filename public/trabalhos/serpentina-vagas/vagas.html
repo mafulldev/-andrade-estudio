@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vagas de refrigeração em Campinas · SERPENTINA (demonstração)</title>
+  <meta name="theme-color" content="#14313F">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="mu">
+  <div class="faixa-demo">
+    <p><b>Mural do técnico · demonstração.</b> Vagas e empresas fictícias. A candidatura e o alerta ficam só neste navegador.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><a href="app.html">Ver o painel</a></div>
+  </div>
+  <header class="mu-topo">
+    <div class="wrap mu-topo__in">
+      <a class="logo" href="vagas.html" aria-label="SERPENTINA, mural de vagas">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#14313F"/><path d="M8 9h13a3.5 3.5 0 0 1 0 7H11a3.5 3.5 0 0 0 0 7h13" fill="none" stroke="#D2793A" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>SERPENTINA</b><small>Vagas · Campinas e região</small>
+      </a>
+    </div>
+  </header>
+  <main class="wrap mu-main">
+    <div class="mu-cab">
+      <h1>Vagas de refrigeração e ar-condicionado em Campinas</h1>
+      <p class="lead">Cada vaga mostra as certificações que pede. Marque as suas e veja o que falta antes de se candidatar.</p>
+    </div>
+    <div class="mu-grade">
+      <div class="mu-lista">
+        <div class="filtro">
+          <label class="campo"><span>Buscar</span><input data-busca type="search" placeholder="Função, empresa ou bairro"></label>
+          <label class="campo"><span>Certificação</span><select data-cert><option value="">Todas</option></select></label>
+        </div>
+        <fieldset class="minhas"><legend>Minhas certificações</legend><div data-minhas></div></fieldset>
+        <p class="dica" data-contagem aria-live="polite"></p>
+        <div class="vagas" data-vagas></div>
+      </div>
+      <aside class="bloco alerta-box" aria-labelledby="t-alerta">
+        <div class="bloco__topo"><h2 id="t-alerta">Receber vagas por e-mail</h2><p>Quando sair vaga que pede uma das certificações marcadas, você recebe o aviso.</p></div>
+        <form class="alerta-form" data-alerta novalidate>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          <label class="campo"><span>Cidade</span><select name="cidade"><option value="">Escolha</option></select></label>
+          <p class="dica">O alerta usa as certificações marcadas em "Minhas certificações". Sem nenhuma marcada, você recebe todas as vagas da cidade.</p>
+          <p class="erro" data-erro-alerta hidden></p>
+          <button class="btn btn--sm">Criar alerta</button>
+          <div class="ok" data-ok-alerta hidden tabindex="-1"></div>
+        </form>
+      </aside>
+    </div>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/vagas.js"></script>
+</body>
+</html>

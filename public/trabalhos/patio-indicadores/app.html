@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da rede · PÁTIO (demonstração)</title>
+  <meta name="theme-color" content="#1B1E22">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="ap">
+  <div class="faixa-demo">
+    <p><b>PÁTIO · demonstração.</b> Rede Via Pesada, cinco unidades e ordens de serviço fictícias. Placas viram código na importação.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="ap-topo">
+    <a class="logo logo--claro" href="app.html" aria-label="PÁTIO, painel">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="#fff"/><rect x="7" y="9" width="6" height="16" fill="#C2412D"/><rect x="15" y="14" width="6" height="11" fill="#E39B2D"/><rect x="23" y="18" width="3" height="7" fill="#2F6B4F"/></svg>
+      <b>PÁTIO</b><small>Rede Via Pesada</small>
+    </a>
+    <nav class="ap-abas" aria-label="Telas">
+      <button type="button" data-ir="rede" aria-pressed="true">Rede no mês</button>
+      <button type="button" data-ir="coortes" aria-pressed="false">Coortes</button>
+      <button type="button" data-ir="importar" aria-pressed="false">Importar OS</button>
+      <button type="button" data-ir="relatorio" aria-pressed="false">Horas e relatório</button>
+    </nav>
+  </header>
+
+  <main class="ap-main">
+    <section class="ap-numeros" data-numeros aria-label="Números"></section>
+
+    <section data-view="rede" aria-label="Rede no mês">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Tempo médio por OS em cada unidade</h2><p>Unidade com menos de 30 OS no mês fica fora da comparação. Desvio medido contra a mediana das comparáveis.</p></div>
+        <div class="filtro"><label class="campo"><span>Mês</span><select data-mes></select></label></div>
+        <div data-barras></div>
+      </div>
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Onde está a espera</h2><p>Média de horas por OS, separada em peça e mão de obra.</p></div>
+        <div class="cards-un" data-cards></div>
+      </div>
+    </section>
+
+    <section data-view="coortes" hidden aria-label="Coortes">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Horas improdutivas por OS, mês a mês</h2><p>Espera por peça mais espera por mão de obra. A linha grossa marca a entrada do PÁTIO na rede; meses hachurados não têm base mínima.</p></div>
+        <div class="tabela-wrap"><table class="tabela coorte" data-coortes></table></div>
+      </div>
+    </section>
+
+    <section data-view="importar" hidden aria-label="Importar ordens de serviço">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Importar a planilha de uma oficina</h2><p>Colunas: os, unidade, tipo, entrada (dd/mm/aaaa), diagnostico_h, espera_peca_h, espera_mo_h, execucao_h e placa (opcional). Separador ; ou ,.</p></div>
+        <label class="campo"><span>Planilha (CSV)</span><textarea data-csv rows="8" spellcheck="false"></textarea></label>
+        <div class="acoes"><button type="button" class="btn btn--sm btn--sec" data-exemplo>Colar planilha de exemplo</button><button type="button" class="btn btn--sm" data-conferir>Conferir linhas</button></div>
+        <p class="erro" data-csv-erro hidden></p>
+        <div data-previa></div>
+      </div>
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Importações</h2></div>
+        <div class="tabela-wrap"><table class="tabela" data-importacoes></table></div>
+      </div>
+    </section>
+
+    <section data-view="relatorio" hidden aria-label="Horas recuperadas e relatório">
+      <div class="ap-duas">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Horas improdutivas recuperadas</h2><p>Média por OS nos 3 meses antes do PÁTIO contra os 3 meses depois, vezes as OS do período. Só conta unidade com base mínima nos dois lados.</p></div>
+          <div class="rec" data-rec></div>
+        </div>
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Relatório para a diretoria</h2><p>Sem cliente e sem placa. Os nomes das unidades podem virar letras.</p></div>
+          <label class="troca"><input type="checkbox" data-anon checked> Trocar o nome das unidades por letras</label>
+          <pre class="relatorio" data-relatorio></pre>
+          <div class="acoes"><button type="button" class="btn btn--sm" data-copiar>Copiar relatório</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

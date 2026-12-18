@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da locadora · AFERE (demonstração)</title>
+  <meta name="theme-color" content="#1D232B">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&family=Chivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="ap">
+  <div class="faixa-demo">
+    <p><b>Painel · demonstração.</b> MedeBem Locações é fictícia. Tudo fica só neste navegador.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><a href="buscar.html">Ver a busca do cliente</a><button type="button" class="link" data-restaurar>Restaurar demonstração</button></div>
+  </div>
+  <header class="ap-topo">
+    <div class="wrap ap-topo__in">
+      <a class="logo logo--claro" href="app.html" aria-label="AFERE, painel">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff"/><path d="M7 19a9 9 0 0 1 18 0" fill="none" stroke="#1D232B" stroke-width="2.5"/><path d="M16 19l5-7" stroke="#E8743B" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="19" r="2.5" fill="#2F8F5B"/></svg>
+        <b>AFERE</b><small>MedeBem Locações · Jardim Chapadão, Campinas</small>
+      </a>
+      <nav class="ap-abas" aria-label="Áreas do painel">
+        <button type="button" data-ir="agenda" aria-pressed="true">Agenda</button>
+        <button type="button" data-ir="pedidos" aria-pressed="false">Pedidos <span class="cont" data-cont-ped></span></button>
+        <button type="button" data-ir="conciliar" aria-pressed="false">Conciliação <span class="cont" data-cont-conc></span></button>
+        <button type="button" data-ir="prazo" aria-pressed="false">No prazo</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap ap-main">
+    <div class="ap-numeros" data-numeros></div>
+
+    <section data-view="agenda">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Agenda dos próximos 14 dias</h2><p>Uma linha por instrumento. A unidade com certificado vencendo some da busca antes da data.</p></div>
+        <div class="tabela-wrap"><table class="agenda" data-agenda></table></div>
+        <ul class="legenda"><li><i class="c-res"></i>Reservado ou em uso</li><li><i class="c-esp"></i>Aguardando sua confirmação</li><li><i class="c-blo"></i>Bloqueado</li><li><i class="c-ven"></i>Certificado vencido</li></ul>
+      </div>
+      <form class="bloco det__form" data-bloquear novalidate>
+        <div class="bloco__topo"><h2>Bloquear uma unidade</h2><p>Calibração, manutenção ou uso próprio. Bloqueio com "calibração" no motivo renova o certificado por um ano.</p></div>
+        <div class="grade-blo">
+          <label class="campo"><span>Instrumento</span><select name="unidade"><option value="">Escolha</option></select></label>
+          <label class="campo"><span>De</span><input name="ini" type="date"></label>
+          <label class="campo"><span>Até</span><input name="fim" type="date"></label>
+          <label class="campo"><span>Motivo</span><input name="motivo" placeholder="Ex.: calibração anual no laboratório"></label>
+        </div>
+        <p class="erro" data-erro-blo hidden></p>
+        <div class="acoes"><button class="btn btn--sm">Bloquear datas</button></div>
+      </form>
+    </section>
+
+    <section data-view="pedidos" hidden>
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Pedidos para os seus instrumentos</h2><p>Confirme em até 4 horas úteis. Recusa sempre com motivo: o pedido volta para a conciliação da região e o cliente não fica sem resposta.</p></div>
+        <div class="peds" data-pedidos></div>
+      </div>
+    </section>
+
+    <section data-view="conciliar" hidden>
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Conciliação manual por região</h2><p>Pedidos que nenhuma locadora da região atendeu. A equipe AFERE oferece uma unidade de outra região, com o frete combinado, ou registra o pedido como perdido.</p></div>
+        <div class="peds" data-conc></div>
+      </div>
+    </section>
+
+    <section data-view="prazo" hidden>
+      <div class="ap-duas">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Pedidos atendidos dentro do prazo, por região</h2><p>Últimos 60 dias. Pedido perdido por falta de instrumento conta como fora do prazo.</p></div>
+          <div class="tabela-wrap"><table class="tabela" data-regioes></table></div>
+        </div>
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Onde falta oferta</h2><p>Região com pedido perdido e pouca oferta é onde a AFERE procura locadora nova antes de vender lá.</p></div>
+          <div data-falta></div>
+          <div class="interm"><p><b>Pagamento intermediado (opcional)</b></p><p>A AFERE recebe do cliente, segura até a devolução conferida e repassa em 2 dias úteis. Comissão de 6% só nos aluguéis que passam por aqui.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

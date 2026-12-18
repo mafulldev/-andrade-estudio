@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFERE · Aluguel de instrumentos calibrados, com agenda por certificado</title>
+  <meta name="description" content="Locadoras de instrumentos de medição publicam a agenda de cada unidade; quem precisa só vê o que está livre e calibrado até a devolução. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#1D232B">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&family=Chivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#teste">Pular para o pedido de teste</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="AFERE, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1D232B"/><path d="M7 19a9 9 0 0 1 18 0" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M16 19l5-7" stroke="#E8743B" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="19" r="2.5" fill="#2F8F5B"/></svg>
+        <b>AFERE</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#regra">A regra</a><a href="#regioes">Regiões</a><a href="#preco">Preço</a><a href="buscar.html">Preciso alugar</a></nav>
+      <a class="btn btn--sm" href="app.html">Abrir o painel</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Para locadoras de instrumentos de medição</p>
+          <h1 id="t-hero">O laboratório para de ligar para cinco locadoras. Ele vê a sua agenda.</h1>
+          <p class="lead">Cada megômetro, termovisor ou analisador tem agenda própria. Quem procura só vê a unidade livre nas datas e com certificado de calibração válido até a devolução.</p>
+          <div class="hero__acoes"><a class="btn" href="buscar.html">Fazer uma busca de exemplo</a><a class="btn btn--sec" href="#teste">Pedir 30 dias de teste</a></div>
+          <ul class="fatos" data-fatos></ul>
+        </div>
+        <div class="busca-hero" aria-label="Exemplo de busca">
+          <p class="busca-hero__topo" data-hero-topo></p>
+          <div data-hero></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="regra" aria-labelledby="t-regra">
+      <div class="wrap">
+        <p class="sobre">A regra que importa</p>
+        <h2 id="t-regra">Certificado que vence no meio do aluguel não aparece na busca.</h2>
+        <ul class="tres">
+          <li><b>Agenda por unidade</b><span>Reserva, uso e bloqueio para calibração na mesma linha do tempo de cada instrumento.</span></li>
+          <li><b>Calibração antes do aluguel</b><span>Se o certificado vence antes da devolução, a unidade sai do resultado com o motivo escrito.</span></li>
+          <li><b>Pedido sem oferta não some</b><span>Vai para a conciliação da região: alguém da AFERE procura em locadora vizinha e oferece com o frete.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao" id="regioes" aria-labelledby="t-reg">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Por região</p>
+          <h2 id="t-reg">Onde ainda falta instrumento, a conciliação é feita à mão.</h2>
+          <p class="lead">Mercado com pouca oferta perde o cliente na primeira busca vazia. Por isso cada pedido sem resposta é tratado por uma pessoa, até a região ter locadoras suficientes.</p>
+        </div>
+        <div class="tabela-wrap"><table class="tabela tabela--site" data-regioes></table></div>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="preco" aria-labelledby="t-preco">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Preço</p>
+          <h2 id="t-preco">R$ 350 por mês para a locadora, sem comissão sobre o aluguel.</h2>
+          <ul class="lista-ok lista-ok--claro">
+            <li>Catálogo e agenda de todos os instrumentos</li>
+            <li>Pedidos com data de retirada e certificado conferido</li>
+            <li>Comissão só se você quiser o pagamento intermediado pela AFERE</li>
+          </ul>
+        </div>
+        <form class="form" id="teste" data-teste novalidate>
+          <h3>Pedir 30 dias de teste</h3>
+          <label class="campo"><span>Locadora</span><input name="locadora" autocomplete="organization"></label>
+          <div class="grade2"><label class="campo"><span>Região</span><select name="regiao"><option value="">Escolha</option></select></label><label class="campo"><span>Instrumentos</span><input name="instrumentos" type="number" min="1" inputmode="numeric"></label></div>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          <label class="aceite"><input type="checkbox" name="aceite"> <span>Aceito receber o acesso e o contato neste e-mail.</span></label>
+          <p class="erro" data-erro hidden></p>
+          <button class="btn">Pedir o teste</button>
+          <div class="ok" data-ok hidden tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>AFERE</b> · Avenida José de Souza Campos, Cambuí, Campinas · contato@afere.example</p>
+      <p>Locadoras, instrumentos, certificados e pedidos fictícios. Sistema de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="buscar.html">Buscar</a><a href="app.html">Painel</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

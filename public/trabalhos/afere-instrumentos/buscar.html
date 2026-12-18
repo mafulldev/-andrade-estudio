@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alugar instrumento calibrado · AFERE (demonstração)</title>
+  <meta name="theme-color" content="#1D232B">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&family=Chivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="bu">
+  <div class="faixa-demo">
+    <p><b>Busca do cliente · demonstração.</b> Locadoras e instrumentos fictícios. O pedido fica só neste navegador; nada é pago.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><a href="app.html">Ver o painel</a></div>
+  </div>
+  <header class="mu-topo">
+    <div class="wrap mu-topo__in">
+      <a class="logo" href="buscar.html" aria-label="AFERE, busca">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1D232B"/><path d="M7 19a9 9 0 0 1 18 0" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M16 19l5-7" stroke="#E8743B" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="19" r="2.5" fill="#2F8F5B"/></svg>
+        <b>AFERE</b><small>Aluguel de instrumentos calibrados</small>
+      </a>
+    </div>
+  </header>
+  <main class="wrap mu-main">
+    <div class="mu-cab">
+      <h1>Alugar um instrumento calibrado</h1>
+      <p class="lead">Diga o instrumento, a região e as datas. Aparecem só as unidades livres e com certificado válido até a devolução.</p>
+    </div>
+    <form class="bloco busca" data-busca novalidate>
+      <label class="campo"><span>Instrumento</span><select name="tipo"><option value="">Escolha</option></select></label>
+      <label class="campo"><span>Região de retirada</span><select name="regiao"><option value="">Escolha</option></select></label>
+      <label class="campo"><span>Retirada</span><input name="ini" type="date"></label>
+      <label class="campo"><span>Devolução</span><input name="fim" type="date"></label>
+      <button class="btn">Buscar</button>
+      <p class="erro" data-erro-busca hidden></p>
+    </form>
+    <div data-resultados aria-live="polite"></div>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/buscar.js"></script>
+</body>
+</html>

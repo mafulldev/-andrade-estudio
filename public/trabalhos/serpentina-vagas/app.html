@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do recrutador · SERPENTINA (demonstração)</title>
+  <meta name="theme-color" content="#14313F">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="ap">
+  <div class="faixa-demo">
+    <p><b>SERPENTINA · demonstração.</b> Climatiza Bandeirantes, vagas, escolas e candidatos fictícios. Nenhum alerta sai deste navegador.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><a href="vagas.html">Ver o mural</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="ap-topo">
+    <a class="logo logo--claro" href="app.html" aria-label="SERPENTINA, painel">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#fff"/><path d="M8 9h13a3.5 3.5 0 0 1 0 7H11a3.5 3.5 0 0 0 0 7h13" fill="none" stroke="#D2793A" stroke-width="3" stroke-linecap="round"/></svg>
+      <b>SERPENTINA</b><small>Climatiza Bandeirantes</small>
+    </a>
+    <nav class="ap-abas" aria-label="Telas">
+      <button type="button" data-ir="vagas" aria-pressed="true">Minhas vagas</button>
+      <button type="button" data-ir="candidatos" aria-pressed="false">Candidatos</button>
+      <button type="button" data-ir="base" aria-pressed="false">Turmas e cidades</button>
+      <button type="button" data-ir="resultado" aria-pressed="false">Resultado</button>
+    </nav>
+  </header>
+
+  <main class="ap-main">
+    <section class="ap-numeros" data-numeros aria-label="Números"></section>
+
+    <section data-view="vagas" aria-label="Minhas vagas">
+      <div class="ap-duas">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Vagas da empresa</h2><p data-limite></p></div>
+          <ul class="minhas-vagas" data-minhas-vagas></ul>
+        </div>
+        <form class="bloco" data-publicar novalidate>
+          <div class="bloco__topo"><h2>Publicar vaga</h2><p>Fica no ar por 30 dias e expira sozinha.</p></div>
+          <label class="campo"><span>Título</span><input name="titulo" placeholder="Ex.: Técnico de câmara fria"></label>
+          <fieldset class="minhas"><legend>Certificações exigidas</legend><div data-certs-pub></div></fieldset>
+          <div class="grade2"><label class="campo"><span>Salário de (R$)</span><input name="min" type="number" min="0" step="100" inputmode="numeric"></label><label class="campo"><span>até (R$)</span><input name="max" type="number" min="0" step="100" inputmode="numeric"></label></div>
+          <div class="grade2"><label class="campo"><span>Cidade</span><select name="cidade"></select></label><label class="campo"><span>Turno</span><select name="turno"><option>Comercial</option><option>Noturno</option><option>Escala 12x36</option></select></label></div>
+          <label class="aceite"><input type="checkbox" name="destaque"> <span>Destacar no topo do mural (R$ 60)</span></label>
+          <p class="erro" data-erro-pub hidden></p>
+          <button class="btn btn--sm">Publicar</button>
+        </form>
+      </div>
+    </section>
+
+    <section data-view="candidatos" hidden aria-label="Candidatos">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Candidatos por vaga</h2><p>Quem tem todas as certificações vem primeiro. O motivo da recusa volta para a escola da turma.</p></div>
+        <label class="campo campo--curto"><span>Vaga</span><select data-vaga-sel></select></label>
+        <ul class="cands" data-cands></ul>
+      </div>
+    </section>
+
+    <section data-view="base" hidden aria-label="Turmas e cidades">
+      <div class="ap-duas">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Cidades</h2><p>Uma cidade só abre quando tem turma parceira formando técnicos. Antes disso, fica em lista de espera.</p></div>
+          <ul class="cidades" data-cidades></ul>
+        </div>
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Turmas parceiras</h2><p>De onde vêm os candidatos e quantos chegam à entrevista.</p></div>
+          <div class="tabela-wrap"><table class="tabela" data-turmas></table></div>
+        </div>
+      </div>
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Alertas disparados</h2><p>Simulação: mostra quantos alertas e quais turmas receberiam cada vaga publicada.</p></div>
+        <ul class="disparos" data-disparos></ul>
+      </div>
+    </section>
+
+    <section data-view="resultado" hidden aria-label="Resultado">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Entrevistas por vaga paga</h2><p>O número que diz se o plano vale os R$ 290: quantos técnicos chegaram à entrevista em cada vaga publicada.</p></div>
+        <div class="tabela-wrap"><table class="tabela" data-resultado></table></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

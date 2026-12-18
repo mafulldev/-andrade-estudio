@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MESA · Clube de revisão de escopo para orçamentistas industriais</title>
+  <meta name="description" content="Toda quinta, um caso fictício de orçamento industrial revisado em par por orçamentistas de várias empresas, com moderador em rodízio. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#1E2B24">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#entrar">Pular para entrar no clube</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="MESA, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="14" fill="#1E2B24"/><rect x="8" y="13" width="16" height="4" rx="1" fill="#C9A227"/><path d="M10 17v7M22 17v7" stroke="#C9A227" stroke-width="2.5"/></svg>
+        <b>MESA</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#encontro">O encontro</a><a href="#rodizio">Moderação</a><a href="#preco">Preço</a></nav>
+      <a class="btn btn--sm" href="app.html">Abrir a área do membro</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Clube técnico para orçamentistas industriais</p>
+          <h1 id="t-hero">Toda quinta, um orçamento fictício revisado por colegas de outras empresas.</h1>
+          <p class="lead">Você monta o escopo do caso antes, em casa. Na mesa, 90 minutos de revisão em par mostram o que ficou de fora. Ninguém traz dado de cliente.</p>
+          <div class="hero__acoes"><a class="btn" href="#entrar">Entrar no clube</a><a class="btn btn--sec" href="app.html">Ver a área do membro</a></div>
+          <ul class="fatos" data-fatos></ul>
+        </div>
+        <div class="caso-hero" data-hero aria-label="Próximo encontro"></div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="encontro" aria-labelledby="t-enc">
+      <div class="wrap">
+        <p class="sobre">Como é um encontro</p>
+        <h2 id="t-enc">Os itens que mais escapam aparecem quando outra pessoa lê o seu escopo.</h2>
+        <div class="duas duas--meio">
+          <ol class="passos">
+            <li><b>Segunda: o caso chega</b><span>Uma obra ou troca de equipamento inventada, com o que o cliente pediu e as restrições.</span></li>
+            <li><b>Até quinta: seu escopo</b><span>Você marca o que entra no orçamento, sem ver a resposta de ninguém.</span></li>
+            <li><b>Quinta, 19h: a mesa</b><span>Em duplas, cada um lê o escopo do outro. O moderador fecha com a lista do que escapou.</span></li>
+          </ol>
+          <div class="esquecidos">
+            <h3>O que mais escapou nos últimos casos</h3>
+            <ul data-esquecidos></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="rodizio" aria-labelledby="t-rod">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Moderação em rodízio</p>
+          <h2 id="t-rod">Seis moderadores pagos se revezam. O clube não depende de uma pessoa.</h2>
+          <p class="lead">Ninguém modera duas semanas seguidas e cada moderação tem cachê. Quando um moderador falta, outro do rodízio assume.</p>
+        </div>
+        <ul class="mods" data-mods></ul>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="preco" aria-labelledby="t-preco">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Preço</p>
+          <h2 id="t-preco">R$ 119 por mês, quatro encontros e o arquivo de casos.</h2>
+          <ul class="lista-ok lista-ok--claro">
+            <li>Mesa de até 14 pessoas por encontro, em vídeo</li>
+            <li>Arquivo com os casos e o que mais escapou em cada um</li>
+            <li data-patro></li>
+          </ul>
+        </div>
+        <form class="form" id="entrar" data-entrar novalidate>
+          <h3>Entrar no clube</h3>
+          <label class="campo"><span>Nome</span><input name="nome" autocomplete="name"></label>
+          <label class="campo"><span>Sua área</span><select name="area"><option value="">Escolha</option></select></label>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          <label class="aceite"><input type="checkbox" name="aceite"> <span>Concordo em não levar dado de cliente para a mesa e em revisar o escopo de um colega por encontro.</span></label>
+          <p class="erro" data-erro hidden></p>
+          <button class="btn">Quero entrar</button>
+          <div class="ok" data-ok hidden tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>MESA</b> · Rua Conceição, Cambuí, Campinas · contato@mesa.example</p>
+      <p>Membros, casos e encontros fictícios. Sistema de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="app.html">Área do membro</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

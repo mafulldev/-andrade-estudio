@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PÁTIO · Tempo parado por unidade para redes de oficinas de frota</title>
+  <meta name="description" content="Painel que separa espera por peça e por mão de obra em cada unidade da rede, compara só quem tem base mínima e não expõe clientes. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#1B1E22">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#teste">Pular para o pedido de teste</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="PÁTIO, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="#1B1E22"/><rect x="7" y="9" width="6" height="16" fill="#C62D2D"/><rect x="15" y="14" width="6" height="11" fill="#E39B2D"/><rect x="23" y="18" width="3" height="7" fill="#3E7C5A"/></svg>
+        <b>PÁTIO</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#separa">O que separa</a><a href="#base">Base mínima</a><a href="#preco">Preço</a></nav>
+      <a class="btn btn--sm" href="app.html">Abrir o painel</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Para gestores de redes de oficinas de frota</p>
+          <h1 id="t-hero">Quanto tempo o caminhão fica parado em cada unidade, e por quê.</h1>
+          <p class="lead">O PÁTIO lê a planilha de ordens de serviço de cada oficina e separa o tempo em diagnóstico, espera por peça, espera por mão de obra e execução. A unidade fora da curva aparece com a causa.</p>
+          <div class="hero__acoes"><a class="btn" href="app.html">Ver o painel da rede de exemplo</a><a class="btn btn--sec" href="#teste">Pedir 30 dias de teste</a></div>
+          <ul class="fatos" data-fatos></ul>
+        </div>
+        <div class="cartao-hero" data-hero aria-label="Tempo parado por unidade no mês, rede fictícia"></div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="separa" aria-labelledby="t-sep">
+      <div class="wrap">
+        <p class="sobre">O que separa</p>
+        <h2 id="t-sep">Esperar peça e esperar mecânico pedem remédios diferentes.</h2>
+        <ul class="quatro">
+          <li><i class="s-diag"></i><b>Diagnóstico</b><span>Da entrada até saber o defeito.</span></li>
+          <li><i class="s-peca"></i><b>Espera por peça</b><span>Do pedido ao fornecedor até a peça chegar no box. Pede estoque e compras.</span></li>
+          <li><i class="s-mo"></i><b>Espera por mão de obra</b><span>Peça na mão e ninguém livre. Pede escala e turno.</span></li>
+          <li><i class="s-exec"></i><b>Execução</b><span>O serviço em si, que só muda com treino e ferramenta.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao" id="base" aria-labelledby="t-base">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Base mínima e sigilo</p>
+          <h2 id="t-base">Unidade com menos de 30 OS no mês não entra na comparação.</h2>
+          <p class="lead">Com dez ordens de serviço, um motor fundido distorce a média e a unidade vira vilã sem ser. Ela continua no painel, marcada como fora da comparação.</p>
+        </div>
+        <ul class="lista-ok">
+          <li>Placa vira um código na importação; o painel nunca mostra cliente</li>
+          <li>Relatório para a diretoria pode trocar o nome das unidades por letras</li>
+          <li>Mediana em vez de média para o tempo parado</li>
+          <li>Planilha conferida linha a linha antes de entrar</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="preco" aria-labelledby="t-preco">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Preço</p>
+          <h2 id="t-preco">R$ 590 por mês para a rede inteira.</h2>
+          <ul class="lista-ok lista-ok--claro">
+            <li>Importação por planilha, sem trocar o sistema das oficinas</li>
+            <li>Painel do mês, coortes e horas recuperadas</li>
+            <li>Relatório com unidades anônimas para a diretoria</li>
+          </ul>
+        </div>
+        <form class="form" id="teste" data-teste novalidate>
+          <h3>Pedir 30 dias de teste</h3>
+          <label class="campo"><span>Nome da rede</span><input name="rede" autocomplete="organization"></label>
+          <label class="campo"><span>Quantas unidades</span><input name="unidades" type="number" min="1" inputmode="numeric"></label>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          <label class="aceite"><input type="checkbox" name="aceite"> <span>Aceito receber o acesso e o contato neste e-mail.</span></label>
+          <p class="erro" data-erro hidden></p>
+          <button class="btn">Pedir o teste</button>
+          <div class="ok" data-ok hidden tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>PÁTIO</b> · Avenida Brasil, Jardim Chapadão, Campinas · contato@patio.example</p>
+      <p>Rede, unidades e ordens de serviço fictícias. Sistema de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="app.html">Painel</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
