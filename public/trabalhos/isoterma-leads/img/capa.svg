@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#EEF5F7"/>
+  <rect x="380" y="0" width="420" height="500" fill="#DCEBF0"/>
+  <g transform="translate(0 40)">
+    <path d="M380 360 L800 300 L800 420 L380 420 Z" fill="#B9D3DC"/>
+    <path d="M380 360 L800 300" stroke="#F2C230" stroke-width="10"/>
+    <path d="M380 392 L800 340" stroke="#F2C230" stroke-width="4" stroke-dasharray="26 16"/>
+  </g>
+  <rect x="420" y="70" width="320" height="236" rx="12" fill="#fff" stroke="#CFDFE5" stroke-width="2"/>
+  <g font-family="'Public Sans', sans-serif">
+    <text x="444" y="104" font-size="14" font-weight="700" fill="#0E2A36">IS-3141</text>
+    <rect x="610" y="88" width="108" height="24" rx="12" fill="#D6F0E2"/><text x="664" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#165C3B">8 pts</text>
+    <text x="444" y="140" font-family="'Sora', sans-serif" font-size="19" font-weight="700" fill="#0E2A36">Congelados · 140 m²</text>
+    <text x="444" y="164" font-size="14" fill="#4F6470">Frigorífico · Campinas · reforma</text>
+    <circle cx="452" cy="196" r="9" fill="#1E7A50"/><text x="470" y="201" font-size="13.5" fill="#0E2A36">E-mail confirmado</text>
+    <circle cx="452" cy="226" r="9" fill="#1E7A50"/><text x="470" y="231" font-size="13.5" fill="#0E2A36">Autorização registrada</text>
+    <circle cx="452" cy="256" r="9" fill="#1E7A50"/><text x="470" y="261" font-size="13.5" fill="#0E2A36">Sem pedido repetido</text>
+  </g>
+  <rect x="70" y="150" width="150" height="150" rx="28" fill="#0E2A36"/>
+  <path d="M145 172v106M99 198.5l92 53M99 251.5l92-53" stroke="#F2C230" stroke-width="13" stroke-linecap="round"/>
+  <text x="70" y="400" font-family="'Sora', sans-serif" font-size="44" font-weight="800" fill="#0E2A36" letter-spacing="4">ISOTERMA</text>
+</svg>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca · MOLDE (demonstração)</title>
+  <meta name="theme-color" content="#1E2A38">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="ap">
+  <div class="faixa-demo">
+    <p><b>MOLDE · demonstração.</b> Licença de Ricardo Alves Instalações, clientes e preços fictícios. Nada é enviado de verdade.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="ap-topo">
+    <a class="logo logo--claro" href="app.html" aria-label="MOLDE, biblioteca">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="3" width="20" height="26" rx="2" fill="#fff"/><rect x="9" y="8" width="18" height="21" rx="2" fill="#E4572E"/><path d="M13 15h10M13 19h10M13 23h6" stroke="#fff" stroke-width="2"/></svg>
+      <b>MOLDE</b><small>Ricardo Alves Instalações</small>
+    </a>
+    <nav class="ap-abas" aria-label="Telas">
+      <button type="button" data-ir="biblioteca" aria-pressed="true">Biblioteca</button>
+      <button type="button" data-ir="montar" aria-pressed="false">Montar proposta</button>
+      <button type="button" data-ir="propostas" aria-pressed="false">Propostas</button>
+      <button type="button" data-ir="licenca" aria-pressed="false">Licença e uso</button>
+    </nav>
+  </header>
+
+  <main class="ap-main">
+    <section class="ap-numeros" data-numeros aria-label="Números"></section>
+
+    <section data-view="biblioteca" aria-label="Biblioteca">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Modelos da sua licença</h2><p>Escolha um modelo para montar a proposta. "Revisado" marca o que mudou desde a sua última visita.</p></div>
+        <div class="chips" role="group" aria-label="Filtrar por ofício" data-chips></div>
+        <ul class="bib" data-bib></ul>
+      </div>
+    </section>
+
+    <section data-view="montar" hidden aria-label="Montar proposta">
+      <div data-montar-vazio class="bloco vazio"><p>Escolha um modelo na biblioteca para começar.</p><button type="button" class="btn btn--sm" data-ir="biblioteca">Ir para a biblioteca</button></div>
+      <div class="montar" data-montar hidden>
+        <div class="bloco">
+          <div class="bloco__topo"><h2 data-m-titulo></h2><p data-m-rev></p></div>
+          <div class="grade2">
+            <label class="campo"><span>Cliente</span><input data-f="cliente" autocomplete="off"></label>
+            <label class="campo"><span>Bairro</span><input data-f="bairro" autocomplete="off"></label>
+          </div>
+          <div class="itens-ed" data-itens></div>
+          <button type="button" class="link" data-add-item>+ Incluir item avulso</button>
+          <details class="cond-ed"><summary>Prazo, garantia e pagamento</summary>
+            <label class="campo"><span>Prazo</span><input data-c="prazo"></label>
+            <label class="campo"><span>Garantia</span><input data-c="garantia"></label>
+            <label class="campo"><span>Pagamento</span><input data-c="pagamento"></label>
+          </details>
+          <p class="erro" data-m-erro hidden></p>
+          <div class="acoes"><button type="button" class="btn btn--sm" data-salvar="enviada">Enviar ao cliente</button><button type="button" class="btn btn--sm btn--sec" data-salvar="rascunho">Salvar rascunho</button></div>
+        </div>
+        <div class="previa" data-previa aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section data-view="propostas" hidden aria-label="Propostas">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Propostas</h2><p>Marque o que o cliente respondeu. "Usar de novo" abre uma cópia sem o nome do cliente, na revisão atual do modelo.</p></div>
+        <div class="chips" role="group" aria-label="Filtrar por situação" data-chips-st></div>
+        <ul class="props" data-props></ul>
+      </div>
+    </section>
+
+    <section data-view="licenca" hidden aria-label="Licença e uso">
+      <div class="ap-duas">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Modelos que voltam a ser usados</h2><p>O indicador do produto: modelos usados duas vezes ou mais nos últimos 30 dias.</p></div>
+          <div data-reuso></div>
+        </div>
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Licença <span data-lic-id></span></h2><p data-lic-sub></p></div>
+          <ul class="assentos" data-assentos></ul>
+          <form class="det__form" data-assento novalidate>
+            <label class="campo"><span>Incluir pessoa na licença</span><input name="nome" placeholder="Nome de quem vai usar"></label>
+            <p class="erro" data-erro-ass hidden></p>
+            <button class="btn btn--sm">Incluir</button>
+          </form>
+          <h3 class="sub">Folhas entregues</h3>
+          <p class="dica">Cada PDF e link sai com o número da licença no rodapé.</p>
+          <ul class="downloads" data-downloads></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

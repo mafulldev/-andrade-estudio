@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOLDE · Modelos de proposta para instaladores que orçam em campo</title>
+  <meta name="description" content="Biblioteca de propostas para climatização, elétrica, segurança, hidráulica e aquecimento solar: ajuste no celular e entregue com o seu nome. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#1E2A38">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#teste">Pular para o pedido de teste</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="MOLDE, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="3" width="20" height="26" rx="2" fill="#1E2A38"/><rect x="9" y="8" width="18" height="21" rx="2" fill="#E4572E"/><path d="M13 15h10M13 19h10M13 23h6" stroke="#fff" stroke-width="2"/></svg>
+        <b>MOLDE</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#modelos">Modelos</a><a href="#revisoes">Revisões</a><a href="#preco">Preço</a></nav>
+      <a class="btn btn--sm" href="app.html">Abrir a biblioteca</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Para instaladores que orçam na casa do cliente</p>
+          <h1 id="t-hero">Proposta pronta no celular, com o seu nome, antes de sair da visita.</h1>
+          <p class="lead">Modelos de proposta escritos por ofício, com itens, preços de referência, prazo, garantia e forma de pagamento. Você ajusta o que mudou na obra e manda o link ou o PDF.</p>
+          <div class="hero__acoes"><a class="btn" href="app.html">Montar uma proposta de exemplo</a><a class="btn btn--sec" href="#teste">Pedir 14 dias de teste</a></div>
+          <ul class="fatos" data-fatos></ul>
+        </div>
+        <div class="hero__folha" data-hero></div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="modelos" aria-labelledby="t-modelos">
+      <div class="wrap">
+        <p class="sobre">Modelos</p>
+        <h2 id="t-modelos">Oito modelos em cinco ofícios, cada um com a data da última revisão.</h2>
+        <ul class="modelos" data-modelos></ul>
+      </div>
+    </section>
+
+    <section class="secao" id="revisoes" aria-labelledby="t-rev">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Revisões</p>
+          <h2 id="t-rev">Quando a norma ou o preço do cobre muda, o modelo muda e diz o que mudou.</h2>
+          <p class="lead">Cada revisão aparece na biblioteca com uma linha explicando a troca. Quem compra o pacote avulso fica com a revisão do dia da compra; quem assina recebe as próximas.</p>
+        </div>
+        <ul class="passos">
+          <li><b>1. Escolha o modelo</b><span>Filtre pelo ofício. O modelo já traz os itens fixos e os opcionais desligados.</span></li>
+          <li><b>2. Ajuste na visita</b><span>Metros de tubulação, quantidade de câmeras, preço do seu fornecedor. O total muda na hora.</span></li>
+          <li><b>3. Entregue com a sua marca</b><span>Link ou PDF com o nome da sua empresa. O rodapé leva o número da licença.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="preco" aria-labelledby="t-preco">
+      <div class="wrap">
+        <p class="sobre">Preço</p>
+        <h2 id="t-preco">Assinatura de R$ 59 por mês com todas as revisões.</h2>
+        <div class="planos">
+          <div class="plano"><p class="plano__nome">Pacote avulso</p><p class="plano__preco">R$ 149 <small>uma vez</small></p><p>Os modelos de um ofício na revisão do dia. Sem atualizações.</p></div>
+          <div class="plano plano--destaque"><p class="plano__nome">Assinatura</p><p class="plano__preco">R$ 59 <small>por mês</small></p><p>Todos os ofícios, todas as revisões, propostas ilimitadas.</p></div>
+          <div class="plano"><p class="plano__nome">Equipe</p><p class="plano__preco">+ R$ 25 <small>por pessoa</small></p><p>Até 3 pessoas na mesma licença, com as propostas de todos num lugar só.</p></div>
+        </div>
+        <form class="form" id="teste" data-teste novalidate>
+          <h3>Pedir 14 dias de teste</h3>
+          <div class="form__grade">
+            <label class="campo"><span>Seu ofício</span><select name="oficio"><option value="">Escolha</option></select></label>
+            <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name"></label>
+            <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          </div>
+          <label class="aceite"><input type="checkbox" name="aceite"> <span>Aceito receber o acesso e o contato neste e-mail.</span></label>
+          <p class="erro" data-erro hidden></p>
+          <button class="btn">Pedir o teste</button>
+          <div class="ok" data-ok hidden tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>MOLDE</b> · Rua Dom Barreto, Centro, Sumaré · contato@molde.example</p>
+      <p>Produto, licença e clientes fictícios. Sistema de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="app.html">Biblioteca</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

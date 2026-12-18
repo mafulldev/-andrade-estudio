@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISOTERMA · Pedidos exclusivos de piso para câmara fria, por território</title>
+  <meta name="description" content="Para aplicadores de piso industrial: pedidos de câmara fria com autorização registrada, e-mail confirmado e sem duplicados, só para você no seu território. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#0E2A36">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#reserva">Pular para a reserva de território</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="ISOTERMA, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#0E2A36"/><path d="M16 7v18M8.2 11.5l15.6 9M8.2 20.5l15.6-9" stroke="#F2C230" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <b>ISOTERMA</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#territorios">Territórios</a><a href="#triagem">Triagem</a><a href="#preco">Preço</a></nav>
+      <a class="btn btn--sm" href="app.html">Abrir o painel</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Para aplicadores de piso industrial</p>
+          <h1 id="t-hero">Pedidos de piso para câmara fria que só chegam a você no seu território.</h1>
+          <p class="lead">Quem precisa do piso descreve a obra e autoriza o contato. A gente confirma o e-mail, pontua a intenção de compra, barra pedido repetido e manda para um único aplicador da região, dentro da cota do mês.</p>
+          <div class="hero__acoes"><a class="btn" href="#reserva">Reservar um território</a><a class="btn btn--sec" href="pedido.html">Ver o formulário do cliente</a></div>
+          <ul class="fatos" data-fatos></ul>
+        </div>
+        <div class="hero__vis" data-hero aria-label="Exemplo de pedido triado, fictício"></div>
+      </div>
+    </section>
+
+    <section class="secao secao--gelo" id="territorios" aria-labelledby="t-terr">
+      <div class="wrap">
+        <p class="sobre">Territórios</p>
+        <h2 id="t-terr">Um aplicador por região. Quando o território tem dono, o pedido não vai para mais ninguém.</h2>
+        <ul class="terrs" data-terrs></ul>
+      </div>
+    </section>
+
+    <section class="secao" id="triagem" aria-labelledby="t-tri">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Triagem</p>
+          <h2 id="t-tri">Critérios de crédito antes de o pedido sair daqui.</h2>
+          <p class="lead">Pedido "só pesquisando preço" ou de 15 m² não vira cobrança. E se o cliente não responder em três tentativas, o pedido volta como crédito na sua cota.</p>
+        </div>
+        <ul class="criterios">
+          <li><b>+2</b><span>Área de 50 m² ou mais</span></li>
+          <li><b>+2</b><span>Obra em até 3 meses</span></li>
+          <li><b>+2</b><span>E-mail confirmado com código</span></li>
+          <li><b>+1</b><span>Tem projeto de refrigeração</span></li>
+          <li><b>+1</b><span>Empresa informada · câmara de congelados</span></li>
+          <li class="neg"><b>−3</b><span>Só pesquisando preço</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="preco" aria-labelledby="t-preco">
+      <div class="wrap duas">
+        <div>
+          <p class="sobre">Preço</p>
+          <h2 id="t-preco">R$ 780 por mês por território, com até 6 pedidos triados.</h2>
+          <ul class="lista-ok">
+            <li>Pedido extra no mês: R$ 90, só se você pedir</li>
+            <li>Cliente que não responde volta como crédito</li>
+            <li>Autorização do cliente registrada em cada pedido</li>
+            <li>Painel com pedidos aceitos e margem por obra</li>
+          </ul>
+        </div>
+        <form class="form" id="reserva" data-reserva novalidate>
+          <h3>Reservar um território</h3>
+          <label class="campo"><span>Empresa aplicadora</span><input name="empresa" autocomplete="organization"></label>
+          <label class="campo"><span>Território</span><select name="territorio"><option value="">Escolha</option></select></label>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          <label class="aceite"><input type="checkbox" name="aceite"> <span>Aceito receber a proposta e o contato neste e-mail.</span></label>
+          <p class="erro" data-erro hidden></p>
+          <button class="btn">Reservar</button>
+          <div class="ok" data-ok hidden tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>ISOTERMA</b> · Avenida Brasil, Jardim Guanabara, Campinas · contato@isoterma.example</p>
+      <p>Empresas, pedidos e valores fictícios. Sistema de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="app.html">Painel</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

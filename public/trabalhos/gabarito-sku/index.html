@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GABARITO · Validação de catálogos industriais para integradores de ERP</title>
+  <meta name="description" content="API e painel que corrigem unidade, EAN, NCM e preço do catálogo do fornecedor antes de entrar no ERP. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#12202B">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#teste">Pular para o pedido de chave de teste</a>
+  <header class="topo">
+    <div class="wrap topo__in">
+      <a class="logo" href="#inicio" aria-label="GABARITO, início">
+        <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="4" fill="#12202B"/><path d="M9 16l5 5 9-10" fill="none" stroke="#F2A541" stroke-width="3.5"/></svg>
+        <b>GABARITO</b>
+      </a>
+      <nav class="nav" aria-label="Seções"><a href="#regras">O que confere</a><a href="#api">API</a><a href="#preco">Preço</a></nav>
+      <a class="btn btn--sm" href="app.html">Abrir o painel</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="sobre">Para integradores de comércio B2B</p>
+          <h1 id="t-hero">O catálogo do fornecedor entra no ERP sem lote rejeitado.</h1>
+          <p class="lead">A GABARITO confere cada linha antes da importação: unidade, caixa versus unidade, EAN, NCM, preço e SKU repetido. Corrige o que é seguro e pergunta só o que precisa de decisão.</p>
+          <div class="hero__acoes"><a class="btn" href="app.html">Validar o catálogo de exemplo</a><a class="btn btn--sec" href="#teste">Pedir chave de teste</a></div>
+          <ul class="fatos" data-fatos></ul>
+        </div>
+        <div class="antes-depois" data-hero aria-label="Exemplo de linhas antes e depois da validação, fictício"></div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="regras" aria-labelledby="t-regras">
+      <div class="wrap">
+        <p class="sobre">O que confere</p>
+        <h2 id="t-regras">Seis regras que derrubam importação de fornecedor novo.</h2>
+        <ul class="regras">
+          <li><b>Caixa versus unidade</b><span>"CX C/100" na descrição com unidade UN vira pergunta: o ERP ia vender a caixa pelo preço de um parafuso.</span></li>
+          <li><b>Unidade padronizada</b><span>UND, Unid, PÇ viram UN; MT vira M; CXA vira CX. Unidade desconhecida trava a linha.</span></li>
+          <li><b>EAN com dígito</b><span>Confere tamanho e dígito verificador de EAN-8, EAN-13 e GTIN-14. Errado: corrigir na origem ou enviar sem.</span></li>
+          <li><b>NCM com 8 dígitos</b><span>Tira os pontos e barra NCM vazio ou curto, que o fiscal recusa.</span></li>
+          <li><b>Preço legível</b><span>"R$ 1.234,56" vira 1234.56. Preço zero ou texto trava a linha.</span></li>
+          <li><b>SKU repetido</b><span>A segunda linha com o mesmo código sai do lote e aponta a primeira.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="api" aria-labelledby="t-api">
+      <div class="wrap api">
+        <div>
+          <p class="sobre">API por lote</p>
+          <h2 id="t-api">Uma chamada por lote, com cota por chave e cache de 30 dias.</h2>
+          <p class="lead">Até 5.000 linhas por chamada. Linha idêntica validada nos últimos 30 dias volta do cache e não consome crédito. Cada chave pode ter cota mensal, para o script de homologação não gastar a franquia da produção.</p>
+        </div>
+        <pre class="codigo" aria-label="Exemplo de chamada"><code><span class="c-k">POST</span> https://api.gabarito.example/v1/lotes
+Authorization: Bearer gb_demo_••••
+{
+  <span class="c-s">"fornecedor"</span>: <span class="c-s">"Metalfix Fixadores"</span>,
+  <span class="c-s">"linhas"</span>: [{ <span class="c-s">"sku"</span>: <span class="c-s">"MF-1001"</span>, <span class="c-s">"unidade"</span>: <span class="c-s">"UN"</span>, … }]
+}
+
+<span class="c-c">→ 200</span>  { <span class="c-s">"validas_antes"</span>: 2, <span class="c-s">"validas_depois"</span>: 6,
+         <span class="c-s">"pedem_decisao"</span>: 3, <span class="c-s">"creditos_usados"</span>: 11 }</code></pre>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="preco" aria-labelledby="t-preco">
+      <div class="wrap preco">
+        <div>
+          <p class="sobre">Preço</p>
+          <h2 id="t-preco">R$ 490 por mês com 50 mil linhas.</h2>
+          <p class="lead">Acima da franquia, R$ 4 por mil linhas. Linhas em cache não contam. Plano com SLA de resposta para quem integra vários ERPs.</p>
+          <ul class="lista-ok"><li>Painel para colar o CSV e decidir as dúvidas</li><li>API por lote com chaves e cotas</li><li>Medição de uso por chave</li><li>Relatório de linhas válidas antes e depois</li></ul>
+        </div>
+        <form class="form" id="teste" data-teste novalidate>
+          <h3>Pedir chave de teste</h3>
+          <label class="campo"><span>Empresa</span><input name="empresa" autocomplete="organization"></label>
+          <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name"></label>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+          <label class="aceite"><input type="checkbox" name="aceite"> <span>Aceito receber a chave e o contato neste e-mail.</span></label>
+          <p class="erro" data-erro hidden></p>
+          <button class="btn">Pedir chave de teste</button>
+          <div class="ok" data-ok hidden tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <p><b>GABARITO</b> · Rua Engenheiro Monlevade, Centro, Campinas · contato@gabarito.example</p>
+      <p>Produto, fornecedores e chaves fictícios. Sistema de demonstração criado por <a href="/" target="_blank" rel="noopener">ANDRADE, Estúdio digital ↗</a></p>
+    </div>
+  </footer>
+
+  <div class="demo-pilula"><span class="led"></span><span>Demo</span><a href="app.html">Painel e API</a><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

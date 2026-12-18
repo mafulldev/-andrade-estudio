@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#F6F2EA"/>
+  <g transform="rotate(-3 560 250)">
+    <rect x="402" y="62" width="330" height="390" rx="8" fill="#E4572E"/>
+    <rect x="390" y="50" width="330" height="390" rx="8" fill="#fff" stroke="#DED7CA"/>
+    <text x="414" y="92" font-family="'Bricolage Grotesque', sans-serif" font-size="20" font-weight="800" fill="#1E2A38">Ricardo Alves Instalações</text>
+    <rect x="414" y="106" width="282" height="4" fill="#1E2A38"/>
+    <text x="414" y="140" font-family="'Instrument Sans', sans-serif" font-size="15" font-weight="700" fill="#1E2A38">Instalação de split 12.000 BTU</text>
+    <g font-family="'Instrument Sans', sans-serif" font-size="13" fill="#5A6470">
+      <text x="414" y="178">Mão de obra de instalação</text><text x="696" y="178" text-anchor="end">R$ 480,00</text>
+      <text x="414" y="210">Tubulação de cobre · 4 m</text><text x="696" y="210" text-anchor="end">R$ 312,00</text>
+      <text x="414" y="242">Suporte de condensadora</text><text x="696" y="242" text-anchor="end">R$ 95,00</text>
+      <text x="414" y="274">Cabo PP 3x2,5 · 5 m</text><text x="696" y="274" text-anchor="end">R$ 47,50</text>
+    </g>
+    <line x1="414" y1="296" x2="696" y2="296" stroke="#DED7CA"/>
+    <text x="414" y="326" font-family="'Instrument Sans', sans-serif" font-size="18" font-weight="800" fill="#1E2A38">Total</text>
+    <text x="696" y="326" text-anchor="end" font-family="'Instrument Sans', sans-serif" font-size="18" font-weight="800" fill="#1E2A38">R$ 934,50</text>
+    <text x="414" y="414" font-family="'Instrument Sans', sans-serif" font-size="10.5" fill="#8A8F96">Modelo MOLDE rev. 2026.12 · licença ML-2207</text>
+  </g>
+  <rect x="70" y="150" width="120" height="156" rx="10" fill="#1E2A38"/><rect x="104" y="184" width="120" height="156" rx="10" fill="#E4572E"/>
+  <path d="M128 230h72M128 256h72M128 282h44" stroke="#fff" stroke-width="10"/>
+  <text x="70" y="410" font-family="'Bricolage Grotesque', sans-serif" font-size="52" font-weight="800" fill="#1E2A38">MOLDE</text>
+</svg>

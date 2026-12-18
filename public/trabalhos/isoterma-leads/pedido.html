@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orçamento de piso para câmara fria · ISOTERMA (demonstração)</title>
+  <meta name="description" content="Descreva a obra do piso da sua câmara fria e receba o contato de um aplicador da sua região. Demonstração de sistema pela ANDRADE.">
+  <meta name="theme-color" content="#0E2A36">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="pd">
+  <div class="faixa-demo">
+    <p><b>Página do cliente · demonstração.</b> Nenhum e-mail é enviado. O código de confirmação desta demonstração é <b>4821</b>.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><a href="app.html">Ver o painel</a></div>
+  </div>
+  <header class="pd-topo">
+    <div class="wrap pd-topo__in">
+      <span class="logo"><svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#0E2A36"/><path d="M16 7v18M8.2 11.5l15.6 9M8.2 20.5l15.6-9" stroke="#F2C230" stroke-width="2.6" stroke-linecap="round"/></svg><b>ISOTERMA</b></span>
+      <span class="dica">Orçamento de piso para câmara fria</span>
+    </div>
+  </header>
+
+  <main class="wrap pd-main">
+    <section class="pd-passo" data-passo="1" aria-labelledby="t-p1">
+      <h1 id="t-p1">Conte como é a câmara e receba o contato de um aplicador da sua região.</h1>
+      <p class="lead">Um único aplicador recebe o seu pedido. Ninguém mais liga para você por causa dele.</p>
+      <form class="pd-form" data-pedido novalidate>
+        <fieldset><legend>Sobre a obra</legend>
+          <div class="grade2">
+            <label class="campo"><span>Cidade da obra</span><select name="cidade"><option value="">Escolha</option></select></label>
+            <label class="campo"><span>Tipo de câmara</span><select name="tipo"><option value="">Escolha</option></select></label>
+            <label class="campo"><span>Área do piso (m²)</span><input name="area" type="number" min="1" inputmode="numeric" placeholder="Ex.: 80"></label>
+            <label class="campo"><span>Situação</span><select name="situacao"></select></label>
+            <label class="campo"><span>Quando pretende fazer</span><select name="prazo"><option value="">Escolha</option></select></label>
+            <label class="aceite aceite--meio"><input type="checkbox" name="projeto"> <span>Já tenho projeto de refrigeração</span></label>
+          </div>
+          <label class="campo"><span>O que precisa ser feito (opcional)</span><textarea name="obs" rows="3" placeholder="Ex.: piso trincado perto da porta, gelo acumulado, precisa de rampa para paleteira"></textarea></label>
+        </fieldset>
+        <fieldset><legend>Seu contato</legend>
+          <div class="grade2">
+            <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name"></label>
+            <label class="campo"><span>Empresa (opcional)</span><input name="empresa" autocomplete="organization"></label>
+            <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+            <label class="campo"><span>4 últimos números do telefone</span><input name="telFinal" inputmode="numeric" maxlength="4" placeholder="Ex.: 4821"></label>
+          </div>
+        </fieldset>
+        <label class="aceite aceite--caixa"><input type="checkbox" name="aceite"> <span data-texto-aut></span></label>
+        <p class="erro" data-erro hidden></p>
+        <button class="btn">Enviar pedido</button>
+      </form>
+    </section>
+
+    <section class="pd-passo" data-passo="2" hidden aria-labelledby="t-p2">
+      <h1 id="t-p2" tabindex="-1">Confirme o seu e-mail.</h1>
+      <p class="lead" data-p2-texto></p>
+      <form class="pd-form pd-form--curto" data-codigo novalidate>
+        <label class="campo"><span>Código de 4 números</span><input name="codigo" inputmode="numeric" maxlength="4" autocomplete="one-time-code"></label>
+        <p class="erro" data-erro-cod hidden></p>
+        <button class="btn">Confirmar</button>
+      </form>
+    </section>
+
+    <section class="pd-passo" data-passo="3" hidden aria-labelledby="t-p3">
+      <h1 id="t-p3" tabindex="-1">Pedido recebido.</h1>
+      <div class="pd-recibo" data-recibo></div>
+      <button type="button" class="link" data-revogar>Cancelar a autorização e apagar meus dados</button>
+    </section>
+
+    <section class="pd-passo" data-passo="4" hidden aria-labelledby="t-p4">
+      <h1 id="t-p4" tabindex="-1">Autorização cancelada.</h1>
+      <p class="lead" data-p4-texto></p>
+      <a class="btn btn--sec" href="pedido.html">Fazer outro pedido</a>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/pedido.js"></script>
+</body>
+</html>

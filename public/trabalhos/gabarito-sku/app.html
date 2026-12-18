@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel e API · GABARITO (demonstração)</title>
+  <meta name="theme-color" content="#12202B">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="ap">
+  <div class="faixa-demo">
+    <p><b>GABARITO · demonstração.</b> Integrador Ponte ERP, fornecedores e chaves fictícios. A API roda aqui no navegador; nada sai da página.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="ap-topo">
+    <a class="logo logo--claro" href="app.html" aria-label="GABARITO, painel">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="4" fill="#fff"/><path d="M9 16l5 5 9-10" fill="none" stroke="#D98A1E" stroke-width="3.5"/></svg>
+      <b>GABARITO</b><small>Ponte ERP</small>
+    </a>
+    <nav class="ap-abas" aria-label="Telas">
+      <button type="button" data-ir="lote" aria-pressed="true">Validar catálogo</button>
+      <button type="button" data-ir="api" aria-pressed="false">API e chaves</button>
+      <button type="button" data-ir="uso" aria-pressed="false">Uso e resultado</button>
+    </nav>
+  </header>
+
+  <main class="ap-main">
+    <section class="ap-numeros" data-numeros aria-label="Números"></section>
+
+    <section data-view="lote" aria-label="Validar catálogo">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Validar o catálogo de um fornecedor</h2><p>Cole o CSV com as colunas sku, descricao, unidade, preco, ean e ncm (separador ; ou ,).</p></div>
+        <div class="grade-csv">
+          <label class="campo"><span>Fornecedor</span><input data-forn value="Metalfix Fixadores"></label>
+          <label class="campo campo--largo"><span>Catálogo (CSV)</span><textarea data-csv rows="7" spellcheck="false"></textarea></label>
+        </div>
+        <div class="acoes"><button type="button" class="btn btn--sm btn--sec" data-exemplo>Colar catálogo de exemplo</button><button type="button" class="btn btn--sm" data-validar>Validar</button></div>
+        <p class="erro" data-csv-erro hidden></p>
+        <div data-resultado></div>
+      </div>
+    </section>
+
+    <section data-view="api" hidden aria-label="API e chaves">
+      <div class="ap-duas">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Chaves</h2><p>Cada sistema usa a sua. A cota mensal impede que um script de teste gaste a franquia da produção.</p></div>
+          <div data-chaves></div>
+          <form class="det__form" data-nova-chave novalidate>
+            <h3>Nova chave</h3>
+            <div class="grade2"><label class="campo"><span>Nome</span><input name="nome" placeholder="Ex.: ERP do cliente Vale Norte"></label><label class="campo"><span>Cota mensal (linhas, 0 = sem cota)</span><input name="cota" type="number" min="0" step="100" value="1000" inputmode="numeric"></label></div>
+            <p class="erro" data-erro-chave hidden></p>
+            <button class="btn btn--sm">Criar chave</button>
+            <div class="segredo" data-segredo hidden></div>
+          </form>
+        </div>
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Testar uma chamada</h2><p><span class="mono">POST /v1/lotes</span> · até 5.000 linhas · linha repetida nos últimos 30 dias vem do cache.</p></div>
+          <label class="campo"><span>Chave</span><select data-chave-sel></select></label>
+          <label class="campo"><span>Corpo (JSON)</span><textarea data-corpo rows="9" spellcheck="false"></textarea></label>
+          <div class="acoes"><button type="button" class="btn btn--sm" data-enviar>Enviar chamada</button><button type="button" class="btn btn--sm btn--sec" data-corpo-ex>Corpo de exemplo</button></div>
+          <pre class="codigo codigo--resp" data-resposta aria-live="polite">A resposta aparece aqui.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section data-view="uso" hidden aria-label="Uso e resultado">
+      <div class="ap-duas">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Uso do mês</h2><p data-uso-sub></p></div>
+          <div class="medidor" data-medidor></div>
+          <ul class="uso-chaves" data-uso-chaves></ul>
+        </div>
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Linhas válidas antes e depois</h2><p>O indicador do produto: quanto do catálogo entra no ERP depois da correção.</p></div>
+          <div class="grande" data-ind></div>
+        </div>
+      </div>
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Lotes</h2></div>
+        <div class="tabela-wrap"><table class="tabela" data-lotes></table></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

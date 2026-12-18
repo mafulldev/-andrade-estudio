@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel · ISOTERMA (demonstração)</title>
+  <meta name="theme-color" content="#0E2A36">
+  <link rel="icon" href="img/capa.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="ap">
+  <div class="faixa-demo">
+    <p><b>ISOTERMA · demonstração.</b> Pedidos, empresas e valores fictícios. Faça um pedido pela <a href="pedido.html">página do cliente</a> e ele aparece aqui na triagem.</p>
+    <div class="faixa-demo__links"><a href="index.html">Ver o site</a><button type="button" data-restaurar>Restaurar demonstração</button><a href="/portfolio#sistemas-setor" target="_blank" rel="noopener">por ANDRADE ↗</a></div>
+  </div>
+  <header class="ap-topo">
+    <a class="logo logo--claro" href="app.html" aria-label="ISOTERMA, painel">
+      <svg class="logo__marca" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#fff"/><path d="M16 7v18M8.2 11.5l15.6 9M8.2 20.5l15.6-9" stroke="#0E2A36" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b>ISOTERMA</b><small>Operação</small>
+    </a>
+    <nav class="ap-abas" aria-label="Telas">
+      <button type="button" data-ir="triagem" aria-pressed="true">Triagem</button>
+      <button type="button" data-ir="territorios" aria-pressed="false">Territórios</button>
+      <button type="button" data-ir="aplicador" aria-pressed="false">Caixa do aplicador</button>
+      <button type="button" data-ir="resultado" aria-pressed="false">Resultado</button>
+    </nav>
+  </header>
+
+  <main class="ap-main">
+    <section class="ap-numeros" data-numeros aria-label="Números"></section>
+
+    <section data-view="triagem" aria-label="Triagem">
+      <div class="tri">
+        <div class="bloco">
+          <div class="bloco__topo"><h2>Pedidos</h2></div>
+          <div class="chips" role="group" aria-label="Filtrar pedidos" data-chips></div>
+          <ul class="fila" data-fila></ul>
+        </div>
+        <div class="bloco det" data-det aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section data-view="territorios" hidden aria-label="Territórios">
+      <ul class="terrs-ap" data-terrs></ul>
+    </section>
+
+    <section data-view="aplicador" hidden aria-label="Caixa do aplicador">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>O que o aplicador vê</h2><p>Ele aceita ou recusa cada pedido e informa o fechamento. Cliente que não responde em 3 tentativas volta como crédito na cota.</p></div>
+        <label class="campo campo--curto"><span>Aplicador</span><select data-apl></select></label>
+        <ul class="caixa" data-caixa></ul>
+      </div>
+    </section>
+
+    <section data-view="resultado" hidden aria-label="Resultado">
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Pedidos aceitos e margem por território</h2><p>O indicador do produto. Custo por pedido aceito considera até 2 meses de plano.</p></div>
+        <div class="tabela-wrap"><table class="tabela" data-tab></table></div>
+      </div>
+      <div class="bloco">
+        <div class="bloco__topo"><h2>Por que pedidos não seguiram</h2><p>Descartes na triagem e recusas do aplicador. Muita recusa por falta de resposta pede mais rigor na confirmação.</p></div>
+        <ul class="motivos" data-motivos></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
