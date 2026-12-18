@@ -1819,3 +1819,9 @@ html[data-debug] [data-reveal] {
     background: oklch(100% 0 0);
   }
 }
+
+/* Chat da ANDRADE (components/chat): reserva o fim da página para o botão
+   fixo não cobrir o último link do rodapé. */
+body:has(.chat-site) {
+  padding-bottom: 76px;
+}

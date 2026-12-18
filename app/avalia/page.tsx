@@ -16,6 +16,7 @@ import VoltarInicio from "@/components/VoltarInicio";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/avalia" },
   title: "Avalia Aqui: QR de avaliação no Google grátis",
   description:
     "Plaquinha de balcão com QR Code que leva o cliente direto para avaliar o seu negócio no Google. Grátis, pronta para imprimir, dentro das regras do Google.",

@@ -227,6 +227,9 @@ Faça o caminho do cliente de ponta a ponta, no endereço de verdade:
 
 1. [ ] **Google Search Console** (search.google.com/search-console): adicione o domínio, verifique a posse e envie o sitemap: `https://seudominio.com.br/sitemap.xml`.
 2. [ ] **Perfil da Empresa no Google** (google.com/business): crie o perfil do estúdio (Sumaré/Campinas). É o que faz você aparecer em buscas tipo "criação de site Sumaré".
+3. [ ] **Depois de publicar a versão de dez/2026:** no Search Console, em "Sitemaps", envie de novo `https://www.andradestudio.dev.br/sitemap.xml` e, em "Inspeção de URL", peça a indexação de `/sites` e de 2 ou 3 páginas de segmento (por exemplo `/sites/barbearia` e `/sites/dentista`). São as páginas novas feitas para quem busca "site para barbearia", "site para dentista" etc.
+4. [ ] **Vercel Web Analytics** (grátis): no painel da Vercel, projeto do site, aba "Analytics", clique em "Enable". Mostra visitas e de onde vieram; o site já marca a origem de cada visita e de cada lead.
+5. [ ] **Supabase, segurança:** em Authentication, "Policies" ou "Settings", ligue a "proteção contra senhas vazadas" (Leaked password protection). E me diga se posso tirar do público a função `rls_auto_enable` (um aviso de segurança do Supabase; é uma mudança no banco de produção, por isso preciso do seu OK).
 
 ---
 
@@ -238,6 +241,8 @@ Site no ar sem visita = R$ 0. Do que traz cliente mais rápido para um estúdio 
 2. [ ] **Indicação:** peça a cada cliente satisfeito o nome de mais um.
 3. [ ] **Anúncio pago pequeno** (Google/Meta, R$ 10 a 20 por dia) mirando "criação de site para [nicho]".
 4. [ ] **Portfólio:** mostre os 5 modelos e os projetos reais conforme saírem.
+5. [ ] **Use as páginas por segmento nas suas divulgações:** cada uma tem um endereço próprio (`/sites/barbearia`, `/sites/dentista`, `/sites/mercadinho`, `/sites/pilates`, `/sites/oficina-mecanica`, `/sites/restaurante`, `/sites/clinica`, `/sites/advocacia`, `/sites/prestador-de-servicos`, `/sites/imobiliaria`). Num post ou anúncio, acrescente `?utm_source=instagram` (ou `google`, `whatsapp`) ao final do link: o lead chega no admin dizendo de onde veio.
+6. [ ] **Confira as chaves na Vercel** (sem me mandar os valores): `ANTHROPIC_API_KEY` (sem ela o chat do site responde por regras simples, sem IA), `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` (aviso de lead no celular), `RESEND_API_KEY` e `ADMIN_EMAIL` (aviso por e-mail). O chat usa no máximo `ATENDENTE_IA_LIMITE_DIA` respostas com IA por dia (padrão 300).
 
 ---
 

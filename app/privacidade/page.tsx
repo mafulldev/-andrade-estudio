@@ -10,6 +10,7 @@ import Figura from "@/components/Figura";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacidade" },
   title: "Política de privacidade",
   description:
     "O que o ANDRADE, Estúdio digital coleta, por quê, por quanto tempo e como pedir a exclusão dos seus dados.",

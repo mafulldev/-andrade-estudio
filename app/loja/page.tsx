@@ -17,9 +17,10 @@ import VoltarInicio from "@/components/VoltarInicio";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/loja" },
   title: "Loja de sites prontos",
   description:
-    "Templates a partir de R$ 290, sites prontos personalizados a partir de R$ 990 e projetos estruturados a partir de R$ 6.500. Barbearia, mercadinho, clínica, pilates, oficina, restaurante, advocacia, serviços e imobiliária.",
+    "Templates a partir de R$ 290, sites prontos com a sua marca a partir de R$ 990 e projetos sob medida. Barbearia, clínica, mercadinho, oficina e mais.",
 };
 
 function Seta() {

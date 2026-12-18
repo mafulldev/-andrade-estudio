@@ -3,8 +3,9 @@
 // Limites para nunca dar prejuízo: 30 mensagens por IP a cada 10 min,
 // mensagens de até 500 caracteres, histórico de até 12 mensagens e teto
 // diário de chamadas de IA (ATENDENTE_IA_LIMITE_DIA).
-// Três modos: `demo` (negócios fictícios) e `perfil` (teste do visitante)
-// não gravam nada; `negocio` (assinante, tabela atendente_negocios) respeita
+// Quatro modos: `site` (o chat da própria ANDRADE, que vira lead no admin com
+// origem "chat-site"), `demo` (negócios fictícios) e `perfil` (teste do
+// visitante), que não gravam nada; `negocio` (assinante, tabela atendente_negocios) respeita
 // o teto mensal de IA do plano, confere o domínio do site e grava o contato.
 
 import { NextResponse, type NextRequest } from "next/server";
@@ -12,6 +13,8 @@ import { checarLimite } from "@/lib/ratelimit";
 import { supabaseAdmin } from "@/lib/supabase";
 import { PERFIS_DEMO, validarPerfil, type Perfil } from "@/lib/atendente/perfis";
 import { responder, type Mensagem } from "@/lib/atendente/ia";
+import { PERFIL_ANDRADE } from "@/lib/atendente/perfilAndrade";
+import { origemVisitaTexto, registrarLeadContato } from "@/lib/leadContato";
 import {
   buscarNegocio,
   origemPermitida,
@@ -40,7 +43,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let corpo: { demo?: unknown; negocio?: unknown; perfil?: unknown; mensagens?: unknown };
+  let corpo: { demo?: unknown; negocio?: unknown; perfil?: unknown; mensagens?: unknown; site?: unknown; pagina?: unknown; visita?: unknown };
   try {
     corpo = await req.json();
   } catch {
@@ -50,7 +53,11 @@ export async function POST(req: NextRequest) {
   let perfil: Perfil | null = null;
   let origem = "proprio";
   let negocio: NegocioAtivo | null = null;
-  if (typeof corpo.negocio === "string") {
+  const site = corpo.site === true;
+  if (site) {
+    perfil = PERFIL_ANDRADE;
+    origem = "site";
+  } else if (typeof corpo.negocio === "string") {
     negocio = await buscarNegocio(corpo.negocio);
     if (!negocio) {
       return NextResponse.json({ erro: "Atendente não encontrado." }, { status: 404 });
@@ -106,12 +113,33 @@ export async function POST(req: NextRequest) {
     await registrarUso(negocio.id, r.fonte === "ia", r.uso?.entrada ?? 0, r.uso?.saida ?? 0);
     if (r.contato) contatoGravado = await salvarContato(negocio.id, r.contato, mensagens);
   }
+  // chat da ANDRADE: contato deixado na conversa vira lead (no máximo 2 por
+  // hora por IP, para uma conversa repetida não encher o admin)
+  if (site && r.contato && checarLimite(`chatlead:${ip}`, 2, 3_600_000)) {
+    const pagina = typeof corpo.pagina === "string" ? corpo.pagina.slice(0, 120) : "";
+    const visita = origemVisitaTexto(corpo.visita);
+    const conversa = mensagens
+      .map((m) => `${m.papel === "cliente" ? "Cliente" : "Atendente"}: ${m.texto}`)
+      .join("\n");
+    const notas =
+      `Interesse: ${r.contato.interesse || "não informado"}\n` +
+      (pagina ? `Página: ${pagina}\n` : "") +
+      (visita ? `Visita: ${visita}\n` : "") +
+      `Conversa:\n${conversa}`;
+    const lead = await registrarLeadContato({
+      nome: r.contato.nome || null,
+      contato: r.contato.contato,
+      origem: "chat-site",
+      notas,
+    });
+    contatoGravado = lead.ok;
+  }
 
   const sb = supabaseAdmin();
   if (sb) {
     const { error } = await sb.from("eventos").insert({
       tipo: "atendente_mensagem",
-      pagina: "/atendente",
+      pagina: site ? "chat-site" : "/atendente",
       meta: { origem, fonte: r.fonte, contato: !!r.contato, contatoGravado, uso: r.uso ?? null },
     });
     if (error) console.log("[atendente] evento não gravado:", error.message);

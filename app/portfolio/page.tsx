@@ -21,9 +21,10 @@ import VoltarInicio from "@/components/VoltarInicio";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/portfolio" },
   title: "Portfólio",
   description:
-    "Sites e sistemas do ANDRADE, Estúdio digital: sites completos para negócios locais, modelos de apresentação por segmento, sistemas funcionais e estudos de interface. Tudo navegável ao vivo.",
+    "Sites e sistemas da ANDRADE para negócios locais, modelos por segmento e sistemas funcionais. Tudo navegável ao vivo, com dados fictícios.",
 };
 
 const MODELOS: Modelo[] = PRODUTOS.filter(

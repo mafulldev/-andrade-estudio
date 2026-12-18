@@ -48,8 +48,9 @@ import s from "./page.module.css";
 // cliente, então Google/JS enxergam, mas scrapers sem JS não. Corrigir isso é
 // um refactor do head/tema com risco de FOUC (follow-up com verificação visual).
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   description:
-    "Estúdio digital de Matheus de Andrade: sites e plataformas sob assinatura, do briefing ao deploy, com orçamento instantâneo pelo diagnóstico. Sumaré, SP, remoto para o Brasil inteiro.",
+    "Sites e sistemas para negócios locais, prontos em 1 dia útil ou sob medida, com orçamento na hora pelo diagnóstico. Sumaré, SP, e todo o Brasil.",
 };
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -242,26 +243,6 @@ const MSG_AVANCADO =
   "Olá, Matheus. Tenho interesse no caminho avançado (e-commerce ou sistema) e quero conversar sobre o projeto.";
 const WHATSAPP_AVANCADO = `${WHATSAPP}?text=${encodeURIComponent(MSG_AVANCADO)}`;
 
-const jsonLdServico = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "ANDRADE, Estúdio digital",
-  description:
-    "Estúdio digital de Matheus de Andrade: sites prontos em 1 dia útil e projetos sob medida com design e código autorais.",
-  founder: { "@type": "Person", name: "Matheus de Andrade" },
-  foundingDate: "2024",
-  email: EMAIL,
-  url: SITE,
-  areaServed: "BR",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Sumaré",
-    addressRegion: "SP",
-    addressCountry: "BR",
-  },
-  sameAs: ["https://github.com/mafulldev"],
-};
-
 const jsonLdFaq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -275,10 +256,6 @@ const jsonLdFaq = {
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdServico) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
@@ -760,12 +737,13 @@ export default function Home() {
                 <Link href="/privacidade">Privacidade</Link>
               </div>
               <div className={s.rodapeCol} data-rodape-bloco>
-                <span className={`label ${s.rodapeTituloCol}`}>Modelos</span>
-                <Link href="/demos/brasa">BRASA</Link>
-                <Link href="/demos/vitta">VITTA</Link>
-                <Link href="/demos/foro">FORO</Link>
-                <Link href="/demos/prumo">PRUMO</Link>
-                <Link href="/demos/solar">SOLAR</Link>
+                <span className={`label ${s.rodapeTituloCol}`}>Sites para</span>
+                <Link href="/sites/barbearia">Barbearia</Link>
+                <Link href="/sites/dentista">Dentista</Link>
+                <Link href="/sites/restaurante">Restaurante</Link>
+                <Link href="/sites/clinica">Clínica</Link>
+                <Link href="/sites/oficina-mecanica">Oficina mecânica</Link>
+                <Link href="/sites">Todos os segmentos</Link>
               </div>
               <div className={s.rodapeCol} data-rodape-bloco>
                 <span className={`label ${s.rodapeTituloCol}`}>Contato</span>

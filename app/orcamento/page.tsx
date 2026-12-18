@@ -16,6 +16,7 @@ import VoltarInicio from "@/components/VoltarInicio";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/orcamento" },
   title: "Orçamento com Pix grátis",
   description:
     "Monte um orçamento profissional em minutos, com QR Code Pix da sua chave, e envie pelo WhatsApp ou salve em PDF. Grátis, sem cadastro e sem taxa por pagamento.",

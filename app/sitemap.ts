@@ -5,13 +5,18 @@
 import type { MetadataRoute } from "next";
 import { ESTUDOS } from "@/lib/estudos";
 import { PRODUTOS } from "@/lib/loja";
+import { SEGMENTOS_PAGINA } from "@/lib/segmentos";
+
+const ATUALIZADO_EM = "2026-12-18";
 
 const SITE = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 ).replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const agora = new Date();
+  // data da última mudança de conteúdo (fixa: "agora" a cada pedido faz o
+  // Google desconfiar do campo). Atualize ao publicar conteúdo novo.
+  const agora = new Date(ATUALIZADO_EM);
   const rota = (
     caminho: string,
     prioridade: number,
@@ -27,6 +32,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     rota("/loja", 0.9),
     ...PRODUTOS.filter((p) => p.disponivel && p.acao === "comprar").map((p) => rota(`/loja/${p.slug}`, 0.7)),
     rota("/diagnostico", 0.9),
+    rota("/sites", 0.8),
+    ...SEGMENTOS_PAGINA.map((p) => rota(`/sites/${p.slug}`, 0.8)),
     rota("/portfolio", 0.8),
     rota("/raio-x", 0.8),
     rota("/atendente", 0.8),

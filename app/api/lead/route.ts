@@ -2,6 +2,8 @@
 // acao "criar" (padrão): valida estritamente, recalcula o motor no servidor,
 //   aplica honeypot + tempo mínimo + Turnstile, salva o lead (mesmo anônimo)
 //   e dispara as automações (e-mail ao lead, notificação interna, Telegram).
+// acao "contato": quem deixou só o contato fora do diagnóstico (Raio-X);
+//   mesmas travas anti-spam, lead com respostas padrão e o contexto nas notas.
 // acao "email": envia a estimativa por e-mail para um lead existente,
 //   gravando contato e consentimento quando fornecidos no resultado.
 
@@ -17,6 +19,7 @@ import {
 } from "@/lib/emails";
 import { notificarTelegram } from "@/lib/telegram";
 import { checarLimite } from "@/lib/ratelimit";
+import { origemVisitaTexto, registrarLeadContato, tipoDoContato } from "@/lib/leadContato";
 import {
   faixaPorExtenso,
   ROTULO_OBJETIVO,
@@ -155,6 +158,7 @@ export async function POST(req: NextRequest) {
   const c = corpo as Record<string, unknown>;
 
   if (c.acao === "email") return acaoEmail(c);
+  if (c.acao === "contato") return acaoContato(req, c);
   return acaoCriar(req, c);
 }
 
@@ -244,7 +248,11 @@ async function acaoCriar(req: NextRequest, c: Record<string, unknown>) {
         temperatura,
         consentimento,
         origem,
-        ...(briefing ? { notas: notasDoPedido(briefing) } : {}),
+        ...(briefing
+          ? { notas: notasDoPedido(briefing) }
+          : origemVisitaTexto(c.visita)
+            ? { notas: `Visita: ${origemVisitaTexto(c.visita)}` }
+            : {}),
       })
       .select("id, numero, created_at")
       .single();
@@ -393,4 +401,51 @@ async function acaoEmail(c: Record<string, unknown>) {
   });
 
   return NextResponse.json({ ok: true });
+}
+
+// Origens aceitas no lead de contato; o contexto vem validado por origem.
+const ORIGENS_CONTATO = new Set(["raio-x"]);
+
+async function acaoContato(req: NextRequest, c: Record<string, unknown>) {
+  if (typeof c.website === "string" && c.website.length > 0) {
+    return NextResponse.json({ ok: true });
+  }
+  const duracao = typeof c.duracaoMs === "number" ? c.duracaoMs : 0;
+  if (!Number.isFinite(duracao) || duracao < TEMPO_MINIMO_MS) {
+    return erroJson(429, "Envio rápido demais. Tente novamente.");
+  }
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+  if (ip && !checarLimite(`lead:${ip}`, 5, 600_000)) {
+    return erroJson(429, "Muitas tentativas. Aguarde alguns minutos.");
+  }
+  const origem = texto(c.origem, 60);
+  if (!origem || !ORIGENS_CONTATO.has(origem)) return erroJson(400, "Origem inválida.");
+  const nome = texto(c.nome, 120);
+  const contato = texto(c.contato, 200);
+  if (!contato || !tipoDoContato(contato)) {
+    return erroJson(400, "Informe um WhatsApp com DDD ou um e-mail válido.");
+  }
+  if (c.consentimento !== true) {
+    return erroJson(400, "O consentimento é necessário para receber contato.");
+  }
+  const token = typeof c.turnstileToken === "string" ? c.turnstileToken : null;
+  if (!(await validarTurnstile(token, ip))) return erroJson(403, "Verificação anti-spam falhou.");
+
+  const ctx = (typeof c.contexto === "object" && c.contexto !== null ? c.contexto : {}) as Record<string, unknown>;
+  const site = texto(ctx.url, 200);
+  const nota = typeof ctx.nota === "number" && Number.isFinite(ctx.nota) ? Math.round(ctx.nota) : null;
+  const ajustes = Array.isArray(ctx.ajustes)
+    ? ctx.ajustes.filter((a): a is string => typeof a === "string").slice(0, 5).map((a) => a.slice(0, 160))
+    : [];
+  const visita = origemVisitaTexto(c.visita);
+  const notas =
+    `Pediu ajuda pelo Raio-X de Sites.\n` +
+    (site ? `Site analisado: ${site}\n` : "") +
+    (nota !== null ? `Nota do Raio-X: ${nota} de 100\n` : "") +
+    (ajustes.length ? `Ajustes prioritários:\n- ${ajustes.join("\n- ")}\n` : "") +
+    (visita ? `Visita: ${visita}` : "");
+
+  const r = await registrarLeadContato({ nome, contato, origem, notas });
+  if (!r.ok) return erroJson(500, "Não deu para registrar agora. Tente pelo WhatsApp.");
+  return NextResponse.json({ ok: true, numero: r.numero });
 }

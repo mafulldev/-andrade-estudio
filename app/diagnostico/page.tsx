@@ -4,6 +4,7 @@ import Consultor from "@/components/diagnostico/Consultor";
 import RodapeLegal from "@/components/RodapeLegal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/diagnostico" },
   title: "Diagnóstico",
   description:
     "Seis perguntas. Um caminho. O consultor do estúdio recomenda o formato certo, estima investimento e prazo na hora, e envia tudo no seu e-mail.",

@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BotaoLinha } from "@/components/Botoes";
 import { CampoLinha } from "@/components/Campos";
+import PedirPlano from "./PedirPlano";
 import { trackEvento } from "@/lib/eventos";
 import s from "./raiox.module.css";
 
@@ -173,13 +174,20 @@ export default function RaioX() {
 
           <p className={s.ganho}>{rel.texto.ganho}</p>
 
+          <PedirPlano
+            url={rel.urlFinal}
+            host={rel.host}
+            nota={rel.notaGeral}
+            ajustes={rel.texto.prioridades.map((p) => p.titulo)}
+          />
+
           <div className={s.acoes}>
             <BotaoLinha
               primario
               href="/diagnostico?origem=raio-x"
               onClick={() => trackEvento("raiox_cta_click", { host: rel.host, nota: rel.notaGeral })}
             >
-              Quero corrigir com a ANDRADE
+              Ou estimar um site novo
             </BotaoLinha>
             <button
               type="button"

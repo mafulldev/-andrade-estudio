@@ -24,14 +24,14 @@ export function CartaoConceito({ c }: { c: Conceito }) {
             <img
               className={`${s.thumb} ${s.thumbCheia}`}
               src={c.img}
-              alt=""
+              alt={`Tela da demonstração ${c.nome}, ${c.nicho}`}
               loading="lazy"
             />
           ) : (
             <Image
               className={s.thumb}
               src={c.img}
-              alt=""
+              alt={`Tela da demonstração ${c.nome}, ${c.nicho}`}
               fill
               sizes="(max-width: 760px) 100vw, 400px"
             />
@@ -90,7 +90,7 @@ export function CartaoNegocio({ n, sobMedida = false }: { n: Negocio; sobMedida?
           <img
             className={`${s.thumb} ${s.thumbCheia}`}
             src={n.img}
-            alt=""
+            alt={`Site ${n.nome} para ${n.nicho.toLowerCase()}, demonstração da ANDRADE`}
             loading="lazy"
           />
           <span className={s.tag}>demo funcional</span>
@@ -167,7 +167,7 @@ export function CartaoModelo({ m }: { m: Modelo }) {
           <img
             className={`${s.thumb} ${s.thumbCheia}`}
             src={m.img}
-            alt=""
+            alt={`Site ${m.nome} para ${m.nicho.toLowerCase()}, modelo da ANDRADE`}
             loading="lazy"
           />
           <span className={s.tag}>modelo</span>

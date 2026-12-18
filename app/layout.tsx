@@ -8,6 +8,9 @@ import Toasts from "@/components/Toast";
 import CommandPalette from "@/components/CommandPalette";
 import VeuRotas from "@/components/VeuRotas";
 import { COOKIE_TEMA, THEME_COLOR } from "@/lib/tema";
+import { JSON_LD_EMPRESA } from "@/lib/marca";
+import ChatSite from "@/components/chat/ChatSite";
+import OrigemVisita from "@/components/OrigemVisita";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -70,6 +73,10 @@ export default async function RootLayout({
       <head>
         <meta name="theme-color" content={THEME_COLOR[tema]} />
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_EMPRESA) }}
+        />
       </head>
       <body>
         <a className="skip-link" href="#conteudo">
@@ -82,6 +89,8 @@ export default async function RootLayout({
           <Toasts />
           <CommandPalette />
           <VeuRotas />
+          <OrigemVisita />
+          <ChatSite />
         </ScrollSceneProvider>
       </body>
     </html>

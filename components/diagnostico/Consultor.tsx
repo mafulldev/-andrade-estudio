@@ -26,6 +26,8 @@ import {
   IcoSetaDireita,
 } from "@/components/Icones";
 import { trackEvento } from "@/lib/eventos";
+import { segmentoPorSlug } from "@/lib/segmentos";
+import { lerOrigemVisita } from "@/lib/visita";
 import { ESTUDOS } from "@/lib/estudos";
 import {
   avaliar,
@@ -259,21 +261,31 @@ export default function Consultor() {
   const vertical = params.get("vertical");
   // origem whitelisted: leads vindos do Raio-X chegam marcados no admin
   const origemParam = params.get("origem") ?? "";
-  const origemLead = /^(raio-x|atendente|orcamento|posts|avalia|loja-[a-z0-9-]{2,40})$/.test(origemParam)
-    ? `diagnostico-${origemParam}`
-    : "diagnostico";
+  // vindo de uma página por segmento (/sites/<slug>): prefill e origem própria
+  const segmentoPagina = segmentoPorSlug(params.get("segmento") ?? "");
+  const origemLead = segmentoPagina
+    ? `diagnostico-sites-${segmentoPagina.slug}`
+    : /^(raio-x|atendente|orcamento|posts|avalia|chat-site|loja-[a-z0-9-]{2,40})$/.test(origemParam)
+      ? `diagnostico-${origemParam}`
+      : "diagnostico";
   useEffect(() => {
     const estudo = vertical ? ESTUDOS[vertical] : undefined;
-    if (!estudo) return;
+    const prefill = estudo?.prefill ?? segmentoPagina?.prefill;
+    if (!prefill) return;
     setRespostas({
-      segmento: estudo.prefill.segmento,
-      objetivo: estudo.prefill.objetivo,
-      func: [...estudo.prefill.func],
+      segmento: prefill.segmento,
+      objetivo: prefill.objetivo,
+      func: [...prefill.func],
     });
     setEtapa(3);
-    trackEvento("diagnostico_prefill", { vertical });
-    mostrarToast("Briefing pré-preenchido a partir do estudo. Revise e siga.");
-  }, [vertical]);
+    trackEvento("diagnostico_prefill", estudo ? { vertical } : { segmento: segmentoPagina?.slug });
+    mostrarToast(
+      estudo
+        ? "Briefing pré-preenchido a partir do estudo. Revise e siga."
+        : `Briefing pré-preenchido para ${segmentoPagina?.plural}. Revise e siga.`,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vertical, segmentoPagina?.slug]);
 
   // abertura própria de 1.2s, no padrão useGSAP com cleanup automático
   useGSAP(
@@ -461,6 +473,7 @@ export default function Consultor() {
           website: hp,
           turnstileToken: token,
           origem: origemLead,
+          visita: lerOrigemVisita(),
         }),
       });
       if (resposta.ok) {

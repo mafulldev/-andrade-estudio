@@ -24,6 +24,10 @@ export const TIPOS_EVENTO = [
   "posts_gerados",
   "avalia_plaquinha",
   "assinatura_status",
+  "visita_entrada",
+  "chat_aberto",
+  "chat_lead",
+  "raiox_relatorio_email",
 ] as const;
 
 export type TipoEvento = (typeof TIPOS_EVENTO)[number];

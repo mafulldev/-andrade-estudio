@@ -71,7 +71,7 @@ export default function PreviewDemo({
           <div className={s.capaFundo} aria-hidden="true">
             {/* arte autoral do nicho, desenhada pelo próprio estúdio */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/modelos/${slug}.svg`} alt="" data-capa-arte />
+            <img src={`/modelos/${slug}.svg`} alt={`Arte do modelo ${nome}, ${nicho}`} data-capa-arte />
           </div>
           <span className={s.capaNome}>{nome}</span>
           <span className={s.capaNicho}>{nicho}</span>

@@ -12,9 +12,10 @@ import VoltarInicio from "@/components/VoltarInicio";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/raio-x" },
   title: "Raio-X de Sites",
   description:
-    "Cole o endereço do seu site e receba, grátis e em segundos, uma nota de 0 a 100 com o que está fazendo você perder clientes: Google, celular, velocidade, contato e confiança.",
+    "Cole o endereço do seu site e receba grátis, em segundos, uma nota de 0 a 100 e o que faz você perder clientes: Google, celular, velocidade e contato.",
 };
 
 export default function PaginaRaioX() {

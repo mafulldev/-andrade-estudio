@@ -14,6 +14,7 @@ import VoltarInicio from "@/components/VoltarInicio";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/posts" },
   title: "Estúdio de Posts com IA grátis",
   description:
     "Calendário de posts do Instagram para o seu negócio: datas comemorativas do mês, legendas no seu tom, hashtags e ideia de foto. Grátis e sem cadastro.",

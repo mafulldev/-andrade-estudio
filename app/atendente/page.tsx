@@ -15,9 +15,10 @@ import VoltarInicio from "@/components/VoltarInicio";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/atendente" },
   title: "Atendente com IA",
   description:
-    "Um atendente no seu site que responde clientes a qualquer hora com os preços, horários e regras do seu negócio, e entrega o contato pronto para você. Teste grátis agora.",
+    "Atendente com IA no seu site: responde clientes a qualquer hora com os preços e horários do seu negócio e entrega o contato pronto. Teste grátis.",
 };
 
 export default function PaginaAtendente() {
