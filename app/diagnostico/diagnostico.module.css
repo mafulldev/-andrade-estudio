@@ -5,6 +5,9 @@
 .pagina {
   position: relative;
   min-height: 100svh;
+  /* a névoa é maior que a página de propósito: corta só na lateral, para não
+     alargar a tela no celular */
+  overflow-x: clip;
 }
 
 /* abertura própria de 1.2s */

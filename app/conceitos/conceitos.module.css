@@ -188,4 +188,8 @@
   margin-top: clamp(56px, 9vh, 120px);
   padding-top: 28px;
   border-top: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 32px;
 }

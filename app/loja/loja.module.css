@@ -128,7 +128,16 @@
 
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
+}
+
+/* nome de template longo não cabe em uma linha no celular: o texto do botão
+   quebra em vez de empurrar a seta para fora da tela */
+.form :global(.botao-linha) {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
 }
 
 .formLinha {
@@ -182,7 +191,7 @@
   .produto,
   .compra,
   .formLinha {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
