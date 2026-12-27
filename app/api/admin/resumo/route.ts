@@ -37,7 +37,8 @@ export async function GET(req: NextRequest) {
     return count ?? 0;
   };
 
-  const [iniciaram, concluiram, whatsapp] = await Promise.all([
+  const [abriram, iniciaram, concluiram, whatsapp] = await Promise.all([
+    contarEvento("diagnostico_aberto"),
     contarEvento("diagnostico_iniciado"),
     contarEvento("resultado_gerado"),
     contarEvento("whatsapp_click"),
@@ -88,7 +89,7 @@ export async function GET(req: NextRequest) {
     porTemperatura,
     porSegmento,
     porStatus,
-    funil: { iniciaram, concluiram, whatsapp },
+    funil: { abriram, iniciaram, concluiram, whatsapp },
     funilEtapas,
   });
 }

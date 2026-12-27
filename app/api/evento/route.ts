@@ -7,6 +7,11 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { checarLimite } from "@/lib/ratelimit";
 import { TIPOS_EVENTO } from "@/lib/eventos";
 
+// Robôs, buscadores e navegadores automatizados não entram no funil.
+const UA_ROBO =
+  /\bbot\b|bot\/|crawl|spider|slurp|externalhit|headless|lighthouse|pagespeed|playwright|puppeteer|selenium|phantom|python-|curl\/|wget|axios|node-fetch|go-http|java\/|okhttp|uptime/i;
+const UA_CELULAR = /mobile|android|iphone|ipad|ipod/i;
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function POST(req: NextRequest) {
@@ -16,6 +21,12 @@ export async function POST(req: NextRequest) {
   if (ip && !checarLimite(`evento:${ip}`, 120, 60_000)) {
     return new NextResponse(null, { status: 204 });
   }
+
+  const ua = req.headers.get("user-agent") ?? "";
+  if (!ua || UA_ROBO.test(ua)) {
+    return new NextResponse(null, { status: 204 });
+  }
+  const dispositivo = UA_CELULAR.test(ua) ? "celular" : "computador";
 
   let corpo: unknown;
   try {
@@ -46,7 +57,7 @@ export async function POST(req: NextRequest) {
   if (sb) {
     const { error } = await sb
       .from("eventos")
-      .insert({ tipo, pagina, meta, lead_id: leadId });
+      .insert({ tipo, pagina, meta: { ...meta, dispositivo }, lead_id: leadId });
     if (error) console.log("[evento] falha ao gravar:", error.message);
   }
 

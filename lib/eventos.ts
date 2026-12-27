@@ -3,6 +3,7 @@
 
 export const TIPOS_EVENTO = [
   "visita_home",
+  "diagnostico_aberto",
   "diagnostico_iniciado",
   "etapa_concluida",
   "resultado_gerado",
@@ -32,12 +33,30 @@ export const TIPOS_EVENTO = [
 
 export type TipoEvento = (typeof TIPOS_EVENTO)[number];
 
+// Visitas do próprio estúdio ficam fora do funil: abra qualquer página com
+// ?interno=1 uma vez neste navegador (?interno=0 desfaz). Navegadores
+// automatizados (Playwright, Puppeteer, Selenium) também não contam.
+const CHAVE_INTERNO = "andrade_interno";
+
+function visitaIgnorada(): boolean {
+  try {
+    if (navigator.webdriver) return true;
+    const q = new URLSearchParams(window.location.search).get("interno");
+    if (q === "1") localStorage.setItem(CHAVE_INTERNO, "1");
+    if (q === "0") localStorage.removeItem(CHAVE_INTERNO);
+    return localStorage.getItem(CHAVE_INTERNO) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function trackEvento(
   tipo: TipoEvento,
   meta: Record<string, unknown> = {},
   leadId?: string,
 ) {
   if (typeof window === "undefined") return;
+  if (visitaIgnorada()) return;
   try {
     const corpo = JSON.stringify({
       tipo,

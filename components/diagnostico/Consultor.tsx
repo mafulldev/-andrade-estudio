@@ -243,9 +243,18 @@ export default function Consultor() {
   const reduzido = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // "diagnostico_iniciado" só conta quem responde a primeira pergunta da
+  // sessão (com ou sem prefill); abrir a página é "diagnostico_aberto".
+  const iniciouRef = useRef(false);
+  const marcarInicio = () => {
+    if (iniciouRef.current) return;
+    iniciouRef.current = true;
+    trackEvento("diagnostico_iniciado");
+  };
+
   // eventos de chegada e assinatura do estúdio no console
   useEffect(() => {
-    trackEvento("diagnostico_iniciado");
+    trackEvento("diagnostico_aberto");
     console.log(
       `%c${ASSINATURA}`,
       "color: oklch(0.8 0.11 88); font-family: monospace;",
@@ -362,6 +371,7 @@ export default function Consultor() {
 
   const responderSimples = (chave: PerguntaSimples["chave"], valor: string) => {
     if (selecionada) return;
+    marcarInicio();
     setRespostas((r) => ({ ...r, [chave]: valor }));
     setSelecionada(valor);
     window.setTimeout(() => {
@@ -381,6 +391,7 @@ export default function Consultor() {
   };
 
   const avancarMulti = () => {
+    marcarInicio();
     trackEvento("etapa_concluida", { etapa: etapa + 1 });
     irPara(etapa + 1);
   };

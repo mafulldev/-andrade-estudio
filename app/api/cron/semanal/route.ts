@@ -44,7 +44,8 @@ export async function GET(req: NextRequest) {
       .gte("created_at", inicio.toISOString());
     return count ?? 0;
   };
-  const [iniciaram, concluiram, whatsapp] = await Promise.all([
+  const [abriram, iniciaram, concluiram, whatsapp] = await Promise.all([
+    contarEvento("diagnostico_aberto"),
     contarEvento("diagnostico_iniciado"),
     contarEvento("resultado_gerado"),
     contarEvento("whatsapp_click"),
@@ -83,7 +84,7 @@ export async function GET(req: NextRequest) {
     totais: { leads: leads?.length ?? 0, identificados },
     porTemperatura,
     porSegmento: Object.entries(porSegmento).sort((a, b) => b[1] - a[1]),
-    funil: { iniciaram, concluiram, whatsapp },
+    funil: { abriram, iniciaram, concluiram, whatsapp },
     destaques,
   });
 
