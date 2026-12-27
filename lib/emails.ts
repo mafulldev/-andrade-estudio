@@ -200,7 +200,7 @@ export type DadosDigest = {
   totais: { leads: number; identificados: number };
   porTemperatura: Record<string, number>;
   porSegmento: [string, number][];
-  funil: { iniciaram: number; concluiram: number; whatsapp: number };
+  funil: { abriram?: number; iniciaram: number; concluiram: number; whatsapp: number };
   destaques: { nome: string; faixa: string; temperatura: string }[];
 };
 
@@ -235,7 +235,7 @@ export async function enviarDigestSemanal(d: DadosDigest): Promise<void> {
         ])}
       </table>
     </div>
-    <p style="${estiloTexto}"><strong>Funil:</strong> ${d.funil.iniciaram} iniciaram o diagnóstico, ${d.funil.concluiram} concluíram, ${d.funil.whatsapp} clicaram no WhatsApp.</p>
+    <p style="${estiloTexto}"><strong>Funil:</strong> ${d.funil.abriram !== undefined ? `${d.funil.abriram} abriram o diagnóstico, ` : ""}${d.funil.iniciaram} começaram a responder, ${d.funil.concluiram} concluíram, ${d.funil.whatsapp} clicaram no WhatsApp.</p>
     ${
       d.porSegmento.length
         ? `<p style="${estiloTexto}"><strong>Por nicho:</strong> ${d.porSegmento
